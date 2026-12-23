@@ -64,7 +64,8 @@
       if (id) {
         media.innerHTML = '<iframe title="Background video" allow="autoplay; encrypted-media" ' +
           'src="https://www.youtube-nocookie.com/embed/' + esc(id) +
-          '?autoplay=1&mute=1&loop=1&playlist=' + esc(id) + '&controls=0&playsinline=1&rel=0"></iframe>';
+          '?autoplay=1&mute=1&loop=1&playlist=' + esc(id) +
+          '&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0"></iframe>';
       } else if (home.videoUrl) {
         media.innerHTML = '<video autoplay muted loop playsinline src="' + esc(home.videoUrl) + '"></video>';
       } else {
