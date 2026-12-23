@@ -228,6 +228,49 @@ window.AdminCore = (function () {
     return saveTextFile(data, 'sitemap.xml', buildSitemap(data),
       'Create SEO sitemap from admin');
   }
+  /* Fix 2: Hide/Show toggle at the top of every page slice. It edits the
+     SAME pages-registry "visible" flag the SEO card edits, so the two can
+     never disagree. The slice's Save merge-saves "pages" together with its
+     own section. Nothing publishes until Save is pressed. */
+  function mountPageVisibility(data, pageId) {
+    var page = ((data && data.pages) || []).filter(function (p) {
+      return p.id === pageId;
+    })[0];
+    var main = document.querySelector('main');
+    if (!page || !main) return;
+    var old = document.getElementById('pageVisibility');
+    if (old) old.remove();
+    var savedVisible = page.visible !== false;
+    var box = document.createElement('section');
+    box.className = 'visibility-toggle';
+    box.id = 'pageVisibility';
+    function render() {
+      var hidden = page.visible === false;
+      var unsaved = (page.visible !== false) !== savedVisible;
+      box.innerHTML =
+        '<h2>' + (hidden ? 'Page is hidden' : 'Page is showing') +
+        (unsaved ? ' — tap Save below to publish' : '') + '</h2>' +
+        '<p class="field-help">A hidden page disappears from the menu, from ' +
+        'the homepage buttons and from the sitemap Google reads. Nothing is ' +
+        'deleted: everything you typed here is kept, and you can show the ' +
+        'page again any time. This is the same switch as in the SEO card.</p>' +
+        '<button type="button" class="secondary" id="pageVisibilityButton">' +
+        (hidden ? 'Show this page' : 'Hide this page') + '</button>';
+      box.querySelector('#pageVisibilityButton').addEventListener('click', function () {
+        page.visible = hidden;
+        render();
+      });
+    }
+    render();
+    var help = main.querySelector('p.help');
+    var heading = main.querySelector('h1');
+    var anchor = help || heading;
+    if (anchor && anchor.parentNode === main) {
+      main.insertBefore(box, anchor.nextSibling);
+    } else {
+      main.insertBefore(box, main.firstChild);
+    }
+  }
   function status(el, message, isError) {
     if (!el) return;
     el.textContent = message;
@@ -240,6 +283,7 @@ window.AdminCore = (function () {
     buildSitemap: buildSitemap, saveSitemap: saveSitemap,
     saveTextFile: saveTextFile, saveJsonFile: saveJsonFile,
     normaliseDomain: normaliseDomain,
+    mountPageVisibility: mountPageVisibility,
     status: status
   };
 })();

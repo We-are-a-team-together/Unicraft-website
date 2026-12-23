@@ -187,6 +187,7 @@ function collect(forPreview) {
 }
 function fill() {
   fillBound();
+  AdminCore.mountPageVisibility(data, CONFIG.pageFile.replace('.html', ''));
   items = CONFIG.listKey
     ? JSON.parse(JSON.stringify((data[CONFIG.section] && data[CONFIG.section][CONFIG.listKey]) || [])) : [];
   singlePhoto = CONFIG.singlePhotoKey
@@ -266,8 +267,8 @@ document.getElementById('saveButton').addEventListener('click', function () {
   if (!data) return;
   var draft = collect(false);
   status('Saving…', false);
-  var values = {}; values[CONFIG.section] = draft[CONFIG.section];
-  AdminCore.saveSlice(draft, [CONFIG.section], values, 'Update ' + CONFIG.label + ' from admin')
+  var values = {}; values[CONFIG.section] = draft[CONFIG.section]; values.pages = draft.pages;
+  AdminCore.saveSlice(draft, [CONFIG.section, 'pages'], values, 'Update ' + CONFIG.label + ' from admin')
     .then(function (merged) {
       data = merged; fill();
       status('Saved. Your ' + CONFIG.label + ' page now uses these settings.', false);

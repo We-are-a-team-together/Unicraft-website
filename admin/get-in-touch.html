@@ -132,8 +132,8 @@ function wireSave(section, pageFile, label) {
     if (!data) return;
     var draft = collect(false);
     status('Saving…', false);
-    var values = {}; values[section] = draft[section];
-    AdminCore.saveSlice(draft, [section], values, 'Update ' + label + ' from admin')
+    var values = {}; values[section] = draft[section]; values.pages = draft.pages;
+    AdminCore.saveSlice(draft, [section, 'pages'], values, 'Update ' + label + ' from admin')
       .then(function (merged) {
         data = merged; fill();
         status('Saved. Your ' + label + ' page now uses these settings.', false);
@@ -146,7 +146,7 @@ AdminCore.loadData().then(function (loaded) { data = loaded; fill(); })
   .catch(function (err) { status(err.message, true); });
 
 function collect() { return collectBound(); }
-function fill() { fillBound(); }
+function fill() { fillBound(); AdminCore.mountPageVisibility(data, 'get-in-touch'); }
 wireSave('contact', 'get-in-touch.html', 'Get in Touch');
 
 </script>

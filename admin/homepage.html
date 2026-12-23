@@ -64,8 +64,9 @@
   <p class="field-help">Where the words sit over the video. Owners differ — pick what looks right in Preview.</p>
 
   <label>Four buttons at the bottom</label>
-  <p class="field-help">Choose which pages the four big buttons open. Hidden
-  pages never show as buttons.</p>
+  <p class="field-help">Choose which pages the big buttons open, or pick
+  “Hide this button” to have fewer than four buttons — three, two or even
+  one. Hidden pages never show as buttons.</p>
   <div id="buttonChoices"></div>
 
   <p id="status" role="status"></p>
@@ -96,11 +97,15 @@ function fill() {
     return p.visible !== false && p.id !== 'home';
   });
   choices.innerHTML = [0, 1, 2, 3].map(function (i) {
+    var current = data.homepage.buttons[i];
     var options = visible.map(function (p) {
-      var selected = data.homepage.buttons[i] === p.id ? ' selected' : '';
+      var selected = current === p.id ? ' selected' : '';
       return '<option value="' + AdminCore.esc(p.id) + '"' + selected + '>' +
         AdminCore.esc(p.label) + '</option>';
     }).join('');
+    var hideSelected = (!current || current === 'hidden' ||
+      !visible.some(function (p) { return p.id === current; })) ? ' selected' : '';
+    options += '<option value="hidden"' + hideSelected + '>Hide this button</option>';
     return '<label for="button-' + i + '">Button ' + (i + 1) + '</label>' +
       '<select id="button-' + i + '">' + options + '</select>';
   }).join('');

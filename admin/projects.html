@@ -92,8 +92,8 @@ function wireSave(section, pageFile, label) {
     if (!data) return;
     var draft = collect(false);
     status('Saving…', false);
-    var values = {}; values[section] = draft[section];
-    AdminCore.saveSlice(draft, [section], values, 'Update ' + label + ' from admin')
+    var values = {}; values[section] = draft[section]; values.pages = draft.pages;
+    AdminCore.saveSlice(draft, [section, 'pages'], values, 'Update ' + label + ' from admin')
       .then(function (merged) {
         data = merged; fill();
         status('Saved. Your ' + label + ' page now uses these settings.', false);
@@ -158,6 +158,7 @@ function collect(forPreview) {
 }
 function fill() {
   fillBound();
+  AdminCore.mountPageVisibility(data, 'projects');
   items = JSON.parse(JSON.stringify((data.projects && data.projects.items) || []));
   renderEntries();
 }
