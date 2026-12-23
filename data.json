@@ -318,7 +318,7 @@
   },
   "craft": {
     "heading": "Our Craft",
-    "intro": "What we do, done properly. Replace these examples with your own services in admin.",
+    "intro": "Complete façade installation packages.",
     "font": "Georgia, 'Times New Roman', serif",
     "headingColour": "#14213d",
     "textColour": "#1d2733",
@@ -326,18 +326,23 @@
     "emptyMessage": "Our services will be listed here soon. Get in touch and tell us what you need.",
     "items": [
       {
-        "title": "Example service one",
-        "description": "Describe this service in plain words: what it includes, who it is for, and what a good finished result looks like. Replace this example in admin.",
+        "title": "Façade Systems",
+        "description": "Stick curtain wall • Unitised panels • Atriums • Entrances • Shop fronts • Balustrades",
         "image": ""
       },
       {
-        "title": "Example service two",
-        "description": "Another service you offer. Keep it honest and specific — visitors trust clear words more than big promises.",
+        "title": "Cladding",
+        "description": "Rainscreen • Aluminium • Equitone • Euro panels • GRC • Stone • Brick slip • Acoustic",
         "image": ""
       },
       {
-        "title": "Example service three",
-        "description": "Add a photo to a service in admin if you have one. If you do not, no empty box will show here.",
+        "title": "Structural",
+        "description": "SFS • Steel frames • Canopies • Soffits • Brise soleil",
+        "image": ""
+      },
+      {
+        "title": "Windows & Doors",
+        "description": "Window installation • Door systems • Frame removal & replacement",
         "image": ""
       }
     ]
