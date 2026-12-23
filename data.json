@@ -397,14 +397,6 @@
         "body": 1
       }
     },
-    "items": [
-      {
-        "slug": "unicraft-solutions-ltd-catalin-tofan",
-        "name": "Catalin Tofan",
-        "role": "Managing Director",
-        "businessName": "Unicraft Solutions Ltd",
-        "template": 1
-      }
-    ]
+    "items": []
   }
 }
