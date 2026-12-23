@@ -56,9 +56,9 @@
     "videoUrl": ""
   },
   "meta": {
-    "pack": "C",
+    "pack": "D",
     "template": "Website_creator",
-    "version": 3
+    "version": 4
   },
   "pages": [
     {
@@ -377,5 +377,26 @@
   },
   "seo": {
     "siteDomain": ""
+  },
+  "cards": {
+    "defaults": {
+      "template": 1,
+      "colours": {
+        "background": "#14213d",
+        "text": "#ffffff",
+        "accent": "#f2c14e",
+        "panel": "#ffffff",
+        "panelText": "#1d2733"
+      },
+      "fonts": {
+        "heading": "Georgia, 'Times New Roman', serif",
+        "body": "Arial, Helvetica, sans-serif"
+      },
+      "sizes": {
+        "name": 1.9,
+        "body": 1
+      }
+    },
+    "items": []
   }
 }

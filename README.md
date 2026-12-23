@@ -1,4 +1,4 @@
-# Website_creator — Packs A + B + C
+# Website_creator — complete template (Packs A + B + C + D)
 
 Fresh code from scratch. Blank reusable template: placeholder content only,
 no real business name, logo, footage, contact details or API keys anywhere.
@@ -148,16 +148,90 @@ and the owner/repository fields filled in Business Details — they cannot be
 tested against a local folder. The Gallery YouTube pull needs a real
 channel + restricted API key entered in admin before it can be tested.
 
-## What is NOT in yet (honest list)
+## Pack D (Business Cards — final pack)
 
-- Only Business Cards remains a labelled stub: the 20 digital-card
-  templates and their admin (Pack D). All 11 website pages and every other
-  admin card are built.
-- The sitemap is created on demand from the SEO card; it does not rebuild
-  itself automatically when pages are renamed/hidden — press Create SEO
-  Sitemap again after such a change. Search-engine submission of the
-  sitemap is still the owner's step.
+- `cards/templates.js` — ONE shared file holding all 20 digital-card
+  layouts, sealed with a fallback layout if a template id is unknown or
+  broken. Every layout renders from the card data only: profile picture,
+  business logo, name, role, business name, slogan, personal tagline,
+  description, phone/email as tappable icons only (never written out),
+  website/social links, colours, fonts and text sizes. Nothing about any
+  person is hard-coded. Also holds the slug builder (company + person),
+  the vCard builder and the share-preview page builder, all testable in
+  Node without a browser.
+- `card.html` — the public card page (`card.html?c=<slug>`). Loads the
+  per-card file `cards/<slug>.json`, renders the chosen layout as a
+  portrait phone page, sets share tags from the card data, and shows
+  exactly two buttons: **Save** (full contact as a vCard in one tap) and
+  **Share** (the living-card link through the phone share menu, copy-link
+  fallback — never a static image).
+- `cards/<slug>/index.html` — written by admin on every Save: the clean
+  stable link naming company + person. Its WhatsApp/Facebook preview
+  (title + that person's own preview picture/logo mark) is baked in,
+  because crawlers do not run JavaScript; human visitors are forwarded
+  straight to the living card. Renaming the displayed name never changes
+  the slug, so a printed NFC card keeps working.
+- `admin/business-cards.html` — working slice: unlimited cards list with
+  Get/copy link, Edit and Delete per card (Delete erases the card file,
+  its share-preview page and its list entry, after a confirm). New card
+  auto-creates its own `cards/<slug>.json` file in the repository.
+  Optional auto-personalise from Business Details. Full configuration
+  with plain-English explanations, template picker showing all 20 layouts
+  as live mini previews with the one in use starred ★, Preview of the
+  full card before saving, images as repository files with
+  replace-erases-old. Save rewrites the share preview.
+- `admin/core.js` extended — `saveJsonFile` for per-card files (delete of
+  arbitrary repository files already existed).
+- `data.json` — new `cards` registry (empty list in the blank template,
+  plus template defaults); Packs A+B+C data untouched, `meta.pack` now D.
+
+## Owner setup (once)
+
+1. Put these files in your own GitHub repository and turn on GitHub Pages
+   (Settings → Pages → deploy from branch `main`, root folder), or point
+   your own domain at it.
+2. Make a GitHub token that can write to that one repository only
+   (fine-grained token, contents read/write). Keep it in your password
+   manager. Never put the token in code, and never send it in chat.
+3. Open `/admin/`, unlock with the token, open **Business Details** and
+   fill in your business details plus the GitHub owner and repository
+   name — Save needs those two fields to know where to publish, and they
+   are what makes saving work on your own domain too.
+4. Fill each page card with your own words and pictures. Preview before
+   you Save; Save publishes only that card's slice.
+5. Open the **SEO** card: type your website address (domain), check every
+   page's Google title and description, hide any page you do not want,
+   then press **Create SEO Sitemap**. Press it again after renaming or
+   hiding pages. Submitting the sitemap to Google is your own step.
+6. Gallery: paste your YouTube channel and your own restricted YouTube
+   API key in the Gallery card (restrict it in Google to your site and
+   the YouTube Data API). The blank template ships with no key.
+7. Business Cards: make a card per person, pick a layout, Preview, Save,
+   then Get/copy link and write that link to the printed NFC card. Test
+   the tap, Save and Share on a real iPhone and a real Android phone
+   before printing a batch.
+
+## What is NOT in / honest limits
+
+- No labelled stubs remain: all 11 website pages, every admin card and
+  the 20 business-card layouts are built.
 - The contact form cannot send by itself (static site): it opens the
   visitor's email app with the message ready. A form service would be a
   later decision.
-- Custom domain wiring and any upload to GitHub are outside the packs.
+- The sitemap is created on demand from the SEO card; it does not rebuild
+  itself automatically when pages are renamed/hidden.
+- Save (vCard) behaviour differs between iPhone and Samsung/Android and
+  has not been tested on real devices in this build — test the saved
+  contact itself, not only the button, before printing NFC cards.
+- WhatsApp share previews need the live public URL (and the domain set
+  in the SEO card so the preview picture address is complete); they
+  cannot be verified from a local folder.
+- Admin Save/Delete and image upload need a real GitHub repository, a
+  token with write access, and the owner/repository fields filled in
+  Business Details — they cannot be tested against a local folder.
+  Image uploads go live immediately, separately from Save; abandoning a
+  draft does not undo an upload.
+- The homepage background is a YouTube embed, which may still show some
+  YouTube branding; a native loop video file remains an open option.
+- Custom domain wiring, search-engine submission and any upload to
+  GitHub are outside the packs.
