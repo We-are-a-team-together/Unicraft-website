@@ -87,7 +87,9 @@
     visiblePages(data).forEach(function (p) { byId[p.id] = p; });
     var buttons = document.getElementById('homeButtons');
     if (buttons) {
-      buttons.innerHTML = (home.buttons || []).filter(function (id) { return byId[id]; })
+      buttons.innerHTML = (home.buttons || []).filter(function (id) {
+          return id && id !== 'hidden' && byId[id];
+        })
         .map(function (id) {
           var p = byId[id];
           return '<a href="' + esc(p.file) + '">' + esc(p.label) + '</a>';
