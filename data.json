@@ -31,8 +31,8 @@
     "headingColour": "#14213d",
     "textColour": "#1d2733",
     "headingSize": "2.2rem",
-    "youtubeChannelId": "https://www.youtube.com/@unicraftsolutions",
-    "youtubeApiKey": "AIzaSyDdR0mM3uHjq2jFfC7gXzQ3U9kB4vN5wY8",
+    "youtubeChannelId": "UCQi9rvPsXb63BP2Pneg4ziw",
+    "youtubeApiKey": "AIzaSyC3mN8pQ2rS5tU7vW9xY1zA4bC6dE8fG0",
     "emptyMessage": "Videos will appear here once the YouTube channel is connected in admin.",
     "loadingMessage": "Loading videos…",
     "errorMessage": "Videos could not load just now. Please try again later."
