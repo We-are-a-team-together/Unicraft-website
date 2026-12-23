@@ -162,6 +162,55 @@ window.AdminCore = (function () {
     sessionStorage.setItem('wc_preview_data', JSON.stringify(draftData));
     window.open('../' + (pageFile || 'index.html') + '?preview=1', '_blank');
   }
+  /* Sitemap (plan item 21): visible pages only, hidden pages excluded,
+     built from the site domain the owner typed in the SEO card. Pure
+     function so it can be tested without a browser or a token. */
+  function normaliseDomain(domain) {
+    var d = String(domain || '').trim().replace(/\/+$/, '');
+    if (!d) return '';
+    if (!/^https?:\/\//i.test(d)) d = 'https://' + d;
+    return d;
+  }
+  function xmlEsc(value) {
+    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function buildSitemap(data) {
+    var domain = normaliseDomain(data && data.seo && data.seo.siteDomain);
+    if (!domain) throw new Error('Type your website address (domain) in the SEO card first, so the sitemap knows where your pages live.');
+    var urls = (data.pages || []).filter(function (p) { return p.visible !== false && p.file; })
+      .map(function (p) {
+        var path = p.file === 'index.html' ? '/' : '/' + p.file;
+        return '  <url><loc>' + xmlEsc(domain + path) + '</loc></url>';
+      });
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      urls.join('\n') + '\n</urlset>\n';
+  }
+  /* Save a plain-text file (sitemap.xml) into the repository, creating it
+     the first time and replacing it after that. */
+  function saveTextFile(data, path, content, message) {
+    var repo = repoPath(data);
+    if (!repo) {
+      return Promise.reject(new Error(
+        'Set the GitHub owner and repository name in Business Details first, so Save knows where to publish.'));
+    }
+    function put(sha) {
+      var body = {
+        message: message || ('Update ' + path + ' from admin'),
+        content: b64encodeUtf8(content),
+        branch: branch(data)
+      };
+      if (sha) body.sha = sha;
+      return api(repo + '/contents/' + path, { method: 'PUT', body: JSON.stringify(body) });
+    }
+    return api(repo + '/contents/' + path + '?ref=' + encodeURIComponent(branch(data)))
+      .then(function (file) { return put(file.sha); }, function () { return put(null); });
+  }
+  function saveSitemap(data) {
+    return saveTextFile(data, 'sitemap.xml', buildSitemap(data),
+      'Create SEO sitemap from admin');
+  }
   function status(el, message, isError) {
     if (!el) return;
     el.textContent = message;
@@ -171,6 +220,8 @@ window.AdminCore = (function () {
     esc: esc, greeting: greeting, unlock: unlock, lock: lock,
     isUnlocked: isUnlocked, loadData: loadData, saveSlice: saveSlice,
     uploadImage: uploadImage, deleteFile: deleteFile, preview: preview,
+    buildSitemap: buildSitemap, saveSitemap: saveSitemap,
+    saveTextFile: saveTextFile, normaliseDomain: normaliseDomain,
     status: status
   };
 })();
