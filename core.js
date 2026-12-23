@@ -275,11 +275,11 @@
                   '?autoplay=1&mute=1&loop=1&playlist=' + esc(id) +
                   '&controls=0&playsinline=1&rel=0&modestbranding=1"></iframe>';
               }
-            } else if (box.querySelector('iframe')) {
-              box.innerHTML = '';
             }
+            /* Once loaded, keep it: unloading/reloading made some
+               videos fall back to YouTube's play button. */
           });
-        }, { threshold: 0.35 });
+        }, { threshold: 0.2, rootMargin: '200px 0px' });
         wrap.querySelectorAll('.video-card').forEach(function (card) { observer.observe(card); });
       })
       .catch(function (err) {
