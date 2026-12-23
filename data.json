@@ -367,12 +367,12 @@
   },
   "accreditations": {
     "heading": "Accreditations",
-    "intro": "Our accreditations and certifications, so you can check them for yourself.",
+    "intro": "Safe delivery is part of quality delivery. We maintain strict compliance with UK construction safety standards and site protocols. Our team is trained, certified, and committed to safe working practices, with full alignment with contractor requirements.",
     "font": "Georgia, 'Times New Roman', serif",
     "headingColour": "#14213d",
     "textColour": "#1d2733",
     "headingSize": "2.2rem",
-    "emptyMessage": "Accreditations will be listed here soon. If there is nothing to show yet, hide this page in the SEO admin card instead of leaving it empty.",
+    "emptyMessage": "",
     "items": []
   },
   "legal": {
