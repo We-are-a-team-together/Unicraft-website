@@ -73,7 +73,7 @@
       };
       var youtubeVideo = function () {
         media.innerHTML = '<iframe title="Background video" allow="autoplay; encrypted-media" ' +
-          'src="https://www.youtube-nocookie.com/embed/' + esc(id) +
+          'src="https://www.youtube.com/embed/' + esc(id) +
           '?autoplay=1&mute=1&loop=1&playlist=' + esc(id) +
           '&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0"></iframe>';
       };
@@ -271,7 +271,7 @@
                 var id = entry.target.getAttribute('data-video');
                 box.innerHTML =
                   '<iframe title="Video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen ' +
-                  'src="https://www.youtube-nocookie.com/embed/' + esc(id) +
+                  'src="https://www.youtube.com/embed/' + esc(id) +
                   '?autoplay=1&mute=1&loop=1&playlist=' + esc(id) +
                   '&controls=0&playsinline=1&rel=0&modestbranding=1"></iframe>';
               }
