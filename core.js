@@ -158,8 +158,11 @@
       var photos = item.photos || [], media;
       if (photos.length) {
         media = '<div class="carousel"><div class="carousel-track" id="track-' + index + '">' +
-          photos.map(function (src) {
-            return '<figure><img src="' + esc(src) + '" alt="' + esc(item.title || '') + '" loading="lazy"></figure>';
+          photos.map(function (src, photoIndex) {
+            var first = index === 0 && photoIndex === 0;
+            return '<figure><img src="' + esc(src) + '" alt="' + esc(item.title || '') + '"' +
+              (first ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"') +
+              ' decoding="async"></figure>';
           }).join('') + '</div>' +
           (photos.length > 1
             ? '<button class="carousel-btn prev" type="button" data-track="track-' + index + '" data-dir="-1" aria-label="Previous photo">&#8249;</button>' +
