@@ -156,10 +156,11 @@ window.AdminCore = (function () {
         });
       });
   }
-  /* Preview: hand the unsaved draft to the homepage in this tab only. */
-  function preview(draftData) {
+  /* Preview: hand the unsaved draft to the page being edited, in this
+     tab only. Defaults to the homepage for the Home Landing Page card. */
+  function preview(draftData, pageFile) {
     sessionStorage.setItem('wc_preview_data', JSON.stringify(draftData));
-    window.open('../index.html?preview=1', '_blank');
+    window.open('../' + (pageFile || 'index.html') + '?preview=1', '_blank');
   }
   function status(el, message, isError) {
     if (!el) return;

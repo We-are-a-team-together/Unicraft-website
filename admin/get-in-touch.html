@@ -11,23 +11,144 @@
 <main>
   <p><a href="index.html">← All admin cards</a></p>
   <h1>Get in Touch</h1>
-  <p class="help">How people contact you about a project, or about working with you.</p>
-  <p class="help"><strong>Coming in Pack B.</strong> This card is a placeholder in
-  Pack A so the admin home is complete. Nothing here can be edited or saved yet,
-  and the matching website page is not built yet either.</p>
+  <p class="help">Here you can edit everything that shows up on the Get in Touch page: the two switch buttons, where each kind of enquiry is sent, and every word on the form.</p>
+
+  <label for="f-heading">Page heading</label>
+  <input type="text" id="f-heading" data-bind="contact.heading" placeholder="The big title at the top of the page">
+  <p class="field-help">The big title visitors see first on this page.</p>
+  <label for="f-intro">Sentence under the heading</label>
+  <textarea id="f-intro" data-bind="contact.intro" rows="2" placeholder="One or two sentences inviting people to write"></textarea>
+  <p class="field-help">A short introduction under the heading. Leave empty to show nothing.</p>
+  <label for="f-headingSize">Heading size</label>
+  <select id="f-headingSize" data-bind="contact.headingSize">
+    <option value="1.8rem">Small</option><option value="2.2rem">Medium</option>
+    <option value="2.6rem">Large</option><option value="3.2rem">Extra large</option>
+  </select>
+  <p class="field-help">How big the page heading is. Preview to see it.</p>
+  <label for="f-headingColour">Heading colour</label>
+  <input type="color" id="f-headingColour" data-bind="contact.headingColour">
+  <p class="field-help">The colour of the page heading.</p>
+  <label for="f-textColour">Words colour</label>
+  <input type="color" id="f-textColour" data-bind="contact.textColour">
+  <p class="field-help">The colour of the other words on this page.</p>
+  <label for="f-font">Words font</label>
+  <input type="text" id="f-font" data-bind="contact.font" placeholder="For example: Georgia, serif">
+  <p class="field-help">The font for everything on this page.</p>
+  <h2 style="margin-top:32px">The two switch buttons</h2>
+  <p class="help">One form, two buttons. Project mode is for customers; careers
+  mode adds a Position / Trade Role box and can send to a different email.</p>
+  <label for="f-projectButton">Project button words</label>
+  <input type="text" id="f-projectButton" data-bind="contact.projectButton"
+    placeholder="For example: Project &amp; Tender Enquiry">
+  <p class="field-help">The button customers tap before writing about a job.</p>
+  <label for="f-careersButton">Careers button words</label>
+  <input type="text" id="f-careersButton" data-bind="contact.careersButton"
+    placeholder="For example: Careers &amp; Subcontractors">
+  <p class="field-help">The button workers and subcontractors tap.</p>
+  <label for="f-projectEmail">Project enquiries go to this email</label>
+  <input type="email" id="f-projectEmail" data-bind="contact.projectEmail"
+    placeholder="Leave empty to use the email in Business Details">
+  <p class="field-help">Where project enquiries are sent.</p>
+  <label for="f-careersEmail">Careers enquiries go to this email</label>
+  <input type="email" id="f-careersEmail" data-bind="contact.careersEmail"
+    placeholder="Leave empty to use the project email">
+  <p class="field-help">A separate inbox for job enquiries, if you want one.</p>
+
+  <h2 style="margin-top:32px">Form labels</h2>
+  <p class="help">Every word on the form can be changed here.</p>
+  <label for="f-nameLabel">Name box label</label>
+  <input type="text" id="f-nameLabel" data-bind="contact.nameLabel" placeholder="For example: Your name">
+  <p class="field-help">The words above the name box.</p>
+  <label for="f-emailLabel">Email box label</label>
+  <input type="text" id="f-emailLabel" data-bind="contact.emailLabel" placeholder="For example: Your email">
+  <p class="field-help">The words above the email box.</p>
+  <label for="f-phoneLabel">Phone box label</label>
+  <input type="text" id="f-phoneLabel" data-bind="contact.phoneLabel" placeholder="For example: Your phone number (optional)">
+  <p class="field-help">The words above the phone box. The phone box is always optional.</p>
+  <label for="f-positionLabel">Position box label (careers mode only)</label>
+  <input type="text" id="f-positionLabel" data-bind="contact.positionLabel" placeholder="For example: Position / Trade Role">
+  <p class="field-help">Only shown after tapping the careers button.</p>
+  <label for="f-messageLabel">Message box label</label>
+  <input type="text" id="f-messageLabel" data-bind="contact.messageLabel" placeholder="For example: Your message">
+  <p class="field-help">The words above the big message box.</p>
+  <label for="f-projectPlaceholder">Guidance inside the message box (project mode)</label>
+  <input type="text" id="f-projectPlaceholder" data-bind="contact.projectMessagePlaceholder"
+    placeholder="Hint text customers see before typing">
+  <p class="field-help">Light grey hint words inside the empty message box.</p>
+  <label for="f-careersPlaceholder">Guidance inside the message box (careers mode)</label>
+  <input type="text" id="f-careersPlaceholder" data-bind="contact.careersMessagePlaceholder"
+    placeholder="Hint text workers see before typing">
+  <p class="field-help">Light grey hint words inside the empty message box in careers mode.</p>
+  <label for="f-sendButton">Send button words</label>
+  <input type="text" id="f-sendButton" data-bind="contact.sendButton" placeholder="For example: Send enquiry">
+  <p class="field-help">Sending opens the visitor's own email app with the message ready to send.</p>
+  <label for="f-subjectPrefix">Email subject starts with</label>
+  <input type="text" id="f-subjectPrefix" data-bind="contact.subjectPrefix" placeholder="For example: Website enquiry">
+  <p class="field-help">The subject line of the email you receive, so you can spot website enquiries.</p>
+  <label for="f-noEmailMessage">Message if no contact email is set yet</label>
+  <input type="text" id="f-noEmailMessage" data-bind="contact.noEmailMessage"
+    placeholder="Shown if the form has nowhere to send">
+  <p class="field-help">Visitors see this instead of a broken form until an email is set.</p>
+
   <p id="status" role="status"></p>
 </main>
 <div class="actions">
-  <button class="secondary" type="button" disabled>Preview</button>
-  <button class="primary" type="button" disabled>Save</button>
+  <button class="secondary" id="previewButton" type="button">Preview</button>
+  <button class="primary" id="saveButton" type="button">Save</button>
 </div>
 <script src="core.js"></script>
 <script>
 'use strict';
+
+var data = null;
+function esc(v) { return AdminCore.esc(v); }
+function getPath(obj, path) {
+  return path.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, obj);
+}
+function setPath(obj, path, value) {
+  var keys = path.split('.'), last = keys.pop();
+  var target = keys.reduce(function (o, k) { return o[k] = o[k] || {}; }, obj);
+  target[last] = value;
+}
+function status(msg, isError) { AdminCore.status(document.getElementById('status'), msg, isError); }
+function fillBound() {
+  document.querySelectorAll('[data-bind]').forEach(function (el) {
+    var value = getPath(data, el.getAttribute('data-bind'));
+    if (value != null) el.value = value;
+  });
+}
+function collectBound() {
+  var draft = JSON.parse(JSON.stringify(data));
+  document.querySelectorAll('[data-bind]').forEach(function (el) {
+    setPath(draft, el.getAttribute('data-bind'), el.value);
+  });
+  return draft;
+}
+function wireSave(section, pageFile, label) {
+  document.getElementById('previewButton').addEventListener('click', function () {
+    if (data) AdminCore.preview(collect(true), pageFile);
+  });
+  document.getElementById('saveButton').addEventListener('click', function () {
+    if (!data) return;
+    var draft = collect(false);
+    status('Saving…', false);
+    var values = {}; values[section] = draft[section];
+    AdminCore.saveSlice(draft, [section], values, 'Update ' + label + ' from admin')
+      .then(function (merged) {
+        data = merged; fill();
+        status('Saved. Your ' + label + ' page now uses these settings.', false);
+      })
+      .catch(function (err) { status('Save failed: ' + err.message, true); });
+  });
+}
 if (!AdminCore.isUnlocked()) location.href = 'index.html';
-AdminCore.loadData().catch(function (err) {
-  AdminCore.status(document.getElementById('status'), err.message, true);
-});
+AdminCore.loadData().then(function (loaded) { data = loaded; fill(); })
+  .catch(function (err) { status(err.message, true); });
+
+function collect() { return collectBound(); }
+function fill() { fillBound(); }
+wireSave('contact', 'get-in-touch.html', 'Get in Touch');
+
 </script>
 </body>
 </html>

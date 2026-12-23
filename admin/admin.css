@@ -21,3 +21,11 @@ button.secondary{background:#fff;color:#14213d}
 #status{font-weight:700;min-height:1.4em;margin-top:18px}
 .lock-box{max-width:440px;margin:12vh auto;background:#fff;border:1px solid #d8dee7;border-radius:16px;padding:26px}
 img.logo-preview{max-height:80px;max-width:260px;display:block;margin-top:10px}
+.entry{border:1px solid #d8dee7;border-radius:14px;padding:6px 18px 18px;margin:18px 0;background:#fff}
+.entry-head{display:flex;align-items:center;gap:8px;margin-top:12px}
+.entry-head h2{font-size:1.05rem;margin:0;flex:1}
+.entry-head button{padding:7px 12px;font-size:.9rem}
+.photo-row{display:flex;gap:12px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.photo-row img{width:110px;height:76px;object-fit:cover;border-radius:9px;border:1px solid #d8dee7}
+.photo-row button{padding:8px 14px;font-size:.92rem}
+.add-button{margin-top:8px}
