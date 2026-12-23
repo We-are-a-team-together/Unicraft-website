@@ -1,1 +1,257 @@
-{"business":{"address":"","branch":"main","colours":{"accent":"#f2c14e","bodyText":"#1d2733","headerBackground":"#14213d","headerText":"#f2c14e","pageBackground":"#ffffff"},"companyNumber":"","email":"","fonts":{"body":"Arial, Helvetica, sans-serif","heading":"Georgia, 'Times New Roman', serif"},"logo":"","mobileHeaderStyle":"banner","name":"Your Business Name","phone":"","repoName":"","repoOwner":"","shortName":"Your Business","tagline":"Your tagline goes here"},"gallery":{"youtubeApiKey":"","youtubeChannelId":""},"homepage":{"buttons":["projects","just-feedback","gallery","get-in-touch"],"overlay":{"colour":"#ffffff","eyebrow":"Welcome to","font":"Georgia, 'Times New Roman', serif","headline":"Your headline goes here","position":"centre","size":"2.6rem","subtext":"One or two sentences about what your business does and who it helps."},"videoUrl":""},"meta":{"pack":"A","template":"Website_creator","version":1},"pages":[{"file":"index.html","id":"home","label":"Home","seo":{"description":"Describe your business in one sentence for Google.","sharePicture":"","title":"Home | Your Business Name"},"visible":true},{"file":"projects.html","id":"projects","label":"Projects","seo":{"description":"See examples of our recent work.","sharePicture":"","title":"Projects | Your Business Name"},"visible":true},{"file":"just-feedback.html","id":"just-feedback","label":"Just Feedback","seo":{"description":"What our customers say about working with us.","sharePicture":"","title":"Customer Feedback | Your Business Name"},"visible":true},{"file":"gallery.html","id":"gallery","label":"Gallery","seo":{"description":"Watch videos of our work.","sharePicture":"","title":"Gallery | Your Business Name"},"visible":true},{"file":"get-in-touch.html","id":"get-in-touch","label":"Get in Touch","seo":{"description":"Contact us for a quote or to ask a question.","sharePicture":"","title":"Contact | Your Business Name"},"visible":true},{"file":"our-craft.html","id":"our-craft","label":"Our Craft","seo":{"description":"The services we offer.","sharePicture":"","title":"Services | Your Business Name"},"visible":true},{"file":"behind-the-tools.html","id":"behind-the-tools","label":"Behind the Tools","seo":{"description":"Who we are and how we work.","sharePicture":"","title":"About | Your Business Name"},"visible":true},{"file":"accreditations.html","id":"accreditations","label":"Accreditations","seo":{"description":"Our accreditations and certifications.","sharePicture":"","title":"Accreditations | Your Business Name"},"visible":true},{"file":"legal.html","id":"legal","label":"Just boring small print","labelLines":["Just boring","small print"],"seo":{"description":"Our terms of service and privacy policy.","sharePicture":"","title":"Terms and Privacy | Your Business Name"},"visible":true},{"file":"questions.html","id":"questions","label":"Questions People Ask","seo":{"description":"Answers to common questions.","sharePicture":"","title":"Frequently Asked Questions | Your Business Name"},"visible":true},{"file":"areas.html","id":"areas","label":"Areas We Cover","seo":{"description":"The towns and postcodes we cover.","sharePicture":"","title":"Areas We Cover | Your Business Name"},"visible":true}]}
+{
+  "business": {
+    "address": "",
+    "branch": "main",
+    "colours": {
+      "accent": "#f2c14e",
+      "bodyText": "#1d2733",
+      "headerBackground": "#14213d",
+      "headerText": "#f2c14e",
+      "pageBackground": "#ffffff"
+    },
+    "companyNumber": "",
+    "email": "",
+    "fonts": {
+      "body": "Arial, Helvetica, sans-serif",
+      "heading": "Georgia, 'Times New Roman', serif"
+    },
+    "logo": "",
+    "mobileHeaderStyle": "banner",
+    "name": "Your Business Name",
+    "phone": "",
+    "repoName": "",
+    "repoOwner": "",
+    "shortName": "Your Business",
+    "tagline": "Your tagline goes here"
+  },
+  "gallery": {
+    "heading": "Gallery",
+    "intro": "Videos of our work, pulled automatically from our YouTube channel. Upload a video to YouTube and it appears here.",
+    "font": "Georgia, 'Times New Roman', serif",
+    "headingColour": "#14213d",
+    "textColour": "#1d2733",
+    "headingSize": "2.2rem",
+    "youtubeChannelId": "",
+    "youtubeApiKey": "",
+    "emptyMessage": "Videos will appear here once the YouTube channel is connected in admin.",
+    "loadingMessage": "Loading videos…",
+    "errorMessage": "Videos could not load just now. Please try again later."
+  },
+  "homepage": {
+    "buttons": [
+      "projects",
+      "just-feedback",
+      "gallery",
+      "get-in-touch"
+    ],
+    "overlay": {
+      "colour": "#ffffff",
+      "eyebrow": "Welcome to",
+      "font": "Georgia, 'Times New Roman', serif",
+      "headline": "Your headline goes here",
+      "position": "centre",
+      "size": "2.6rem",
+      "subtext": "One or two sentences about what your business does and who it helps."
+    },
+    "videoUrl": ""
+  },
+  "meta": {
+    "pack": "B",
+    "template": "Website_creator",
+    "version": 2
+  },
+  "pages": [
+    {
+      "file": "index.html",
+      "id": "home",
+      "label": "Home",
+      "seo": {
+        "description": "Describe your business in one sentence for Google.",
+        "sharePicture": "",
+        "title": "Home | Your Business Name"
+      },
+      "visible": true
+    },
+    {
+      "file": "projects.html",
+      "id": "projects",
+      "label": "Projects",
+      "seo": {
+        "description": "See examples of our recent work.",
+        "sharePicture": "",
+        "title": "Projects | Your Business Name"
+      },
+      "visible": true
+    },
+    {
+      "file": "just-feedback.html",
+      "id": "just-feedback",
+      "label": "Just Feedback",
+      "seo": {
+        "description": "What our customers say about working with us.",
+        "sharePicture": "",
+        "title": "Customer Feedback | Your Business Name"
+      },
+      "visible": true
+    },
+    {
+      "file": "gallery.html",
+      "id": "gallery",
+      "label": "Gallery",
+      "seo": {
+        "description": "Watch videos of our work.",
+        "sharePicture": "",
+        "title": "Gallery | Your Business Name"
+      },
+      "visible": true
+    },
+    {
+      "file": "get-in-touch.html",
+      "id": "get-in-touch",
+      "label": "Get in Touch",
+      "seo": {
+        "description": "Contact us for a quote or to ask a question.",
+        "sharePicture": "",
+        "title": "Contact | Your Business Name"
+      },
+      "visible": true
+    },
+    {
+      "file": "our-craft.html",
+      "id": "our-craft",
+      "label": "Our Craft",
+      "seo": {
+        "description": "The services we offer.",
+        "sharePicture": "",
+        "title": "Services | Your Business Name"
+      },
+      "visible": true
+    },
+    {
+      "file": "behind-the-tools.html",
+      "id": "behind-the-tools",
+      "label": "Behind the Tools",
+      "seo": {
+        "description": "Who we are and how we work.",
+        "sharePicture": "",
+        "title": "About | Your Business Name"
+      },
+      "visible": true
+    },
+    {
+      "file": "accreditations.html",
+      "id": "accreditations",
+      "label": "Accreditations",
+      "seo": {
+        "description": "Our accreditations and certifications.",
+        "sharePicture": "",
+        "title": "Accreditations | Your Business Name"
+      },
+      "visible": true
+    },
+    {
+      "file": "legal.html",
+      "id": "legal",
+      "label": "Just boring small print",
+      "labelLines": [
+        "Just boring",
+        "small print"
+      ],
+      "seo": {
+        "description": "Our terms of service and privacy policy.",
+        "sharePicture": "",
+        "title": "Terms and Privacy | Your Business Name"
+      },
+      "visible": true
+    },
+    {
+      "file": "questions.html",
+      "id": "questions",
+      "label": "Questions People Ask",
+      "seo": {
+        "description": "Answers to common questions.",
+        "sharePicture": "",
+        "title": "Frequently Asked Questions | Your Business Name"
+      },
+      "visible": true
+    },
+    {
+      "file": "areas.html",
+      "id": "areas",
+      "label": "Areas We Cover",
+      "seo": {
+        "description": "The towns and postcodes we cover.",
+        "sharePicture": "",
+        "title": "Areas We Cover | Your Business Name"
+      },
+      "visible": true
+    }
+  ],
+  "projects": {
+    "heading": "Projects",
+    "intro": "Examples of our work, with the story behind each job. Replace these examples with your own projects in admin.",
+    "font": "Georgia, 'Times New Roman', serif",
+    "headingColour": "#14213d",
+    "textColour": "#1d2733",
+    "headingSize": "2.2rem",
+    "emptyMessage": "Projects will appear here soon.",
+    "photoPlaceholder": "Add photos for this project in admin",
+    "items": [
+      {
+        "title": "Example Project One",
+        "story": "Tell the full story here: what the job looked like before you started, how you planned the finish, what you did step by step, and how it turned out. Timing can go inside this story if you want it.\n\nReplace this example with a real project in admin, and add its photos — visitors swipe left and right to see them one at a time.",
+        "photos": []
+      },
+      {
+        "title": "Example Project Two",
+        "story": "Another example project. Each project gets its own photos and its own story, in the order you choose in admin.",
+        "photos": []
+      }
+    ]
+  },
+  "feedback": {
+    "heading": "Just Feedback",
+    "intro": "What customers say about working with us. Replace these examples with real feedback in admin.",
+    "font": "Georgia, 'Times New Roman', serif",
+    "headingColour": "#14213d",
+    "textColour": "#1d2733",
+    "headingSize": "2.2rem",
+    "emptyMessage": "Feedback will appear here soon.",
+    "items": [
+      {
+        "words": "Example feedback: the team turned up when they said they would, kept the site tidy, and the finish was exactly what was promised.",
+        "name": "Example Customer",
+        "business": "Example Business",
+        "logo": ""
+      },
+      {
+        "words": "Example feedback: clear communication from start to finish and a result we are proud to show people.",
+        "name": "Another Example Customer",
+        "business": "",
+        "logo": ""
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Get in Touch",
+    "intro": "Tell us about your project, or about yourself if you would like to work with us.",
+    "font": "Georgia, 'Times New Roman', serif",
+    "headingColour": "#14213d",
+    "textColour": "#1d2733",
+    "headingSize": "2.2rem",
+    "projectButton": "Project & Tender Enquiry",
+    "careersButton": "Careers & Subcontractors",
+    "projectEmail": "",
+    "careersEmail": "",
+    "nameLabel": "Your name",
+    "emailLabel": "Your email",
+    "phoneLabel": "Your phone number (optional)",
+    "positionLabel": "Position / Trade Role",
+    "messageLabel": "Your message",
+    "projectMessagePlaceholder": "Tell us about the project: where it is, what needs doing, and when.",
+    "careersMessagePlaceholder": "Tell us about your experience and when you are available.",
+    "sendButton": "Send enquiry",
+    "noEmailMessage": "Please add a contact email in admin so this form can send.",
+    "subjectPrefix": "Website enquiry"
+  }
+}

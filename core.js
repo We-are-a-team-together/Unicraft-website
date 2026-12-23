@@ -94,11 +94,242 @@
         }).join('');
     }
   }
+  /* Footer: same business details on every inner page, never the homepage
+     (plan item 12). Empty fields show nothing — no blanks (item 17). */
+  function renderFooter(data) {
+    var footer = document.getElementById('siteFooter');
+    if (!footer) return;
+    var b = data.business || {}, lines = [];
+    if (b.name) lines.push('<div class="footer-name">' + esc(b.name) + '</div>');
+    if (b.tagline) lines.push('<div>' + esc(b.tagline) + '</div>');
+    if (b.phone) lines.push('<div><a href="tel:' + esc(b.phone.replace(/[^+0-9]/g, '')) + '">' + esc(b.phone) + '</a></div>');
+    if (b.email) lines.push('<div><a href="mailto:' + esc(b.email) + '">' + esc(b.email) + '</a></div>');
+    if (b.address) lines.push('<div>' + esc(b.address) + '</div>');
+    if (b.companyNumber) lines.push('<div>Company No. ' + esc(b.companyNumber) + '</div>');
+    footer.innerHTML = '<div class="footer-inner">' + lines.join('') + '</div>';
+  }
+  function pageHead(section) {
+    var heading = document.getElementById('pageHeading');
+    var intro = document.getElementById('pageIntro');
+    var main = document.getElementById('pageMain');
+    if (main) {
+      if (section.font) main.style.fontFamily = section.font;
+      if (section.textColour) main.style.color = section.textColour;
+    }
+    if (heading) {
+      heading.textContent = section.heading || '';
+      if (section.headingColour) heading.style.color = section.headingColour;
+      if (section.headingSize) heading.style.fontSize = section.headingSize;
+    }
+    if (intro) intro.textContent = section.intro || '';
+  }
+  /* Projects: photos only, one at a time, swipe/scroll left-right,
+     title + full story, no date label, no videos (items 3 and 15). */
+  function renderProjects(data) {
+    var section = data.projects || {};
+    pageHead(section);
+    var wrap = document.getElementById('pageContent');
+    if (!wrap) return;
+    var items = section.items || [];
+    if (!items.length) {
+      wrap.innerHTML = '<div class="empty-message">' + esc(section.emptyMessage || '') + '</div>';
+      return;
+    }
+    wrap.innerHTML = items.map(function (item, index) {
+      var photos = item.photos || [], media;
+      if (photos.length) {
+        media = '<div class="carousel"><div class="carousel-track" id="track-' + index + '">' +
+          photos.map(function (src) {
+            return '<figure><img src="' + esc(src) + '" alt="' + esc(item.title || '') + '" loading="lazy"></figure>';
+          }).join('') + '</div>' +
+          (photos.length > 1
+            ? '<button class="carousel-btn prev" type="button" data-track="track-' + index + '" data-dir="-1" aria-label="Previous photo">&#8249;</button>' +
+              '<button class="carousel-btn next" type="button" data-track="track-' + index + '" data-dir="1" aria-label="Next photo">&#8250;</button>' +
+              '<span class="carousel-count">1 / ' + photos.length + '</span>'
+            : '') + '</div>';
+      } else {
+        media = '<div class="photo-placeholder">' + esc(section.photoPlaceholder || '') + '</div>';
+      }
+      return '<article class="project">' + media +
+        '<h2>' + esc(item.title || '') + '</h2>' +
+        '<div class="project-story">' + esc(item.story || '') + '</div></article>';
+    }).join('');
+    wrap.querySelectorAll('.carousel-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var track = document.getElementById(btn.getAttribute('data-track'));
+        if (track) track.scrollBy({ left: Number(btn.getAttribute('data-dir')) * track.clientWidth, behavior: 'smooth' });
+      });
+    });
+    wrap.querySelectorAll('.carousel-track').forEach(function (track) {
+      track.addEventListener('scroll', function () {
+        var count = track.parentElement.querySelector('.carousel-count');
+        if (!count || !track.clientWidth) return;
+        var total = track.children.length;
+        var current = Math.min(total, Math.round(track.scrollLeft / track.clientWidth) + 1);
+        count.textContent = current + ' / ' + total;
+      }, { passive: true });
+    });
+  }
+  /* Just Feedback: literally just feedback. Optional business logo on top;
+     no logo means no blank box (items 2 and 17). */
+  function renderFeedback(data) {
+    var section = data.feedback || {};
+    pageHead(section);
+    var wrap = document.getElementById('pageContent');
+    if (!wrap) return;
+    var items = section.items || [];
+    if (!items.length) {
+      wrap.innerHTML = '<div class="empty-message">' + esc(section.emptyMessage || '') + '</div>';
+      return;
+    }
+    wrap.innerHTML = '<div class="feedback-list">' + items.map(function (item) {
+      return '<article class="feedback-entry">' +
+        (item.logo ? '<img class="business-logo" src="' + esc(item.logo) + '" alt="' + esc(item.business || '') + '">' : '') +
+        '<p class="feedback-words">' + esc(item.words || '') + '</p>' +
+        (item.name ? '<p class="feedback-who">' + esc(item.name) + '</p>' : '') +
+        (item.business ? '<p class="feedback-business">' + esc(item.business) + '</p>' : '') +
+        '</article>';
+    }).join('') + '</div>';
+  }
+  /* Gallery: videos only, auto-pulled from YouTube with the owner's own
+     channel + key from admin. Empty key/channel (blank template) shows a
+     friendly placeholder, never an error (items 3 and 18). */
+  function renderGallery(data) {
+    var section = data.gallery || {};
+    pageHead(section);
+    var wrap = document.getElementById('pageContent');
+    if (!wrap) return;
+    var channel = String(section.youtubeChannelId || '').trim();
+    var key = String(section.youtubeApiKey || '').trim();
+    if (!channel || !key) {
+      wrap.innerHTML = '<div class="empty-message">' + esc(section.emptyMessage || '') + '</div>';
+      return;
+    }
+    wrap.innerHTML = '<div class="empty-message">' + esc(section.loadingMessage || 'Loading…') + '</div>';
+    var api = 'https://www.googleapis.com/youtube/v3/';
+    var channelQuery = channel.charAt(0) === '@'
+      ? 'channels?part=contentDetails&forHandle=' + encodeURIComponent(channel)
+      : 'channels?part=contentDetails&id=' + encodeURIComponent(channel);
+    fetch(api + channelQuery + '&key=' + encodeURIComponent(key))
+      .then(function (r) { if (!r.ok) throw new Error('YouTube ' + r.status); return r.json(); })
+      .then(function (res) {
+        var uploads = res.items && res.items[0] && res.items[0].contentDetails &&
+          res.items[0].contentDetails.relatedPlaylists &&
+          res.items[0].contentDetails.relatedPlaylists.uploads;
+        if (!uploads) throw new Error('No uploads playlist');
+        return fetch(api + 'playlistItems?part=snippet&maxResults=50&playlistId=' +
+          encodeURIComponent(uploads) + '&key=' + encodeURIComponent(key));
+      })
+      .then(function (r) { if (!r.ok) throw new Error('YouTube ' + r.status); return r.json(); })
+      .then(function (res) {
+        var videos = (res.items || []).filter(function (item) {
+          return item.snippet && item.snippet.resourceId && item.snippet.resourceId.videoId;
+        });
+        if (!videos.length) {
+          wrap.innerHTML = '<div class="empty-message">' + esc(section.emptyMessage || '') + '</div>';
+          return;
+        }
+        wrap.innerHTML = '<div class="video-grid">' + videos.map(function (item) {
+          var s = item.snippet, id = s.resourceId.videoId;
+          var thumb = (s.thumbnails && (s.thumbnails.high || s.thumbnails.medium || s.thumbnails.default) || {}).url || '';
+          return '<button class="video-card" type="button" data-video="' + esc(id) + '">' +
+            '<span class="video-thumb">' +
+            (thumb ? '<img src="' + esc(thumb) + '" alt="" loading="lazy">' : '') +
+            '<span class="play-badge"><span>&#9654;</span></span></span>' +
+            '<span class="video-title">' + esc(s.title || '') + '</span></button>';
+        }).join('') + '</div>';
+        wrap.querySelectorAll('.video-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            var id = card.getAttribute('data-video');
+            card.querySelector('.video-thumb').innerHTML =
+              '<iframe title="Video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen ' +
+              'src="https://www.youtube-nocookie.com/embed/' + esc(id) + '?autoplay=1&rel=0"></iframe>';
+          }, { once: true });
+        });
+      })
+      .catch(function (err) {
+        if (window.console) console.error(err);
+        wrap.innerHTML = '<div class="empty-message">' + esc(section.errorMessage || '') + '</div>';
+      });
+  }
+  /* Get in Touch: Project & Tender Enquiry / Careers & Subcontractors
+     switch on one form; careers adds Position / Trade Role and can send
+     to a separate careers email (items 10 and 19). Static site, so the
+     form composes an email in the visitor's own mail app. */
+  function renderContact(data) {
+    var section = data.contact || {}, business = data.business || {};
+    pageHead(section);
+    var wrap = document.getElementById('pageContent');
+    if (!wrap) return;
+    wrap.innerHTML =
+      '<div class="mode-switch" role="group">' +
+      '<button type="button" id="modeProject" class="active">' + esc(section.projectButton || '') + '</button>' +
+      '<button type="button" id="modeCareers">' + esc(section.careersButton || '') + '</button></div>' +
+      '<form class="contact-form" id="contactForm">' +
+      '<label for="cf-name">' + esc(section.nameLabel || '') + '</label>' +
+      '<input id="cf-name" name="name" type="text" autocomplete="name" required>' +
+      '<label for="cf-email">' + esc(section.emailLabel || '') + '</label>' +
+      '<input id="cf-email" name="email" type="email" autocomplete="email" required>' +
+      '<label for="cf-phone">' + esc(section.phoneLabel || '') + '</label>' +
+      '<input id="cf-phone" name="phone" type="tel" autocomplete="tel">' +
+      '<span id="positionField" hidden>' +
+      '<label for="cf-position">' + esc(section.positionLabel || '') + '</label>' +
+      '<input id="cf-position" name="position" type="text"></span>' +
+      '<label for="cf-message">' + esc(section.messageLabel || '') + '</label>' +
+      '<textarea id="cf-message" name="message" rows="6" required placeholder="' +
+        esc(section.projectMessagePlaceholder || '') + '"></textarea>' +
+      '<button type="submit">' + esc(section.sendButton || 'Send') + '</button>' +
+      '<p class="form-note" id="formNote" role="status"></p></form>';
+    var mode = 'project';
+    var projectBtn = document.getElementById('modeProject');
+    var careersBtn = document.getElementById('modeCareers');
+    var positionField = document.getElementById('positionField');
+    var message = document.getElementById('cf-message');
+    function setMode(next) {
+      mode = next;
+      projectBtn.classList.toggle('active', mode === 'project');
+      careersBtn.classList.toggle('active', mode === 'careers');
+      positionField.hidden = mode !== 'careers';
+      message.placeholder = mode === 'careers'
+        ? (section.careersMessagePlaceholder || '') : (section.projectMessagePlaceholder || '');
+    }
+    projectBtn.addEventListener('click', function () { setMode('project'); });
+    careersBtn.addEventListener('click', function () { setMode('careers'); });
+    document.getElementById('contactForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var to = mode === 'careers'
+        ? (section.careersEmail || section.projectEmail || business.email || '')
+        : (section.projectEmail || business.email || '');
+      var note = document.getElementById('formNote');
+      if (!to) { note.textContent = section.noEmailMessage || ''; return; }
+      var val = function (id) { return document.getElementById(id).value.trim(); };
+      var subject = (section.subjectPrefix || 'Website enquiry') + ' — ' +
+        (mode === 'careers' ? (section.careersButton || '') : (section.projectButton || ''));
+      var lines = [
+        (section.nameLabel || 'Name') + ': ' + val('cf-name'),
+        (section.emailLabel || 'Email') + ': ' + val('cf-email')
+      ];
+      if (val('cf-phone')) lines.push((section.phoneLabel || 'Phone') + ': ' + val('cf-phone'));
+      if (mode === 'careers' && val('cf-position')) {
+        lines.push((section.positionLabel || 'Position / Trade Role') + ': ' + val('cf-position'));
+      }
+      lines.push('', val('cf-message'));
+      location.href = 'mailto:' + encodeURIComponent(to) +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+    });
+  }
   function render(data) {
     applyBranding(data);
     renderMenu(data);
-    renderSeo(data, document.body.getAttribute('data-page') || 'home');
+    var pageId = document.body.getAttribute('data-page') || 'home';
+    renderSeo(data, pageId);
     if (document.getElementById('heroOverlay')) renderHomepage(data);
+    if (pageId !== 'home') renderFooter(data);
+    if (pageId === 'projects') renderProjects(data);
+    if (pageId === 'just-feedback') renderFeedback(data);
+    if (pageId === 'gallery') renderGallery(data);
+    if (pageId === 'get-in-touch') renderContact(data);
   }
   var preview = null;
   try {
@@ -111,7 +342,7 @@
     .then(function (r) { if (!r.ok) throw new Error('data.json ' + r.status); return r.json(); })
     .then(render)
     .catch(function (err) {
-      var el = document.getElementById('overlaySubtext');
+      var el = document.getElementById('overlaySubtext') || document.getElementById('pageIntro');
       if (el) el.textContent = 'This page could not load its settings (data.json).';
       if (window.console) console.error(err);
     });
