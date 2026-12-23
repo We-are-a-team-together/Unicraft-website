@@ -354,25 +354,12 @@
     "headingColour": "#14213d",
     "textColour": "#1d2733",
     "headingSize": "2.2rem",
-    "story": "Tell your story here: how the business started, what you have learned along the way, and how you treat customers and their property.\n\nReplace this example wording in admin with your own. Honest, plain words work best — visitors are deciding whether they trust you in their home or on their site.",
+    "story": "Unicraft Solutions Ltd delivers reliable, high-quality façade and cladding installation across London and the UK. We support contractors and developers with curtain walling, rainscreen cladding, unitised systems, steel framing and specialist architectural elements.\n\nFast mobilisation with a skilled team of 50+ installers.\n\nWhy choose Unicraft?\n• Proven delivery on complex façade and cladding packages\n• Strong problem-solving culture and proactive communication\n• Experience across new-build, refurbishment, commercial, and residential\n• High standards of workmanship and attention to detail\n• Fully compliant with UK construction regulations and site requirements\n• Reliable, flexible, and focused on helping clients meet programme deadlines",
     "photo": "",
     "photoAlt": "",
     "teamHeading": "Meet the team",
     "emptyMessage": "More about us will appear here soon.",
-    "team": [
-      {
-        "name": "Example Person",
-        "role": "Owner",
-        "bio": "One or two sentences about this person: their experience and what they look after. Replace or delete this example in admin.",
-        "photo": ""
-      },
-      {
-        "name": "Another Example Person",
-        "role": "Team member",
-        "bio": "Add a photo if you like. No photo means no blank box — the words simply sit on their own.",
-        "photo": ""
-      }
-    ]
+    "team": []
   },
   "accreditations": {
     "heading": "Accreditations",
