@@ -207,6 +207,11 @@ window.AdminCore = (function () {
     return api(repo + '/contents/' + path + '?ref=' + encodeURIComponent(branch(data)))
       .then(function (file) { return put(file.sha); }, function () { return put(null); });
   }
+  /* Pack D: save/delete arbitrary repository files (per-card JSON and its
+     share-preview page). deleteFile above already erases any repo file. */
+  function saveJsonFile(data, path, value, message) {
+    return saveTextFile(data, path, JSON.stringify(value, null, 2) + '\n', message);
+  }
   function saveSitemap(data) {
     return saveTextFile(data, 'sitemap.xml', buildSitemap(data),
       'Create SEO sitemap from admin');
@@ -221,7 +226,8 @@ window.AdminCore = (function () {
     isUnlocked: isUnlocked, loadData: loadData, saveSlice: saveSlice,
     uploadImage: uploadImage, deleteFile: deleteFile, preview: preview,
     buildSitemap: buildSitemap, saveSitemap: saveSitemap,
-    saveTextFile: saveTextFile, normaliseDomain: normaliseDomain,
+    saveTextFile: saveTextFile, saveJsonFile: saveJsonFile,
+    normaliseDomain: normaliseDomain,
     status: status
   };
 })();
