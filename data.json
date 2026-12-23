@@ -389,7 +389,7 @@
   },
   "questions": {
     "heading": "Questions People Ask",
-    "intro": "Straight answers to the questions customers ask us most. Replace these examples with your own in admin.",
+    "intro": "Straight answers to the questions customers ask us most.",
     "font": "Georgia, 'Times New Roman', serif",
     "headingColour": "#14213d",
     "textColour": "#1d2733",
@@ -397,16 +397,20 @@
     "emptyMessage": "Answers to common questions will appear here soon. In the meantime, get in touch and ask us directly.",
     "items": [
       {
-        "question": "Do you give free quotes?",
-        "answer": "Replace this with your own answer. For example: yes, quotes are free and there is no obligation — tell us about the job and we will come back with a clear price."
+        "question": "What do you install?",
+        "answer": "Curtain walling, rainscreen cladding, unitised systems, steel framing and specialist architectural elements."
       },
       {
-        "question": "Are you insured?",
-        "answer": "Replace this with your own answer about your insurance, in plain words a customer can understand."
+        "question": "Where do you work?",
+        "answer": "London and across the UK."
       },
       {
-        "question": "How long will the work take?",
-        "answer": "Replace this with your own answer. For example: it depends on the job, so we agree a timescale before we start and tell you straight away if anything changes."
+        "question": "How fast can you mobilise?",
+        "answer": "We have a skilled team of 50+ installers and can mobilise quickly across London and the UK."
+      },
+      {
+        "question": "Do you take subcontracting packages?",
+        "answer": "Yes — we welcome invitations to tender and subcontracting opportunities for façade and cladding packages."
       }
     ]
   },
