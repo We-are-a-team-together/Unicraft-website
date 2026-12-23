@@ -412,7 +412,7 @@
   },
   "areas": {
     "heading": "Areas We Cover",
-    "intro": "The towns and postcodes we work in. Replace these examples with your own areas in admin — it helps local customers find you on Google.",
+    "intro": "London and across the UK.",
     "font": "Georgia, 'Times New Roman', serif",
     "headingColour": "#14213d",
     "textColour": "#1d2733",
@@ -420,16 +420,12 @@
     "emptyMessage": "Our coverage areas will be listed here soon. Not sure if we cover your area? Get in touch and ask.",
     "items": [
       {
-        "name": "Example Town",
-        "postcode": "EX1"
+        "name": "London",
+        "postcode": ""
       },
       {
-        "name": "Another Example Town",
-        "postcode": "EX2"
-      },
-      {
-        "name": "Example Village",
-        "postcode": "EX3"
+        "name": "Across the UK",
+        "postcode": ""
       }
     ]
   },
