@@ -1,6 +1,6 @@
 {
   "business": {
-    "address": "",
+    "address": "41 Thirlmere Gardens, Wembley HA9 8RH",
     "branch": "main",
     "colours": {
       "accent": "#f2c14e",
@@ -9,8 +9,8 @@
       "headerText": "#f2c14e",
       "pageBackground": "#ffffff"
     },
-    "companyNumber": "",
-    "email": "",
+    "companyNumber": "14920348",
+    "email": "tofancatalin@unicraft.uk",
     "fonts": {
       "body": "Arial, Helvetica, sans-serif",
       "heading": "Georgia, 'Times New Roman', serif"
@@ -18,11 +18,11 @@
     "logo": "",
     "mobileHeaderStyle": "banner",
     "name": "Unicraft Solutions Ltd",
-    "phone": "",
+    "phone": "+44 (0)7399 582 542",
     "repoName": "Website_creator",
     "repoOwner": "We-are-a-team-together",
-    "shortName": "Your Business",
-    "tagline": "Your tagline go live"
+    "shortName": "Unicraft",
+    "tagline": "No problems — only solutions."
   },
   "gallery": {
     "heading": "Gallery",
