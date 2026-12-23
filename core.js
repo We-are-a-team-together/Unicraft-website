@@ -289,6 +289,13 @@
       '<form class="contact-form" id="contactForm">' +
       '<label for="cf-name">' + esc(section.nameLabel || '') + '</label>' +
       '<input id="cf-name" name="name" type="text" autocomplete="name" required>' +
+      '<span id="projectFields">' +
+      '<label for="cf-company">' + esc(section.companyLabel || 'Company you work for') + '</label>' +
+      '<input id="cf-company" name="company" type="text" autocomplete="organization">' +
+      '<label for="cf-role">' + esc(section.roleLabel || 'Your role') + '</label>' +
+      '<input id="cf-role" name="role" type="text" autocomplete="organization-title" placeholder="For example: QS, contracts manager, director">' +
+      '<label for="cf-location">' + esc(section.locationLabel || 'Project location') + '</label>' +
+      '<input id="cf-location" name="location" type="text"></span>' +
       '<label for="cf-email">' + esc(section.emailLabel || '') + '</label>' +
       '<input id="cf-email" name="email" type="email" autocomplete="email" required>' +
       '<label for="cf-phone">' + esc(section.phoneLabel || '') + '</label>' +
@@ -308,12 +315,14 @@
     var projectBtn = document.getElementById('modeProject');
     var careersBtn = document.getElementById('modeCareers');
     var positionField = document.getElementById('positionField');
+    var projectFields = document.getElementById('projectFields');
     var message = document.getElementById('cf-message');
     function setMode(next) {
       mode = next;
       projectBtn.classList.toggle('active', mode === 'project');
       careersBtn.classList.toggle('active', mode === 'careers');
       positionField.hidden = mode !== 'careers';
+      projectFields.hidden = mode !== 'project';
       message.placeholder = mode === 'careers'
         ? (section.careersMessagePlaceholder || '') : (section.projectMessagePlaceholder || '');
     }
@@ -342,6 +351,11 @@
         (section.emailLabel || 'Email') + ': ' + val('cf-email')
       ];
       if (val('cf-phone')) lines.push((section.phoneLabel || 'Phone') + ': ' + val('cf-phone'));
+      if (mode === 'project') {
+        if (val('cf-company')) lines.push((section.companyLabel || 'Company you work for') + ': ' + val('cf-company'));
+        if (val('cf-role')) lines.push((section.roleLabel || 'Your role') + ': ' + val('cf-role'));
+        if (val('cf-location')) lines.push((section.locationLabel || 'Project location') + ': ' + val('cf-location'));
+      }
       if (mode === 'careers' && val('cf-position')) {
         lines.push((section.positionLabel || 'Position / Trade Role') + ': ' + val('cf-position'));
       }
@@ -366,6 +380,11 @@
         _honey: val('cf-honey')
       };
       if (val('cf-phone')) payload.phone = val('cf-phone');
+      if (mode === 'project') {
+        if (val('cf-company')) payload.company = val('cf-company');
+        if (val('cf-role')) payload.role = val('cf-role');
+        if (val('cf-location')) payload.project_location = val('cf-location');
+      }
       if (mode === 'careers' && val('cf-position')) payload.position = val('cf-position');
       sendBtn.disabled = true;
       note.textContent = section.sendingMessage || 'Sending your enquiry…';
