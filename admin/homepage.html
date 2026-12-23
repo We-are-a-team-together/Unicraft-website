@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Landing Page — Website admin</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main>
+  <p><a href="index.html">← All admin cards</a></p>
+  <h1>Home Landing Page</h1>
+  <p class="help">Here you can edit everything that shows up within the landing
+  page: the background video, the words over it, and the four buttons at the
+  bottom. Your logo and header colours live in Business Details, because they
+  are the same on every page.</p>
+
+  <label for="f-videoUrl">Background video link</label>
+  <input type="url" id="f-videoUrl" data-bind="homepage.videoUrl"
+    placeholder="Paste a YouTube link, or leave empty for a plain background">
+  <p class="field-help">This video plays silently on a loop behind your words.
+  Leave it empty and the homepage shows a plain coloured background instead.</p>
+
+  <label for="f-eyebrow">Small line above the headline</label>
+  <input type="text" id="f-eyebrow" data-bind="homepage.overlay.eyebrow"
+    placeholder="A few words, like: Welcome to">
+  <p class="field-help">The small line visitors read first, over the video.</p>
+
+  <label for="f-headline">Big headline</label>
+  <input type="text" id="f-headline" data-bind="homepage.overlay.headline"
+    placeholder="The main words about your business">
+  <p class="field-help">The biggest words on the homepage. Say what you do, plainly.</p>
+
+  <label for="f-subtext">Sentence under the headline</label>
+  <textarea id="f-subtext" data-bind="homepage.overlay.subtext" rows="3"
+    placeholder="One or two sentences about what your business does and who it helps"></textarea>
+  <p class="field-help">Visitors read this while the video plays behind it.</p>
+
+  <label for="f-size">Headline size</label>
+  <select id="f-size" data-bind="homepage.overlay.size">
+    <option value="1.8rem">Small</option>
+    <option value="2.2rem">Medium</option>
+    <option value="2.6rem">Large</option>
+    <option value="3.2rem">Extra large</option>
+  </select>
+  <p class="field-help">How big the headline words are. Preview to see it.</p>
+
+  <label for="f-colour">Words colour</label>
+  <input type="color" id="f-colour" data-bind="homepage.overlay.colour">
+  <p class="field-help">The colour of the words over the video. White usually reads best on video.</p>
+
+  <label for="f-font">Words font</label>
+  <input type="text" id="f-font" data-bind="homepage.overlay.font"
+    placeholder="For example: Georgia, serif">
+  <p class="field-help">The font for the words over the video.</p>
+
+  <label for="f-position">Words position</label>
+  <select id="f-position" data-bind="homepage.overlay.position">
+    <option value="top">Closer to the header</option>
+    <option value="centre">Centre of the page</option>
+    <option value="bottom">Closer to the bottom buttons</option>
+  </select>
+  <p class="field-help">Where the words sit over the video. Owners differ — pick what looks right in Preview.</p>
+
+  <label>Four buttons at the bottom</label>
+  <p class="field-help">Choose which pages the four big buttons open. Hidden
+  pages never show as buttons.</p>
+  <div id="buttonChoices"></div>
+
+  <p id="status" role="status"></p>
+</main>
+<div class="actions">
+  <button class="secondary" id="previewButton" type="button">Preview</button>
+  <button class="primary" id="saveButton" type="button">Save</button>
+</div>
+<script src="core.js"></script>
+<script>
+'use strict';
+var data = null;
+function getPath(obj, path) {
+  return path.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, obj);
+}
+function setPath(obj, path, value) {
+  var keys = path.split('.'), last = keys.pop();
+  var target = keys.reduce(function (o, k) { return o[k] = o[k] || {}; }, obj);
+  target[last] = value;
+}
+function fill() {
+  document.querySelectorAll('[data-bind]').forEach(function (el) {
+    var value = getPath(data, el.getAttribute('data-bind'));
+    if (value != null) el.value = value;
+  });
+  var choices = document.getElementById('buttonChoices');
+  var visible = (data.pages || []).filter(function (p) {
+    return p.visible !== false && p.id !== 'home';
+  });
+  choices.innerHTML = [0, 1, 2, 3].map(function (i) {
+    var options = visible.map(function (p) {
+      var selected = data.homepage.buttons[i] === p.id ? ' selected' : '';
+      return '<option value="' + AdminCore.esc(p.id) + '"' + selected + '>' +
+        AdminCore.esc(p.label) + '</option>';
+    }).join('');
+    return '<label for="button-' + i + '">Button ' + (i + 1) + '</label>' +
+      '<select id="button-' + i + '">' + options + '</select>';
+  }).join('');
+}
+function collect() {
+  var draft = JSON.parse(JSON.stringify(data));
+  document.querySelectorAll('[data-bind]').forEach(function (el) {
+    setPath(draft, el.getAttribute('data-bind'), el.value);
+  });
+  draft.homepage.buttons = [0, 1, 2, 3].map(function (i) {
+    return document.getElementById('button-' + i).value;
+  });
+  return draft;
+}
+if (!AdminCore.isUnlocked()) location.href = 'index.html';
+AdminCore.loadData().then(function (loaded) { data = loaded; fill(); })
+  .catch(function (err) { AdminCore.status(document.getElementById('status'), err.message, true); });
+document.getElementById('previewButton').addEventListener('click', function () {
+  if (data) AdminCore.preview(collect());
+});
+document.getElementById('saveButton').addEventListener('click', function () {
+  if (!data) return;
+  var statusEl = document.getElementById('status');
+  var draft = collect();
+  AdminCore.status(statusEl, 'Saving…', false);
+  AdminCore.saveSlice(draft, ['homepage'], { homepage: draft.homepage },
+    'Update Home Landing Page from admin')
+    .then(function (merged) {
+      data = merged; fill();
+      AdminCore.status(statusEl, 'Saved. Your homepage now uses these settings.', false);
+    })
+    .catch(function (err) {
+      AdminCore.status(statusEl, 'Save failed: ' + err.message, true);
+    });
+});
+</script>
+</body>
+</html>

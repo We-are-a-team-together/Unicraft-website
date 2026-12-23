@@ -1,0 +1,175 @@
+'use strict';
+/* Shared admin core. One door for token, loading and saving.
+   - Token lives in sessionStorage only (gone when the tab closes), never in code.
+   - Each slice merge-saves ONLY its own top-level slice of data.json, fetched
+     fresh from GitHub first, so one card cannot wipe another card's changes.
+   - Repository owner/name come from Business Details, so saving works on a
+     custom domain too, not only on a github.io address.
+   - Images upload as files into the repository; replacing deletes the old file. */
+window.AdminCore = (function () {
+  var TOKEN_KEY = 'wc_admin_token';
+  function token() { return sessionStorage.getItem(TOKEN_KEY) || ''; }
+  function setToken(value) {
+    if (value) sessionStorage.setItem(TOKEN_KEY, value);
+    else sessionStorage.removeItem(TOKEN_KEY);
+  }
+  function esc(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function greeting(date) {
+    var h = (date || new Date()).getHours();
+    if (h < 12) return 'Good morning';
+    if (h < 18) return 'Good afternoon';
+    return 'Good evening';
+  }
+  function api(path, options) {
+    options = options || {};
+    options.headers = Object.assign({
+      'Accept': 'application/vnd.github+json',
+      'Authorization': 'Bearer ' + token()
+    }, options.headers || {});
+    return fetch('https://api.github.com' + path, options).then(function (r) {
+      return r.text().then(function (text) {
+        var body = null;
+        try { body = text ? JSON.parse(text) : null; } catch (e) { body = null; }
+        if (!r.ok) {
+          var msg = (body && body.message) || ('GitHub said ' + r.status);
+          throw new Error(msg);
+        }
+        return body;
+      });
+    });
+  }
+  function repoPath(data) {
+    var b = (data && data.business) || {};
+    if (!b.repoOwner || !b.repoName) return '';
+    return '/repos/' + encodeURIComponent(b.repoOwner) + '/' + encodeURIComponent(b.repoName);
+  }
+  function branch(data) { return ((data && data.business) || {}).branch || 'main'; }
+  function b64encodeUtf8(text) {
+    return btoa(unescape(encodeURIComponent(text)));
+  }
+  function b64decodeUtf8(b64) {
+    return decodeURIComponent(escape(atob(String(b64).replace(/\s/g, ''))));
+  }
+  /* Check the token is real. If the repository is configured, also check
+     this token can see it. Returns the GitHub login name. */
+  function unlock(candidate, data) {
+    setToken(candidate);
+    return api('/user').then(function (user) {
+      var repo = repoPath(data);
+      if (!repo) return user.login;
+      return api(repo).then(function () { return user.login; });
+    }).catch(function (err) { setToken(''); throw err; });
+  }
+  function lock() { setToken(''); }
+  function isUnlocked() { return !!token(); }
+  /* Load the live data.json next to the admin folder. Works before the
+     repository fields are filled in, and on any domain. */
+  function loadData() {
+    return fetch('../data.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('Could not load data.json (' + r.status + ')');
+      return r.json();
+    });
+  }
+  function fetchRemoteData(data) {
+    var repo = repoPath(data);
+    if (!repo) {
+      return Promise.reject(new Error(
+        'Set the GitHub owner and repository name in Business Details first, so Save knows where to publish.'));
+    }
+    return api(repo + '/contents/data.json?ref=' + encodeURIComponent(branch(data)))
+      .then(function (file) {
+        return { data: JSON.parse(b64decodeUtf8(file.content)), sha: file.sha };
+      });
+  }
+  /* Merge-save one slice: fetch the newest data.json, replace only the
+     named top-level keys, commit it back. Other slices stay untouched. */
+  function saveSlice(currentData, sliceKeys, sliceValues, message) {
+    return fetchRemoteData(currentData).then(function (remote) {
+      var merged = remote.data;
+      sliceKeys.forEach(function (key) { merged[key] = sliceValues[key]; });
+      return api(repoPath(currentData) + '/contents/data.json', {
+        method: 'PUT',
+        body: JSON.stringify({
+          message: message || ('Update ' + sliceKeys.join(', ') + ' from admin'),
+          content: b64encodeUtf8(JSON.stringify(merged, null, 2) + '\n'),
+          sha: remote.sha,
+          branch: branch(currentData)
+        })
+      }).then(function () { return merged; });
+    });
+  }
+  function fileToBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        resolve(String(reader.result).split(',')[1] || '');
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+  function safeName(name) {
+    return String(name || 'image').toLowerCase().replace(/[^a-z0-9._-]+/g, '-');
+  }
+  /* Upload an image as a repository file. If oldPath is a repository file,
+     delete it afterwards so replaced images do not pile up. Note: the
+     upload goes live immediately, separately from Save — abandoning a
+     draft does not undo an upload (the old file is already deleted). */
+  function uploadImage(data, file, oldPath) {
+    var repo = repoPath(data);
+    if (!repo) {
+      return Promise.reject(new Error(
+        'Set the GitHub owner and repository name in Business Details before uploading images.'));
+    }
+    var path = 'assets/uploads/' + Date.now() + '-' + safeName(file.name);
+    return fileToBase64(file).then(function (content) {
+      return api(repo + '/contents/' + path, {
+        method: 'PUT',
+        body: JSON.stringify({
+          message: 'Upload image ' + path + ' from admin',
+          content: content,
+          branch: branch(data)
+        })
+      });
+    }).then(function () {
+      if (oldPath && oldPath.indexOf('assets/uploads/') === 0 && oldPath !== path) {
+        return deleteFile(data, oldPath).then(function () { return path; }, function () { return path; });
+      }
+      return path;
+    });
+  }
+  function deleteFile(data, path) {
+    var repo = repoPath(data);
+    return api(repo + '/contents/' + path + '?ref=' + encodeURIComponent(branch(data)))
+      .then(function (file) {
+        return api(repo + '/contents/' + path, {
+          method: 'DELETE',
+          body: JSON.stringify({
+            message: 'Delete ' + path + ' from admin',
+            sha: file.sha,
+            branch: branch(data)
+          })
+        });
+      });
+  }
+  /* Preview: hand the unsaved draft to the homepage in this tab only. */
+  function preview(draftData) {
+    sessionStorage.setItem('wc_preview_data', JSON.stringify(draftData));
+    window.open('../index.html?preview=1', '_blank');
+  }
+  function status(el, message, isError) {
+    if (!el) return;
+    el.textContent = message;
+    el.style.color = isError ? '#b00020' : '#146c2e';
+  }
+  return {
+    esc: esc, greeting: greeting, unlock: unlock, lock: lock,
+    isUnlocked: isUnlocked, loadData: loadData, saveSlice: saveSlice,
+    uploadImage: uploadImage, deleteFile: deleteFile, preview: preview,
+    status: status
+  };
+})();

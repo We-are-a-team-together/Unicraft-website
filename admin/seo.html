@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO — being found on Google — Website admin</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main>
+  <p><a href="index.html">← All admin cards</a></p>
+  <h1>SEO — being found on Google</h1>
+  <p class="help">The title and description Google shows for every page.</p>
+  <p class="help"><strong>Coming in Pack C.</strong> This card is a placeholder in
+  Pack A so the admin home is complete. Nothing here can be edited or saved yet,
+  and the matching website page is not built yet either.</p>
+  <p id="status" role="status"></p>
+</main>
+<div class="actions">
+  <button class="secondary" type="button" disabled>Preview</button>
+  <button class="primary" type="button" disabled>Save</button>
+</div>
+<script src="core.js"></script>
+<script>
+'use strict';
+if (!AdminCore.isUnlocked()) location.href = 'index.html';
+AdminCore.loadData().catch(function (err) {
+  AdminCore.status(document.getElementById('status'), err.message, true);
+});
+</script>
+</body>
+</html>
