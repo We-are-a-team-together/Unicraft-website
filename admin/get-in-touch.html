@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get in Touch — Website admin</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="admin.css?v=6">
+<link rel="stylesheet" href="admin.css?v=8">
 </head>
 <body>
 <main>
@@ -54,6 +54,38 @@
     placeholder="Leave empty to use the project email">
   <p class="field-help">A separate inbox for job enquiries, if you want one.</p>
 
+  <h2 style="margin-top:32px">How enquiries are sent</h2>
+  <label for="f-sendMethod">Sending method</label>
+  <select id="f-sendMethod" data-bind="contact.sendMethod">
+    <option value="formsubmit">FormSubmit — sends straight to your inbox (recommended)</option>
+    <option value="mailto">Visitor's email app — opens their email with the message ready</option>
+  </select>
+  <p class="field-help">With <strong>FormSubmit</strong>, tapping Send delivers the
+  enquiry straight to the email address above — the visitor needs no email app
+  set up, which is why it is recommended. FormSubmit is a free third-party
+  service: enquiries pass through FormSubmit on their way to you, and spam
+  protection is included. One thing to know: the <strong>first</strong> enquiry
+  sent to a new email address makes FormSubmit send that inbox an activation
+  email — click the link in it once, and every enquiry after that arrives
+  directly. Send yourself a test enquiry after switching this on, so the
+  activation is done before a real customer writes. With
+  <strong>visitor's email app</strong>, Send opens the visitor's own email app
+  with the message ready for them to send; if they have no email app set up,
+  nothing is sent.</p>
+  <label for="f-sendingMessage">Message while sending (FormSubmit only)</label>
+  <input type="text" id="f-sendingMessage" data-bind="contact.sendingMessage"
+    placeholder="For example: Sending your enquiry…">
+  <p class="field-help">Shown for the moment while the enquiry is on its way. Leave empty to use the example.</p>
+  <label for="f-successMessage">Message after a successful send (FormSubmit only)</label>
+  <input type="text" id="f-successMessage" data-bind="contact.successMessage"
+    placeholder="For example: Thank you — your enquiry has been sent.">
+  <p class="field-help">Shown once the enquiry has been delivered. Leave empty to use the example.</p>
+  <label for="f-failureMessage">Message if sending fails (FormSubmit only)</label>
+  <input type="text" id="f-failureMessage" data-bind="contact.failureMessage"
+    placeholder="For example: Sorry, your enquiry could not be sent. Please email us directly:">
+  <p class="field-help">Shown if FormSubmit cannot deliver, with your email address
+  as a tappable link underneath the words. Leave empty to use the example.</p>
+
   <h2 style="margin-top:32px">Form labels</h2>
   <p class="help">Every word on the form can be changed here.</p>
   <label for="f-nameLabel">Name box label</label>
@@ -81,7 +113,7 @@
   <p class="field-help">Light grey hint words inside the empty message box in careers mode.</p>
   <label for="f-sendButton">Send button words</label>
   <input type="text" id="f-sendButton" data-bind="contact.sendButton" placeholder="For example: Send enquiry">
-  <p class="field-help">Sending opens the visitor's own email app with the message ready to send.</p>
+  <p class="field-help">The words on the button that sends the enquiry, whichever sending method you chose above.</p>
   <label for="f-subjectPrefix">Email subject starts with</label>
   <input type="text" id="f-subjectPrefix" data-bind="contact.subjectPrefix" placeholder="For example: Website enquiry">
   <p class="field-help">The subject line of the email you receive, so you can spot website enquiries.</p>
@@ -96,7 +128,7 @@
   <button class="secondary" id="previewButton" type="button">Preview</button>
   <button class="primary" id="saveButton" type="button">Save</button>
 </div>
-<script src="core.js?v=6"></script>
+<script src="core.js?v=8"></script>
 <script>
 'use strict';
 
@@ -146,7 +178,15 @@ AdminCore.loadData().then(function (loaded) { data = loaded; fill(); })
   .catch(function (err) { status(err.message, true); });
 
 function collect() { return collectBound(); }
-function fill() { fillBound(); AdminCore.mountPageVisibility(data, 'get-in-touch'); }
+function fill() {
+  fillBound();
+  /* Old data has no sendMethod: it behaved as mailto, so show mailto
+     selected instead of silently switching the owner to FormSubmit. */
+  if (!data.contact || !data.contact.sendMethod) {
+    document.getElementById('f-sendMethod').value = 'mailto';
+  }
+  AdminCore.mountPageVisibility(data, 'get-in-touch');
+}
 wireSave('contact', 'get-in-touch.html', 'Get in Touch');
 
 </script>

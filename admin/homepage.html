@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home Landing Page — Website admin</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="admin.css?v=6">
+<link rel="stylesheet" href="admin.css?v=8">
 </head>
 <body>
 <main>
@@ -16,11 +16,39 @@
   bottom. Your logo and header colours live in Business Details, because they
   are the same on every page.</p>
 
-  <label for="f-videoUrl">Background video link</label>
-  <input type="url" id="f-videoUrl" data-bind="homepage.videoUrl"
-    placeholder="Paste a YouTube link, or leave empty for a plain background">
+  <label for="f-videoSource">Background video</label>
+  <select id="f-videoSource" data-bind="homepage.videoSource">
+    <option value="file">Uploaded video file (recommended, no YouTube buttons)</option>
+    <option value="youtube">YouTube link</option>
+  </select>
   <p class="field-help">This video plays silently on a loop behind your words.
-  Leave it empty and the homepage shows a plain coloured background instead.</p>
+  An uploaded file is recommended: it fills the screen cleanly with no
+  YouTube play buttons, title or branding. A YouTube link works too, but
+  YouTube can still show its own buttons, especially on iPhones.</p>
+
+  <div id="videoFileBox">
+    <label for="f-videoFile">Upload a video file (MP4 or WebM)</label>
+    <input type="file" id="f-videoFile" accept="video/mp4,video/webm,.mp4,.webm">
+    <p class="field-help">Best is a short, silent loop, landscape (wide) if you
+    can, and under about 15MB so the homepage loads fast on phones. Files
+    over 15MB get a warning; over 25MB cannot be uploaded this way at all.
+    Like pictures, the upload goes live straight away, before Save — then
+    press Save below to make the homepage use it. Replacing a video erases
+    the old file.</p>
+    <p class="field-help" id="currentVideoFile"></p>
+    <video id="videoPreview" muted loop playsinline controls
+      style="display:none;max-width:100%;border-radius:12px"></video>
+    <p><button class="secondary" id="eraseVideoButton" type="button"
+      style="display:none">Erase uploaded video</button></p>
+  </div>
+
+  <div id="videoUrlBox">
+    <label for="f-videoUrl">Background video link</label>
+    <input type="url" id="f-videoUrl" data-bind="homepage.videoUrl"
+      placeholder="Paste a YouTube link, or leave empty for a plain background">
+    <p class="field-help">Leave it empty and the homepage shows a plain
+    coloured background instead.</p>
+  </div>
 
   <label for="f-eyebrow">Small line above the headline</label>
   <input type="text" id="f-eyebrow" data-bind="homepage.overlay.eyebrow"
@@ -75,7 +103,7 @@
   <button class="secondary" id="previewButton" type="button">Preview</button>
   <button class="primary" id="saveButton" type="button">Save</button>
 </div>
-<script src="core.js?v=6"></script>
+<script src="core.js?v=8"></script>
 <script>
 'use strict';
 var data = null;
@@ -87,11 +115,41 @@ function setPath(obj, path, value) {
   var target = keys.reduce(function (o, k) { return o[k] = o[k] || {}; }, obj);
   target[last] = value;
 }
+function videoSource() {
+  var home = data.homepage || {};
+  return home.videoSource || (home.videoFile ? 'file' : 'youtube');
+}
+function showVideoBoxes() {
+  var source = document.getElementById('f-videoSource').value;
+  document.getElementById('videoFileBox').style.display =
+    source === 'file' ? '' : 'none';
+  document.getElementById('videoUrlBox').style.display =
+    source === 'file' ? 'none' : '';
+}
+function showCurrentVideo() {
+  var path = (data.homepage && data.homepage.videoFile) || '';
+  document.getElementById('currentVideoFile').textContent = path
+    ? 'Current uploaded video: ' + path
+    : 'No video file uploaded yet.';
+  document.getElementById('eraseVideoButton').style.display =
+    path ? '' : 'none';
+  var preview = document.getElementById('videoPreview');
+  if (path && !preview.dataset.localPreview) {
+    preview.src = '../' + path;
+    preview.style.display = 'block';
+  } else if (!path) {
+    preview.removeAttribute('src');
+    preview.style.display = 'none';
+  }
+}
 function fill() {
   document.querySelectorAll('[data-bind]').forEach(function (el) {
     var value = getPath(data, el.getAttribute('data-bind'));
     if (value != null) el.value = value;
   });
+  document.getElementById('f-videoSource').value = videoSource();
+  showVideoBoxes();
+  showCurrentVideo();
   var choices = document.getElementById('buttonChoices');
   var visible = (data.pages || []).filter(function (p) {
     return p.visible !== false && p.id !== 'home';
@@ -115,6 +173,7 @@ function collect() {
   document.querySelectorAll('[data-bind]').forEach(function (el) {
     setPath(draft, el.getAttribute('data-bind'), el.value);
   });
+  draft.homepage.videoFile = (data.homepage && data.homepage.videoFile) || '';
   draft.homepage.buttons = [0, 1, 2, 3].map(function (i) {
     return document.getElementById('button-' + i).value;
   });
@@ -123,6 +182,70 @@ function collect() {
 if (!AdminCore.isUnlocked()) location.href = 'index.html';
 AdminCore.loadData().then(function (loaded) { data = loaded; fill(); })
   .catch(function (err) { AdminCore.status(document.getElementById('status'), err.message, true); });
+document.getElementById('f-videoSource').addEventListener('change', showVideoBoxes);
+document.getElementById('f-videoFile').addEventListener('change', function (event) {
+  var file = event.target.files[0];
+  if (!file || !data) return;
+  var statusEl = document.getElementById('status');
+  var mb = file.size / (1024 * 1024);
+  if (!/\.(mp4|webm)$/i.test(file.name)) {
+    AdminCore.status(statusEl, 'Please choose an MP4 or WebM video file.', true);
+    event.target.value = '';
+    return;
+  }
+  if (mb > 25) {
+    AdminCore.status(statusEl, 'That video is ' + mb.toFixed(1) +
+      'MB — over the 25MB limit for uploading this way. Please use a ' +
+      'shorter or more compressed clip, under about 15MB if you can.', true);
+    event.target.value = '';
+    return;
+  }
+  if (mb > 15 && !window.confirm('This video is ' + mb.toFixed(1) +
+      'MB. Bigger than about 15MB makes the homepage slow to load on ' +
+      'phones. Upload it anyway?')) {
+    event.target.value = '';
+    return;
+  }
+  /* Show the just-picked file straight away, before it finishes uploading. */
+  var preview = document.getElementById('videoPreview');
+  preview.dataset.localPreview = '1';
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = 'block';
+  AdminCore.status(statusEl, 'Uploading your video (' + mb.toFixed(1) +
+    'MB)… this can take a little while, please keep this page open.', false);
+  AdminCore.uploadVideo(collect(), file,
+    (data.homepage && data.homepage.videoFile) || '').then(function (path) {
+    data.homepage.videoFile = path;
+    data.homepage.videoSource = 'file';
+    document.getElementById('f-videoSource').value = 'file';
+    showVideoBoxes();
+    showCurrentVideo();
+    AdminCore.status(statusEl, 'Video uploaded. Press Save to publish it ' +
+      'as the homepage background.', false);
+  }).catch(function (err) {
+    AdminCore.status(statusEl, 'Video upload failed: ' + err.message, true);
+  });
+  event.target.value = '';
+});
+document.getElementById('eraseVideoButton').addEventListener('click', function () {
+  var path = (data.homepage && data.homepage.videoFile) || '';
+  if (!path) return;
+  if (!window.confirm('Erase the uploaded homepage video completely?')) return;
+  var statusEl = document.getElementById('status');
+  AdminCore.status(statusEl, 'Erasing your video…', false);
+  AdminCore.deleteFile(collect(), path).then(function () {
+    return 'erased';
+  }, function () {
+    return 'already gone';
+  }).then(function (how) {
+    data.homepage.videoFile = '';
+    var preview = document.getElementById('videoPreview');
+    delete preview.dataset.localPreview;
+    showCurrentVideo();
+    AdminCore.status(statusEl, 'Video ' + how +
+      '. Press Save to publish the change.', false);
+  });
+});
 document.getElementById('previewButton').addEventListener('click', function () {
   if (data) AdminCore.preview(collect());
 });

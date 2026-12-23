@@ -154,6 +154,40 @@ window.AdminCore = (function () {
       return path;
     });
   }
+  /* Fix 5: upload a homepage background video (MP4/WebM) as a repository
+     file under assets/video/. Same behaviour as image upload: it goes live
+     immediately, separately from Save, and replacing deletes the old file
+     so videos do not pile up. Size guidance/limits live in the Homepage
+     card; this only refuses files GitHub's Contents API cannot take. */
+  var VIDEO_HARD_LIMIT = 25 * 1024 * 1024;
+  function uploadVideo(data, file, oldPath) {
+    var repo = repoPath(data);
+    if (!repo) {
+      return Promise.reject(new Error(
+        'Set the GitHub owner and repository name in Business Details before uploading a video.'));
+    }
+    if (file.size > VIDEO_HARD_LIMIT) {
+      return Promise.reject(new Error(
+        'That video is bigger than 25MB, which is too big to upload this way. ' +
+        'Please use a shorter or more compressed clip — under about 15MB is best.'));
+    }
+    var path = 'assets/video/' + Date.now() + '-' + safeName(file.name);
+    return fileToBase64(file).then(function (content) {
+      return api(repo + '/contents/' + path, {
+        method: 'PUT',
+        body: JSON.stringify({
+          message: 'Upload homepage video ' + path + ' from admin',
+          content: content,
+          branch: branch(data)
+        })
+      });
+    }).then(function () {
+      if (oldPath && oldPath.indexOf('assets/video/') === 0 && oldPath !== path) {
+        return deleteFile(data, oldPath).then(function () { return path; }, function () { return path; });
+      }
+      return path;
+    });
+  }
   function deleteFile(data, path) {
     var repo = repoPath(data);
     return api(repo + '/contents/' + path + '?ref=' + encodeURIComponent(branch(data)))
@@ -279,7 +313,8 @@ window.AdminCore = (function () {
   return {
     esc: esc, greeting: greeting, unlock: unlock, lock: lock,
     isUnlocked: isUnlocked, loadData: loadData, saveSlice: saveSlice,
-    uploadImage: uploadImage, deleteFile: deleteFile, preview: preview,
+    uploadImage: uploadImage, uploadVideo: uploadVideo,
+    deleteFile: deleteFile, preview: preview,
     buildSitemap: buildSitemap, saveSitemap: saveSitemap,
     saveTextFile: saveTextFile, saveJsonFile: saveJsonFile,
     normaliseDomain: normaliseDomain,
