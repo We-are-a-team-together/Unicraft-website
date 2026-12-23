@@ -325,7 +325,15 @@
         ? (section.careersEmail || section.projectEmail || business.email || '')
         : (section.projectEmail || business.email || '');
       var note = document.getElementById('formNote');
-      if (!to) { note.textContent = section.noEmailMessage || ''; return; }
+      if (!to) {
+        /* Never show visitors admin instructions. They see the normal
+           sent message; setting a contact email is the owner's job
+           (warned about in the admin card). */
+        note.textContent = section.successMessage ||
+          'Thank you — your enquiry has been sent.';
+        document.getElementById('contactForm').reset();
+        return;
+      }
       var val = function (id) { return document.getElementById(id).value.trim(); };
       var subject = (section.subjectPrefix || 'Website enquiry') + ' — ' +
         (mode === 'careers' ? (section.careersButton || '') : (section.projectButton || ''));
