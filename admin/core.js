@@ -132,6 +132,32 @@ window.AdminCore = (function () {
      delete it afterwards so replaced images do not pile up. Note: the
      upload goes live immediately, separately from Save — abandoning a
      draft does not undo an upload (the old file is already deleted). */
+  /* Fix 11: shrink photos before upload so pages load fast.
+     Max 1600px wide/tall, JPEG quality 0.82. Small files and
+     non-photo formats (PNG logos with transparency, SVG) pass through. */
+  function compressImage(file) {
+    if (!/^image\/(jpeg|webp)$/i.test(file.type || '') || file.size < 250000) {
+      return Promise.resolve(file);
+    }
+    return new Promise(function (resolve) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+        if (scale === 1 && file.size < 600000) { resolve(file); return; }
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.naturalWidth * scale);
+        canvas.height = Math.round(img.naturalHeight * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob(function (blob) {
+          resolve(blob && blob.size < file.size ? blob : file);
+        }, 'image/jpeg', 0.82);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+      img.src = url;
+    });
+  }
   function uploadImage(data, file, oldPath) {
     var repo = repoPath(data);
     if (!repo) {
@@ -139,7 +165,10 @@ window.AdminCore = (function () {
         'Set the GitHub owner and repository name in Business Details before uploading images.'));
     }
     var path = 'assets/uploads/' + Date.now() + '-' + safeName(file.name);
-    return fileToBase64(file).then(function (content) {
+    return compressImage(file).then(function (ready) {
+      if (ready !== file) path = path.replace(/\.[a-z0-9]+$/i, '.jpg');
+      return fileToBase64(ready);
+    }).then(function (content) {
       return api(repo + '/contents/' + path, {
         method: 'PUT',
         body: JSON.stringify({
