@@ -319,6 +319,117 @@
         '&body=' + encodeURIComponent(lines.join('\n'));
     });
   }
+  function emptyBox(section) {
+    return '<div class="empty-message">' + esc(section.emptyMessage || '') + '</div>';
+  }
+  /* Our Craft (Services for Google): services list, optional image per
+     service, no image means no blank box (items 6, 16, 17). */
+  function renderCraft(data) {
+    var section = data.craft || {};
+    pageHead(section);
+    var wrap = document.getElementById('pageContent');
+    if (!wrap) return;
+    var items = section.items || [];
+    if (!items.length) { wrap.innerHTML = emptyBox(section); return; }
+    wrap.innerHTML = '<div class="card-grid">' + items.map(function (item) {
+      return '<article class="info-card">' +
+        (item.image ? '<img class="info-card-img" src="' + esc(item.image) + '" alt="' + esc(item.title || '') + '" loading="lazy">' : '') +
+        (item.title ? '<h2>' + esc(item.title) + '</h2>' : '') +
+        (item.description ? '<p>' + esc(item.description) + '</p>' : '') +
+        '</article>';
+    }).join('') + '</div>';
+  }
+  /* Behind the Tools (About for Google): story, optional photo, optional
+     team list. No photo/team means nothing extra shows (items 7, 16). */
+  function renderAbout(data) {
+    var section = data.about || {};
+    pageHead(section);
+    var wrap = document.getElementById('pageContent');
+    if (!wrap) return;
+    var html = '';
+    if (section.photo) {
+      html += '<img class="about-photo" src="' + esc(section.photo) + '" alt="' + esc(section.photoAlt || '') + '">';
+    }
+    if (section.story) html += '<div class="story-text">' + esc(section.story) + '</div>';
+    var team = section.team || [];
+    if (team.length) {
+      if (section.teamHeading) html += '<h2 class="section-heading">' + esc(section.teamHeading) + '</h2>';
+      html += '<div class="card-grid">' + team.map(function (person) {
+        return '<article class="info-card">' +
+          (person.photo ? '<img class="person-photo" src="' + esc(person.photo) + '" alt="' + esc(person.name || '') + '" loading="lazy">' : '') +
+          (person.name ? '<h3>' + esc(person.name) + '</h3>' : '') +
+          (person.role ? '<p class="person-role">' + esc(person.role) + '</p>' : '') +
+          (person.bio ? '<p>' + esc(person.bio) + '</p>' : '') +
+          '</article>';
+      }).join('') + '</div>';
+    }
+    wrap.innerHTML = html || emptyBox(section);
+  }
+  /* Accreditations: name, number, expiry, optional logo. Empty fields and
+     missing logos show nothing — no blanks (items 8, 16, 17). */
+  function renderAccreditations(data) {
+    var section = data.accreditations || {};
+    pageHead(section);
+    var wrap = document.getElementById('pageContent');
+    if (!wrap) return;
+    var items = section.items || [];
+    if (!items.length) { wrap.innerHTML = emptyBox(section); return; }
+    wrap.innerHTML = '<div class="card-grid">' + items.map(function (item) {
+      return '<article class="info-card">' +
+        (item.logo ? '<img class="accreditation-logo" src="' + esc(item.logo) + '" alt="' + esc(item.name || '') + '" loading="lazy">' : '') +
+        (item.name ? '<h2>' + esc(item.name) + '</h2>' : '') +
+        (item.number ? '<p class="detail-line">Number: ' + esc(item.number) + '</p>' : '') +
+        (item.expiry ? '<p class="detail-line">Expires: ' + esc(item.expiry) + '</p>' : '') +
+        (item.description ? '<p>' + esc(item.description) + '</p>' : '') +
+        '</article>';
+    }).join('') + '</div>';
+  }
+  /* Legal: proper Terms + Privacy sections; only the menu label is
+     playful (item 9). Blank lines in the text become paragraphs. */
+  function legalParagraphs(text) {
+    return String(text || '').split(/\n\s*\n/).filter(function (p) { return p.trim(); })
+      .map(function (p) { return '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>'; }).join('');
+  }
+  function renderLegal(data) {
+    var section = data.legal || {};
+    pageHead(section);
+    var wrap = document.getElementById('pageContent');
+    if (!wrap) return;
+    var html = '';
+    if (section.termsHeading) html += '<h2 class="section-heading">' + esc(section.termsHeading) + '</h2>';
+    html += '<div class="legal-text">' + legalParagraphs(section.termsText) + '</div>';
+    if (section.privacyHeading) html += '<h2 class="section-heading">' + esc(section.privacyHeading) + '</h2>';
+    html += '<div class="legal-text">' + legalParagraphs(section.privacyText) + '</div>';
+    wrap.innerHTML = html;
+  }
+  /* Questions People Ask: question/answer list (item 10). */
+  function renderQuestions(data) {
+    var section = data.questions || {};
+    pageHead(section);
+    var wrap = document.getElementById('pageContent');
+    if (!wrap) return;
+    var items = section.items || [];
+    if (!items.length) { wrap.innerHTML = emptyBox(section); return; }
+    wrap.innerHTML = items.map(function (item) {
+      return '<article class="faq-entry">' +
+        (item.question ? '<h2>' + esc(item.question) + '</h2>' : '') +
+        (item.answer ? '<p>' + esc(item.answer) + '</p>' : '') +
+        '</article>';
+    }).join('');
+  }
+  /* Areas We Cover: town/postcode list for local search (item 10). */
+  function renderAreas(data) {
+    var section = data.areas || {};
+    pageHead(section);
+    var wrap = document.getElementById('pageContent');
+    if (!wrap) return;
+    var items = section.items || [];
+    if (!items.length) { wrap.innerHTML = emptyBox(section); return; }
+    wrap.innerHTML = '<ul class="areas-list">' + items.map(function (item) {
+      var label = [item.name, item.postcode].filter(function (v) { return v; }).join(' — ');
+      return label ? '<li>' + esc(label) + '</li>' : '';
+    }).join('') + '</ul>';
+  }
   function render(data) {
     applyBranding(data);
     renderMenu(data);
@@ -330,6 +441,12 @@
     if (pageId === 'just-feedback') renderFeedback(data);
     if (pageId === 'gallery') renderGallery(data);
     if (pageId === 'get-in-touch') renderContact(data);
+    if (pageId === 'our-craft') renderCraft(data);
+    if (pageId === 'behind-the-tools') renderAbout(data);
+    if (pageId === 'accreditations') renderAccreditations(data);
+    if (pageId === 'legal') renderLegal(data);
+    if (pageId === 'questions') renderQuestions(data);
+    if (pageId === 'areas') renderAreas(data);
   }
   var preview = null;
   try {

@@ -54,6 +54,29 @@ form.contact-form label{font-weight:700;margin-top:12px}
 form.contact-form input,form.contact-form textarea{width:100%;padding:12px;border:1px solid #b9c3d0;border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:#1d2733}
 form.contact-form button[type=submit]{margin-top:20px;padding:15px;border:0;border-radius:12px;background:var(--header-bg,#14213d);color:var(--header-text,#f2c14e);font-size:1.05rem;font-weight:700;cursor:pointer}
 .form-note{line-height:1.5}
+/* Our Craft / Behind the Tools / Accreditations cards */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.info-card{border:1px solid #d8dee7;border-radius:16px;padding:22px}
+.info-card h2,.info-card h3{margin:0 0 8px;line-height:1.3}
+.info-card p{margin:0 0 8px;line-height:1.6}
+.info-card-img{width:100%;height:180px;object-fit:cover;border-radius:12px;display:block;margin-bottom:14px;background:#e8edf3}
+.person-photo{width:110px;height:110px;object-fit:cover;border-radius:50%;display:block;margin-bottom:12px;background:#e8edf3}
+.person-role{font-weight:700;opacity:.75}
+.accreditation-logo{max-height:72px;max-width:230px;object-fit:contain;display:block;margin-bottom:12px}
+.detail-line{font-weight:700}
+/* Behind the Tools story / Legal text */
+.about-photo{width:100%;max-height:460px;object-fit:cover;border-radius:16px;display:block;margin-bottom:24px;background:#e8edf3}
+.story-text{line-height:1.7;white-space:pre-line;max-width:760px;margin-bottom:8px}
+.section-heading{margin:36px 0 14px;line-height:1.25}
+.legal-text{line-height:1.7;max-width:760px}
+.legal-text p{margin:0 0 14px}
+/* Questions People Ask */
+.faq-entry{border-bottom:1px solid #d8dee7;padding:18px 0}
+.faq-entry h2{margin:0 0 8px;font-size:1.2rem;line-height:1.35}
+.faq-entry p{margin:0;line-height:1.65;max-width:760px}
+/* Areas We Cover */
+.areas-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.areas-list li{border:1px solid #d8dee7;border-radius:12px;padding:14px 16px;font-weight:700}
 /* Footer: inner pages only, never the homepage (plan item 12) */
 footer.site-footer{background:var(--header-bg,#14213d);color:var(--header-text,#f2c14e);padding:28px 18px;margin-top:20px}
 .footer-inner{max-width:980px;margin:0 auto;display:grid;gap:6px;line-height:1.5}

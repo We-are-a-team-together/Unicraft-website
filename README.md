@@ -1,4 +1,4 @@
-# Website_creator — Packs A + B
+# Website_creator — Packs A + B + C
 
 Fresh code from scratch. Blank reusable template: placeholder content only,
 no real business name, logo, footage, contact details or API keys anywhere.
@@ -83,6 +83,54 @@ no real business name, logo, footage, contact details or API keys anywhere.
   `contact` sections with clearly replaceable placeholder examples
   ("Example Project One", "Example Customer", …). Pack A data untouched.
 
+## Pack C (Our Craft, Behind the Tools, Accreditations, Legal, Questions, Areas, SEO)
+
+- `our-craft.html` — Services page (menu name Our Craft, Google title
+  Services): services list with title, description and optional photo per
+  service; no photo means no blank box.
+- `behind-the-tools.html` — About page (menu name Behind the Tools, Google
+  title About): story, optional main photo, optional team list (name, role,
+  a few words, optional photo). No team means no team section.
+- `accreditations.html` — name, checkable number, expiry and optional logo
+  per accreditation. Ships with an empty list on purpose (no fake
+  credentials in the blank template) and a friendly placeholder message;
+  owners with nothing to show hide the page instead.
+- `legal.html` — proper Terms of Service + Privacy Policy sections with
+  decent, clearly replaceable example wording; only the two-line menu label
+  ("Just boring" / "small print") is playful.
+- `questions.html` — Questions People Ask: question/answer list with
+  example free-quotes / insured / timescales answers to replace.
+- `areas.html` — Areas We Cover: town + postcode-area list for local
+  search, with clearly marked example towns.
+- `core.js` extended — renderers for the six Pack C pages; every heading,
+  intro, font, colour and size comes from `data.json`, empty lists show an
+  editable friendly message, optional images/fields show nothing when empty.
+- `admin/our-craft.html`, `admin/behind-the-tools.html`,
+  `admin/accreditations.html`, `admin/questions.html`, `admin/areas.html` —
+  working slices: heading/intro/font/colours/size, add/edit/delete/reorder
+  list entries, image uploads as repository files (replace erases the old
+  file, erase/delete removes it). Preview (including just-picked images)
+  + Save, plain-English explained fields.
+- `admin/legal.html` — working slice: headings plus both full wordings,
+  blank line = new paragraph. Preview + Save.
+- `admin/seo.html` — working SEO slice: every page listed by name (hidden
+  pages marked hidden, so they can be brought back) with Google title,
+  description and share-picture boxes underneath, each explained in the
+  placeholder AND in small help text that stays visible. No keywords box.
+  Share pictures upload as repository files. This card is the one door for
+  menu-label renaming (including the optional second menu line) and
+  hide/unhide per page — homepage cannot be hidden — so menu, Google
+  wording and sitemap can never disagree. Preview + Save.
+- Create SEO Sitemap button — builds `sitemap.xml` by itself from visible
+  pages only (hidden excluded) using the site-domain field, saves the SEO
+  settings, then writes `sitemap.xml` into the repository via
+  `admin/core.js` (`buildSitemap` / `saveSitemap`, pure logic testable in
+  Node). The exact sitemap contents are shown in the card before/after.
+- `data.json` — new `craft`, `about`, `accreditations`, `legal`,
+  `questions`, `areas` and `seo` (site domain) sections; Packs A+B data
+  untouched, `meta.pack` now C.
+
+
 ## How to test locally
 
 ```bash
@@ -91,8 +139,9 @@ python3 -m http.server 8000
 ```
 
 Open `http://localhost:8000/` for the homepage, `/projects.html`,
-`/just-feedback.html`, `/gallery.html`, `/get-in-touch.html` for the Pack B
-pages and `http://localhost:8000/admin/` for the admin. Pages render from
+`/just-feedback.html`, `/gallery.html`, `/get-in-touch.html`,
+`/our-craft.html`, `/behind-the-tools.html`, `/accreditations.html`,
+`/legal.html`, `/questions.html`, `/areas.html` for the Pack B/C pages and `http://localhost:8000/admin/` for the admin. Pages render from
 `data.json` with no build step. Admin Preview works locally; admin Save and
 image upload need a real GitHub repository, a token with write access to it,
 and the owner/repository fields filled in Business Details — they cannot be
@@ -101,13 +150,13 @@ channel + restricted API key entered in admin before it can be tested.
 
 ## What is NOT in yet (honest list)
 
-- Remaining website pages and admin slices are still labelled stubs:
-  Our Craft, Behind the Tools, Accreditations, legal ("Just boring /
-  small print"), Questions People Ask, Areas We Cover, SEO (incl. the
-  Create SEO Sitemap button) in Pack C; Business Cards (20 templates)
-  in Pack D. Menu links to those pages will 404 until their packs land.
-- Page rename/hide editing UI (the flags exist in `data.json` and are
-  honoured by the menu/buttons, but no admin screen edits them yet).
+- Only Business Cards remains a labelled stub: the 20 digital-card
+  templates and their admin (Pack D). All 11 website pages and every other
+  admin card are built.
+- The sitemap is created on demand from the SEO card; it does not rebuild
+  itself automatically when pages are renamed/hidden — press Create SEO
+  Sitemap again after such a change. Search-engine submission of the
+  sitemap is still the owner's step.
 - The contact form cannot send by itself (static site): it opens the
   visitor's email app with the message ready. A form service would be a
   later decision.
