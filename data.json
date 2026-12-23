@@ -68,9 +68,9 @@
       "id": "home",
       "label": "Home",
       "seo": {
-        "description": "Describe your business in one sentence for Google.",
+        "description": "Specialist façade and cladding installation subcontractor across London and the UK: curtain walling, rainscreen cladding, unitised systems and steel framing.",
         "sharePicture": "",
-        "title": "Home | Your Business Name"
+        "title": "Unicraft Solutions Ltd | Façade & Cladding Installation Specialists, London & UK"
       },
       "visible": true
     },
@@ -79,9 +79,9 @@
       "id": "projects",
       "label": "Projects",
       "seo": {
-        "description": "See examples of our recent work.",
+        "description": "Façade and cladding installation projects including Aldgate East, Chelsea Bridge, Luton Airport and Bournemouth.",
         "sharePicture": "",
-        "title": "Projects | Your Business Name"
+        "title": "Projects | Unicraft Solutions Ltd"
       },
       "visible": true
     },
@@ -112,9 +112,9 @@
       "id": "get-in-touch",
       "label": "Get in Touch",
       "seo": {
-        "description": "Contact us for a quote or to ask a question.",
+        "description": "Invitations to tender and subcontracting opportunities for façade and cladding packages.",
         "sharePicture": "",
-        "title": "Contact | Your Business Name"
+        "title": "Contact Unicraft Solutions Ltd"
       },
       "visible": true
     },
@@ -123,9 +123,9 @@
       "id": "our-craft",
       "label": "Our Craft",
       "seo": {
-        "description": "The services we offer.",
+        "description": "Façade systems, cladding, structural framing, windows and doors installation packages.",
         "sharePicture": "",
-        "title": "Services | Your Business Name"
+        "title": "Services | Unicraft Solutions Ltd"
       },
       "visible": true
     },
@@ -134,9 +134,9 @@
       "id": "behind-the-tools",
       "label": "Behind the Tools",
       "seo": {
-        "description": "Who we are and how we work.",
+        "description": "Specialist façade and cladding installation subcontractor with 50+ installers, London and UK.",
         "sharePicture": "",
-        "title": "About | Your Business Name"
+        "title": "About Unicraft Solutions Ltd"
       },
       "visible": true
     },
@@ -145,9 +145,9 @@
       "id": "accreditations",
       "label": "Accreditations",
       "seo": {
-        "description": "Our accreditations and certifications.",
+        "description": "Trained, certified, site-ready façade and cladding installers.",
         "sharePicture": "",
-        "title": "Accreditations | Your Business Name"
+        "title": "Accreditations & Safety | Unicraft Solutions Ltd"
       },
       "visible": true
     },
@@ -171,9 +171,9 @@
       "id": "questions",
       "label": "Questions People Ask",
       "seo": {
-        "description": "Answers to common questions.",
+        "description": "Common questions about Unicraft façade and cladding installation.",
         "sharePicture": "",
-        "title": "Frequently Asked Questions | Your Business Name"
+        "title": "FAQs | Unicraft Solutions Ltd"
       },
       "visible": false
     },
@@ -182,9 +182,9 @@
       "id": "areas",
       "label": "Areas We Cover",
       "seo": {
-        "description": "The towns and postcodes we cover.",
+        "description": "Façade and cladding installation across London and the UK.",
         "sharePicture": "",
-        "title": "Areas We Cover | Your Business Name"
+        "title": "Areas We Cover | Unicraft Solutions Ltd"
       },
       "visible": true
     }
@@ -434,7 +434,7 @@
     ]
   },
   "seo": {
-    "siteDomain": ""
+    "siteDomain": "https://unicraft.uk"
   },
   "cards": {
     "defaults": {
