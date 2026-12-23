@@ -25,7 +25,8 @@
     var name = document.getElementById('businessName');
     if (name) name.textContent = b.name || '';
     var circle = document.getElementById('logoCircle');
-    if (circle) circle.innerHTML = b.logo ? '<img src="' + esc(b.logo) + '" alt="">' : '';
+    var desktopLogo = b.logoDesktop || b.logo;
+    if (circle) circle.innerHTML = desktopLogo ? '<img src="' + esc(desktopLogo) + '" alt="">' : '';
     var rect = document.getElementById('logoRect');
     if (rect) { rect.src = b.logo || ''; rect.alt = b.name || ''; }
   }
