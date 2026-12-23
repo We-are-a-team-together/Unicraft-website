@@ -173,7 +173,7 @@
         "sharePicture": "",
         "title": "Frequently Asked Questions | Your Business Name"
       },
-      "visible": true
+      "visible": false
     },
     {
       "file": "areas.html",
