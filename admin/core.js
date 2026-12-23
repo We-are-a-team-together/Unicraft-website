@@ -87,7 +87,8 @@ window.AdminCore = (function () {
   }
   /* Merge-save one slice: fetch the newest data.json, replace only the
      named top-level keys, commit it back. Other slices stay untouched. */
-  function saveSlice(currentData, sliceKeys, sliceValues, message) {
+  function saveSlice(currentData, sliceKeys, sliceValues, message, attempt) {
+    attempt = attempt || 0;
     return fetchRemoteData(currentData).then(function (remote) {
       var merged = remote.data;
       sliceKeys.forEach(function (key) { merged[key] = sliceValues[key]; });
@@ -100,6 +101,17 @@ window.AdminCore = (function () {
           branch: branch(currentData)
         })
       }).then(function () { return merged; });
+    }).catch(function (err) {
+      /* GitHub can answer "does not match" when a just-made commit (for
+         example deleting a card file seconds earlier) has not settled.
+         Fetch the newest file and try again a few times before failing. */
+      if (attempt < 3 && /does not match|409|sha/i.test(String(err && err.message))) {
+        return new Promise(function (resolve) { setTimeout(resolve, 1200); })
+          .then(function () {
+            return saveSlice(currentData, sliceKeys, sliceValues, message, attempt + 1);
+          });
+      }
+      throw err;
     });
   }
   function fileToBase64(file) {
