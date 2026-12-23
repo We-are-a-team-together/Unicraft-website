@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Business Details — Website admin</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="admin.css?v=10">
+<link rel="stylesheet" href="admin.css?v=12">
 </head>
 <body>
 <main>
@@ -30,12 +30,18 @@
     placeholder="One short line that says what you do">
   <p class="field-help">Your slogan, in your own words.</p>
 
-  <label for="f-logoFile">Logo picture</label>
+  <label for="f-logoFile">Logo picture (phone / rectangular)</label>
   <input type="file" id="f-logoFile" accept="image/*">
   <img class="logo-preview" id="logoPreview" alt="Your current logo">
   <p class="field-help">Pick your logo from this device. It is saved as a picture
   file inside your website. Replacing it deletes the old logo file, so old
   logos do not pile up. Uploading happens straight away, before Save.</p>
+
+  <label for="f-logoDesktopFile">Laptop logo picture (circular)</label>
+  <input type="file" id="f-logoDesktopFile" accept="image/*">
+  <img class="logo-preview" id="logoDesktopPreview" alt="Your current laptop logo">
+  <p class="field-help">Shown in the round circle on laptop screens. Leave empty
+  and the phone logo is used there too. Uploading happens straight away, before Save.</p>
 
   <label for="f-mobileHeaderStyle">Phone header style</label>
   <select id="f-mobileHeaderStyle" data-bind="business.mobileHeaderStyle">
@@ -112,7 +118,7 @@
   <button class="secondary" id="previewButton" type="button">Preview</button>
   <button class="primary" id="saveButton" type="button">Save</button>
 </div>
-<script src="core.js?v=10"></script>
+<script src="core.js?v=12"></script>
 <script>
 'use strict';
 var data = null;
@@ -132,6 +138,9 @@ function fill() {
   var preview = document.getElementById('logoPreview');
   preview.src = data.business.logo || '';
   preview.style.display = data.business.logo ? 'block' : 'none';
+  var dpreview = document.getElementById('logoDesktopPreview');
+  dpreview.src = data.business.logoDesktop || '';
+  dpreview.style.display = data.business.logoDesktop ? 'block' : 'none';
 }
 function collect() {
   var draft = JSON.parse(JSON.stringify(data));
@@ -139,6 +148,7 @@ function collect() {
     setPath(draft, el.getAttribute('data-bind'), el.value);
   });
   draft.business.logo = data.business.logo || '';
+  draft.business.logoDesktop = data.business.logoDesktop || '';
   return draft;
 }
 if (!AdminCore.isUnlocked()) location.href = 'index.html';
@@ -155,6 +165,19 @@ document.getElementById('f-logoFile').addEventListener('change', function (event
     AdminCore.status(statusEl, 'Logo uploaded. Press Save to publish it with your other changes.', false);
   }).catch(function (err) {
     AdminCore.status(statusEl, 'Logo upload failed: ' + err.message, true);
+  });
+});
+document.getElementById('f-logoDesktopFile').addEventListener('change', function (event) {
+  var file = event.target.files[0];
+  if (!file || !data) return;
+  var statusEl = document.getElementById('status');
+  AdminCore.status(statusEl, 'Uploading your laptop logo…', false);
+  AdminCore.uploadImage(collect(), file, data.business.logoDesktop).then(function (path) {
+    data.business.logoDesktop = path;
+    fill();
+    AdminCore.status(statusEl, 'Laptop logo uploaded. Press Save to publish it.', false);
+  }).catch(function (err) {
+    AdminCore.status(statusEl, 'Laptop logo upload failed: ' + err.message, true);
   });
 });
 document.getElementById('previewButton').addEventListener('click', function () {
