@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get in Touch — Website admin</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="admin.css?v=8">
+<link rel="stylesheet" href="admin.css?v=9">
 </head>
 <body>
 <main>
@@ -117,10 +117,8 @@
   <label for="f-subjectPrefix">Email subject starts with</label>
   <input type="text" id="f-subjectPrefix" data-bind="contact.subjectPrefix" placeholder="For example: Website enquiry">
   <p class="field-help">The subject line of the email you receive, so you can spot website enquiries.</p>
-  <label for="f-noEmailMessage">Message if no contact email is set yet</label>
-  <input type="text" id="f-noEmailMessage" data-bind="contact.noEmailMessage"
-    placeholder="Shown if the form has nowhere to send">
-  <p class="field-help">Visitors see this instead of a broken form until an email is set.</p>
+  <p class="field-help"><strong>Important:</strong> set a contact email above (or in Business Details).
+    Until you do, visitors still see a normal “sent” message, but enquiries have nowhere to go and are lost.</p>
 
   <p id="status" role="status"></p>
 </main>
@@ -128,7 +126,7 @@
   <button class="secondary" id="previewButton" type="button">Preview</button>
   <button class="primary" id="saveButton" type="button">Save</button>
 </div>
-<script src="core.js?v=8"></script>
+<script src="core.js?v=9"></script>
 <script>
 'use strict';
 
