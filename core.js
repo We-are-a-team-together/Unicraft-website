@@ -60,14 +60,29 @@
     var home = data.homepage || {}, o = home.overlay || {};
     var media = document.getElementById('heroMedia');
     if (media) {
+      /* Fix 5: uploaded video file (recommended — native player, no
+         YouTube buttons or branding) or a YouTube link. Old data with no
+         videoSource/videoFile keeps behaving exactly as before. */
       var id = youtubeId(home.videoUrl);
-      if (id) {
+      var source = home.videoSource ||
+        (home.videoFile ? 'file' : 'youtube');
+      var nativeVideo = function (src) {
+        media.innerHTML = '<video autoplay muted loop playsinline preload="auto" ' +
+          'disablepictureinpicture src="' + esc(src) + '"></video>';
+      };
+      var youtubeVideo = function () {
         media.innerHTML = '<iframe title="Background video" allow="autoplay; encrypted-media" ' +
           'src="https://www.youtube-nocookie.com/embed/' + esc(id) +
           '?autoplay=1&mute=1&loop=1&playlist=' + esc(id) +
           '&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0"></iframe>';
-      } else if (home.videoUrl) {
-        media.innerHTML = '<video autoplay muted loop playsinline src="' + esc(home.videoUrl) + '"></video>';
+      };
+      if (source === 'file' && home.videoFile) {
+        nativeVideo(home.videoFile);
+      } else if (id) {
+        /* YouTube chosen, or chosen file missing/empty: fall back to it. */
+        youtubeVideo();
+      } else if (source !== 'file' && home.videoUrl) {
+        nativeVideo(home.videoUrl); /* direct video link, as before */
       } else {
         media.innerHTML = ''; /* placeholder gradient shows until a video is set in admin */
       }
@@ -257,8 +272,11 @@
   }
   /* Get in Touch: Project & Tender Enquiry / Careers & Subcontractors
      switch on one form; careers adds Position / Trade Role and can send
-     to a separate careers email (items 10 and 19). Static site, so the
-     form composes an email in the visitor's own mail app. */
+     to a separate careers email (items 10 and 19). How enquiries are
+     sent is the owner's admin choice (Fix 6): FormSubmit sends straight
+     to the inbox (visitor needs no email app); mailto composes an email
+     in the visitor's own mail app. Old data with no sendMethod keeps
+     the original mailto behaviour. */
   function renderContact(data) {
     var section = data.contact || {}, business = data.business || {};
     pageHead(section);
@@ -281,7 +299,10 @@
       '<label for="cf-message">' + esc(section.messageLabel || '') + '</label>' +
       '<textarea id="cf-message" name="message" rows="6" required placeholder="' +
         esc(section.projectMessagePlaceholder || '') + '"></textarea>' +
-      '<button type="submit">' + esc(section.sendButton || 'Send') + '</button>' +
+      /* Honeypot: invisible to people, catches spam bots (FormSubmit). */
+      '<input type="text" id="cf-honey" name="_honey" tabindex="-1" autocomplete="off" ' +
+      'aria-hidden="true" style="display:none">' +
+      '<button type="submit" id="cf-send">' + esc(section.sendButton || 'Send') + '</button>' +
       '<p class="form-note" id="formNote" role="status"></p></form>';
     var mode = 'project';
     var projectBtn = document.getElementById('modeProject');
@@ -317,9 +338,45 @@
         lines.push((section.positionLabel || 'Position / Trade Role') + ': ' + val('cf-position'));
       }
       lines.push('', val('cf-message'));
-      location.href = 'mailto:' + encodeURIComponent(to) +
+      var mailtoUrl = 'mailto:' + encodeURIComponent(to) +
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(lines.join('\n'));
+      if (section.sendMethod !== 'formsubmit') {
+        location.href = mailtoUrl;
+        return;
+      }
+      /* FormSubmit: POST straight to the business inbox. The first
+         enquiry to a new address triggers a one-time activation email
+         the owner must click; after that enquiries arrive directly. */
+      var sendBtn = document.getElementById('cf-send');
+      var payload = {
+        name: val('cf-name'),
+        email: val('cf-email'),
+        message: val('cf-message'),
+        _subject: subject,
+        _template: 'table',
+        _honey: val('cf-honey')
+      };
+      if (val('cf-phone')) payload.phone = val('cf-phone');
+      if (mode === 'careers' && val('cf-position')) payload.position = val('cf-position');
+      sendBtn.disabled = true;
+      note.textContent = section.sendingMessage || 'Sending your enquiry…';
+      fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        if (!r.ok) throw new Error('FormSubmit ' + r.status);
+        return r.json().catch(function () { return {}; });
+      }).then(function () {
+        note.textContent = section.successMessage ||
+          'Thank you — your enquiry has been sent. We will reply to the email address you gave.';
+        document.getElementById('contactForm').reset();
+      }).catch(function () {
+        note.innerHTML = esc(section.failureMessage ||
+          'Sorry, your enquiry could not be sent. Please email us directly:') +
+          ' <a href="' + esc(mailtoUrl) + '">' + esc(to) + '</a>';
+      }).then(function () { sendBtn.disabled = false; });
     });
   }
   function emptyBox(section) {

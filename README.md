@@ -215,9 +215,14 @@ channel + restricted API key entered in admin before it can be tested.
 
 - No labelled stubs remain: all 11 website pages, every admin card and
   the 20 business-card layouts are built.
-- The contact form cannot send by itself (static site): it opens the
-  visitor's email app with the message ready. A form service would be a
-  later decision.
+- Contact form sending (Fix 6) is the owner's choice in the Get in
+  Touch admin card: FormSubmit (recommended — free third-party service,
+  enquiry posts straight to the project/careers inbox, visitor needs no
+  email app, spam protection included; the first enquiry to a new
+  address triggers a one-time activation email the owner must click, so
+  send a test enquiry after switching it on) or the visitor's email app
+  (mailto — nothing sends if they have no email app set up). Sites saved
+  before Fix 6 keep the mailto behaviour until the owner changes it.
 - The sitemap is created on demand from the SEO card; it does not rebuild
   itself automatically when pages are renamed/hidden.
 - Save (vCard) behaviour differs between iPhone and Samsung/Android and
@@ -231,7 +236,12 @@ channel + restricted API key entered in admin before it can be tested.
   Business Details — they cannot be tested against a local folder.
   Image uploads go live immediately, separately from Save; abandoning a
   draft does not undo an upload.
-- The homepage background is a YouTube embed, which may still show some
-  YouTube branding; a native loop video file remains an open option.
+- Homepage background (Fix 5): the Home Landing Page card offers an
+  uploaded MP4/WebM video file (recommended — native silent loop, fills
+  any screen, no YouTube buttons or branding; keep it short, landscape
+  and under about 15MB, hard upload limit 25MB, stored under
+  `assets/video/`, replace erases the old file) or a YouTube link
+  (YouTube may still show its own buttons/branding, especially paused
+  on iPhones). Uploads go live immediately, separately from Save.
 - Custom domain wiring, search-engine submission and any upload to
   GitHub are outside the packs.
