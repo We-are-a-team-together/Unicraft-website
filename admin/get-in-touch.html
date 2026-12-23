@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get in Touch — Website admin</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="admin.css?v=10">
+<link rel="stylesheet" href="admin.css?v=11">
 </head>
 <body>
 <main>
@@ -97,6 +97,15 @@
   <label for="f-phoneLabel">Phone box label</label>
   <input type="text" id="f-phoneLabel" data-bind="contact.phoneLabel" placeholder="For example: Your phone number (optional)">
   <p class="field-help">The words above the phone box. The phone box is always optional.</p>
+  <label for="f-companyLabel">Company box label (project mode only)</label>
+  <input type="text" id="f-companyLabel" data-bind="contact.companyLabel" placeholder="For example: Company you work for">
+  <p class="field-help">Only shown after tapping the project button. A decision-maker states the business they work for.</p>
+  <label for="f-roleLabel">Role box label (project mode only)</label>
+  <input type="text" id="f-roleLabel" data-bind="contact.roleLabel" placeholder="For example: Your role">
+  <p class="field-help">For example QS, contracts manager or director.</p>
+  <label for="f-locationLabel">Project location box label (project mode only)</label>
+  <input type="text" id="f-locationLabel" data-bind="contact.locationLabel" placeholder="For example: Project location">
+  <p class="field-help">Where the project is.</p>
   <label for="f-positionLabel">Position box label (careers mode only)</label>
   <input type="text" id="f-positionLabel" data-bind="contact.positionLabel" placeholder="For example: Position / Trade Role">
   <p class="field-help">Only shown after tapping the careers button.</p>
@@ -126,7 +135,7 @@
   <button class="secondary" id="previewButton" type="button">Preview</button>
   <button class="primary" id="saveButton" type="button">Save</button>
 </div>
-<script src="core.js?v=10"></script>
+<script src="core.js?v=11"></script>
 <script>
 'use strict';
 
