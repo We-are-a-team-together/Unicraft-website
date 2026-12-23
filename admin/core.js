@@ -105,8 +105,9 @@ window.AdminCore = (function () {
       /* GitHub can answer "does not match" when a just-made commit (for
          example deleting a card file seconds earlier) has not settled.
          Fetch the newest file and try again a few times before failing. */
-      if (attempt < 3 && /does not match|409|sha/i.test(String(err && err.message))) {
-        return new Promise(function (resolve) { setTimeout(resolve, 1200); })
+      if (attempt < 7 && /does not match|409|sha/i.test(String(err && err.message))) {
+        var waits=[2000,3000,5000,8000,12000,15000,15000];
+        return new Promise(function (resolve) { setTimeout(resolve, waits[attempt]||15000); })
           .then(function () {
             return saveSlice(currentData, sliceKeys, sliceValues, message, attempt + 1);
           });
