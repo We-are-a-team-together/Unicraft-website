@@ -251,23 +251,36 @@
           wrap.innerHTML = '<div class="empty-message">' + esc(section.emptyMessage || '') + '</div>';
           return;
         }
+        /* Fix 13: videos autoplay muted on loop when scrolled into
+           view, no play button (Dumitru 2026-12-23). Only the visible
+           video loads; leaving the screen unloads it again. */
         wrap.innerHTML = '<div class="video-grid">' + videos.map(function (item) {
           var s = item.snippet, id = s.resourceId.videoId;
           var thumb = (s.thumbnails && (s.thumbnails.high || s.thumbnails.medium || s.thumbnails.default) || {}).url || '';
-          return '<button class="video-card" type="button" data-video="' + esc(id) + '">' +
+          return '<div class="video-card" data-video="' + esc(id) + '">' +
             '<span class="video-thumb">' +
             (thumb ? '<img src="' + esc(thumb) + '" alt="" loading="lazy">' : '') +
-            '<span class="play-badge"><span>&#9654;</span></span></span>' +
-            '<span class="video-title">' + esc(s.title || '') + '</span></button>';
+            '</span>' +
+            '<span class="video-title">' + esc(s.title || '') + '</span></div>';
         }).join('') + '</div>';
-        wrap.querySelectorAll('.video-card').forEach(function (card) {
-          card.addEventListener('click', function () {
-            var id = card.getAttribute('data-video');
-            card.querySelector('.video-thumb').innerHTML =
-              '<iframe title="Video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen ' +
-              'src="https://www.youtube-nocookie.com/embed/' + esc(id) + '?autoplay=1&rel=0"></iframe>';
-          }, { once: true });
-        });
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            var box = entry.target.querySelector('.video-thumb');
+            if (entry.isIntersecting) {
+              if (!box.querySelector('iframe')) {
+                var id = entry.target.getAttribute('data-video');
+                box.innerHTML =
+                  '<iframe title="Video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen ' +
+                  'src="https://www.youtube-nocookie.com/embed/' + esc(id) +
+                  '?autoplay=1&mute=1&loop=1&playlist=' + esc(id) +
+                  '&controls=0&playsinline=1&rel=0&modestbranding=1"></iframe>';
+              }
+            } else if (box.querySelector('iframe')) {
+              box.innerHTML = '';
+            }
+          });
+        }, { threshold: 0.35 });
+        wrap.querySelectorAll('.video-card').forEach(function (card) { observer.observe(card); });
       })
       .catch(function (err) {
         if (window.console) console.error(err);
