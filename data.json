@@ -296,15 +296,15 @@
   },
   "contact": {
     "heading": "Get in Touch",
-    "intro": "Tell us about your project, or about yourself if you would like to work with us.",
+    "intro": "We welcome invitations to tender and subcontracting opportunities for façade and cladding packages. Our team is ready to support your upcoming projects with reliable delivery, strong workmanship, and a solutions-focused approach.",
     "font": "Georgia, 'Times New Roman', serif",
     "headingColour": "#14213d",
     "textColour": "#1d2733",
     "headingSize": "2.2rem",
     "projectButton": "Project & Tender Enquiry",
     "careersButton": "Careers & Subcontractors",
-    "projectEmail": "",
-    "careersEmail": "",
+    "projectEmail": "tofancatalin@unicraft.uk",
+    "careersEmail": "danielvarga@unicraft.uk",
     "nameLabel": "Your name",
     "emailLabel": "Your email",
     "phoneLabel": "Your phone number (optional)",
@@ -314,7 +314,11 @@
     "careersMessagePlaceholder": "Tell us about your experience and when you are available.",
     "sendButton": "Send enquiry",
     "noEmailMessage": "Please add a contact email in admin so this form can send.",
-    "subjectPrefix": "Website enquiry"
+    "subjectPrefix": "Website enquiry",
+    "sendMethod": "formsubmit",
+    "sendingMessage": "",
+    "successMessage": "",
+    "failureMessage": ""
   },
   "craft": {
     "heading": "Our Craft",
