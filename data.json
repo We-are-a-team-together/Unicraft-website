@@ -468,6 +468,14 @@
         "body": 1
       }
     },
-    "items": []
+    "items": [
+      {
+        "slug": "unicraft-solutions-ltd-daniel-varga",
+        "name": "Daniel Varga",
+        "role": "Managing Director",
+        "businessName": "Unicraft Solutions Ltd",
+        "template": 2
+      }
+    ]
   }
 }
