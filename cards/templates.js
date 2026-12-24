@@ -92,7 +92,10 @@
       '<meta property="og:type" content="profile">\n' +
       '<meta property="og:title" content="' + esc(title) + '">\n' +
       '<meta property="og:description" content="' + esc(desc) + '">\n' +
-      (absImg ? '<meta property="og:image" content="' + esc(absImg) + '">\n' : '') +
+      (absImg ? '<meta property="og:image" content="' + esc(absImg) + '">\n' +
+        '<meta name="twitter:image" content="' + esc(absImg) + '">\n' +
+        '<link rel="icon" href="' + esc(absImg) + '">\n' +
+        '<link rel="apple-touch-icon" href="' + esc(absImg) + '">\n' : '') +
       '<meta name="twitter:card" content="summary_large_image">\n' +
       '<meta http-equiv="refresh" content="0; url=' + esc(target) + '">\n' +
       '</head>\n<body>\n<p><a href="' + esc(target) + '">' + esc(title) + '</a></p>\n' +
