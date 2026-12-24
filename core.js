@@ -152,6 +152,11 @@
     setText('overlayEyebrow', o.eyebrow);
     setText('overlayHeadline', o.headline);
     setText('overlaySubtext', o.subtext);
+    [['overlayEyebrow', o.eyebrowColour], ['overlayHeadline', o.headlineColour],
+     ['overlaySubtext', o.subtextColour]].forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      if (el && pair[1]) el.style.color = pair[1];
+    });
     /* Fix 16: px sizes are a MAXIMUM. Eyebrow/headline shrink to fit
        one line on narrow screens (floor, then wrap); sentence/buttons
        use the px size capped by screen width. */
