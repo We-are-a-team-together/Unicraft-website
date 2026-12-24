@@ -208,14 +208,54 @@
   function renderFooter(data) {
     var footer = document.getElementById('siteFooter');
     if (!footer) return;
-    var b = data.business || {}, lines = [];
-    if (b.name) lines.push('<div class="footer-name">' + esc(b.name) + '</div>');
-    if (b.tagline) lines.push('<div>' + esc(b.tagline) + '</div>');
-    if (b.phone) lines.push('<div><a href="tel:' + esc(b.phone.replace(/[^+0-9]/g, '')) + '">' + esc(b.phone) + '</a></div>');
-    if (b.email) lines.push('<div><a href="mailto:' + esc(b.email) + '">' + esc(b.email) + '</a></div>');
-    if (b.address) lines.push('<div>' + esc(b.address) + '</div>');
-    if (b.companyNumber) lines.push('<div>Company No. ' + esc(b.companyNumber) + '</div>');
-    footer.innerHTML = '<div class="footer-inner">' + lines.join('') + '</div>';
+    var b = data.business || {};
+    var pageLinks = visiblePages(data).map(function (pg) {
+      var label = (pg.labelLines && pg.labelLines.length)
+        ? pg.labelLines.join(' ') : pg.label;
+      return '<a href="' + esc(pg.file) + '">' + esc(label) + '</a>';
+    }).join('');
+    var contact = [];
+    if (b.phone) contact.push('<a href="tel:' + esc(b.phone.replace(/[^+0-9]/g, '')) + '">' + esc(b.phone) + '</a>');
+    if (b.email) contact.push('<a href="mailto:' + esc(b.email) + '">' + esc(b.email) + '</a>');
+    if (b.address) contact.push('<span>' + esc(b.address) + '</span>');
+    if (b.openingHours) contact.push('<span>' + esc(b.openingHours) + '</span>');
+    footer.innerHTML =
+      '<div class="footer-inner">' +
+      '<div class="footer-col">' +
+        (b.name ? '<div class="footer-name">' + esc(b.name) + '</div>' : '') +
+        (b.tagline ? '<div>' + esc(b.tagline) + '</div>' : '') +
+        (b.companyNumber ? '<div>Company No. ' + esc(b.companyNumber) + '</div>' : '') +
+        '<button type="button" class="share-button" id="sharePageButton">Share this page</button>' +
+        '<div class="share-fallback" id="shareFallback" hidden></div>' +
+      '</div>' +
+      '<nav class="footer-col" aria-label="Pages"><div class="footer-heading">Pages</div>' + pageLinks + '</nav>' +
+      '<div class="footer-col"><div class="footer-heading">Contact</div>' + contact.join('') + '</div>' +
+      '</div>' +
+      '<div class="footer-legal">\u00a9 ' + new Date().getFullYear() + ' ' +
+        esc(b.name || '') + '. All rights reserved.</div>';
+    var shareBtn = document.getElementById('sharePageButton');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      var shareData = { title: document.title, text: document.title, url: location.href };
+      if (navigator.share) {
+        navigator.share(shareData).catch(function () {});
+        return;
+      }
+      var box = document.getElementById('shareFallback');
+      var u = encodeURIComponent(location.href), t = encodeURIComponent(document.title);
+      box.innerHTML =
+        '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + t + '%20' + u + '">WhatsApp</a>' +
+        '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + u + '">Facebook</a>' +
+        '<a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + u + '">LinkedIn</a>' +
+        '<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + t + '&url=' + u + '">X</a>' +
+        '<a href="mailto:?subject=' + t + '&body=' + u + '">Email</a>' +
+        '<button type="button" id="copyLinkButton">Copy link</button>';
+      box.hidden = false;
+      var copyBtn = document.getElementById('copyLinkButton');
+      if (copyBtn) copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(location.href);
+        copyBtn.textContent = 'Link copied';
+      });
+    });
   }
   function pageHead(section) {
     var heading = document.getElementById('pageHeading');
