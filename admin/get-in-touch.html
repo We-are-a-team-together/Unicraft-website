@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get in Touch — Website admin</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="admin.css?v=12">
+<link rel="stylesheet" href="admin.css?v=22">
 </head>
 <body>
 <main>
@@ -57,7 +57,8 @@
   <h2 style="margin-top:32px">How enquiries are sent</h2>
   <label for="f-sendMethod">Sending method</label>
   <select id="f-sendMethod" data-bind="contact.sendMethod">
-    <option value="formsubmit">FormSubmit — sends straight to your inbox (recommended)</option>
+    <option value="formspree">Formspree — sends straight to your inbox (recommended)</option>
+    <option value="formsubmit">FormSubmit — sends straight to your inbox</option>
     <option value="mailto">Visitor's email app — opens their email with the message ready</option>
   </select>
   <p class="field-help">With <strong>FormSubmit</strong>, tapping Send delivers the
@@ -72,15 +73,25 @@
   <strong>visitor's email app</strong>, Send opens the visitor's own email app
   with the message ready for them to send; if they have no email app set up,
   nothing is sent.</p>
-  <label for="f-sendingMessage">Message while sending (FormSubmit only)</label>
+  <label for="f-projectFormspree">Formspree form for project enquiries</label>
+  <input type="text" id="f-projectFormspree" data-bind="contact.projectFormspree"
+    placeholder="Paste the Formspree form link, like https://formspree.io/f/xxxxxxxx">
+  <p class="field-help">Create a free form at formspree.io using the project
+  email above, then paste its link here. Only needed when Formspree is chosen.</p>
+  <label for="f-careersFormspree">Formspree form for careers enquiries</label>
+  <input type="text" id="f-careersFormspree" data-bind="contact.careersFormspree"
+    placeholder="Leave empty to use the project Formspree form">
+  <p class="field-help">A second Formspree form if careers enquiries should go
+  to a different inbox.</p>
+  <label for="f-sendingMessage">Message while sending</label>
   <input type="text" id="f-sendingMessage" data-bind="contact.sendingMessage"
     placeholder="For example: Sending your enquiry…">
   <p class="field-help">Shown for the moment while the enquiry is on its way. Leave empty to use the example.</p>
-  <label for="f-successMessage">Message after a successful send (FormSubmit only)</label>
+  <label for="f-successMessage">Message after sending</label>
   <input type="text" id="f-successMessage" data-bind="contact.successMessage"
     placeholder="For example: Thank you — your enquiry has been sent.">
   <p class="field-help">Shown once the enquiry has been delivered. Leave empty to use the example.</p>
-  <label for="f-failureMessage">Message if sending fails (FormSubmit only)</label>
+  <label for="f-failureMessage">Message if sending fails</label>
   <input type="text" id="f-failureMessage" data-bind="contact.failureMessage"
     placeholder="For example: Sorry, your enquiry could not be sent. Please email us directly:">
   <p class="field-help">Shown if FormSubmit cannot deliver, with your email address
@@ -135,7 +146,7 @@
   <button class="secondary" id="previewButton" type="button">Preview</button>
   <button class="primary" id="saveButton" type="button">Save</button>
 </div>
-<script src="core.js?v=12"></script>
+<script src="core.js?v=22"></script>
 <script>
 'use strict';
 
