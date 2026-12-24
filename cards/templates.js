@@ -1,5 +1,5 @@
 'use strict';
-/* Website_creator digital business cards — ONE shared file, 20 templates.
+/* Unicraft-website digital business cards — ONE shared file, 20 templates.
    Sealed: every template renders from the card data only. Unknown or broken
    template id falls back to the safe fallback layout, never a blank page.
    Phone and email are tappable icons only — never written out on the card.
