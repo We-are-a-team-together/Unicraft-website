@@ -48,13 +48,17 @@
       "hidden"
     ],
     "overlay": {
-      "colour": "#ffffff",
+      "colour": "#d0d600",
       "eyebrow": "Façade & Cladding Installation Specialists",
       "font": "Georgia, 'Times New Roman', serif",
       "headline": "UNICRAFT SOLUTIONS LTD ",
       "position": "centre",
       "size": "2.2rem",
-      "subtext": "No problems — only solutions. \nReliable, high-quality façade and cladding installation across London and the UK."
+      "subtext": "No problems — only solutions. \nReliable, high-quality façade and cladding installation across London and the UK.",
+      "eyebrowSizePx": "14",
+      "headlineSizePx": "36",
+      "subtextSizePx": "17",
+      "buttonSizePx": "16"
     },
     "videoUrl": "https://youtube.com/shorts/SB8SysxS7zM?si=qVmRZ5KYF3I6dDMb",
     "videoFile": "assets/video/1798039460170-29-november-2026.mp4",
