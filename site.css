@@ -97,3 +97,16 @@ footer.site-footer{background:var(--header-bg,#14213d);color:var(--header-text,#
   .business-name{font-size:1.1rem}
   .mode-switch{grid-template-columns:1fr}
 }
+
+/* Fix 19 Behind the Tools: slices, lead, stat band, why cards */
+.about-slices{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin:6px 0 26px}
+.about-slices img{width:100%;height:220px;object-fit:cover;display:block}
+.about-slices img:first-child{border-radius:14px 0 0 14px}
+.about-slices img:last-child{border-radius:0 14px 14px 0}
+@media(max-width:640px){.about-slices img{height:150px}}
+.story-lead{font-size:1.18rem;line-height:1.65;max-width:760px;border-left:4px solid var(--header-text,#f2c14e);padding-left:16px}
+.stat-band{background:var(--header-bg,#14213d);color:var(--header-text,#f2c14e);font-family:var(--heading-font,Georgia,serif);font-size:1.35rem;font-weight:700;text-align:center;padding:22px 16px;border-radius:14px;margin:24px 0}
+.why-grid{display:grid;gap:12px;margin:6px 0 10px}
+@media(min-width:760px){.why-grid{grid-template-columns:1fr 1fr}}
+.why-card{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:16px;line-height:1.5;box-shadow:0 2px 10px rgba(20,33,61,.06)}
+.why-tick{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--header-bg,#14213d);color:var(--header-text,#f2c14e);display:flex;align-items:center;justify-content:center;font-weight:700}

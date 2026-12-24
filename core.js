@@ -580,10 +580,39 @@
     var wrap = document.getElementById('pageContent');
     if (!wrap) return;
     var html = '';
-    if (section.photo) {
-      html += '<img class="about-photo" src="' + esc(section.photo) + '" alt="' + esc(section.photoAlt || '') + '">';
+    /* Fix 19: image slices. Owner photo first; otherwise borrow the
+       first project photos so the page is never dry text only. */
+    var slices = [];
+    if (section.photo) slices.push(section.photo);
+    ((data.projects && data.projects.items) || []).forEach(function (item) {
+      if (slices.length < 3 && item.photos && item.photos[0]) slices.push(item.photos[0]);
+    });
+    if (slices.length) {
+      html += '<div class="about-slices" aria-hidden="true">' + slices.map(function (src) {
+        return '<img src="' + esc(src) + '" alt="" loading="lazy">';
+      }).join('') + '</div>';
     }
-    if (section.story) html += '<div class="story-text">' + esc(section.story) + '</div>';
+    /* Story: first paragraph is the lead, bullet lines become
+       gold-tick cards, a line ending in ? becomes a heading. */
+    var paragraphs = String(section.story || '').split(/\n\s*\n/);
+    paragraphs.forEach(function (para, index) {
+      var lines = para.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+      if (!lines.length) return;
+      var bullets = lines.filter(function (l) { return /^[\u2022\-]\s*/.test(l); });
+      if (bullets.length && bullets.length >= lines.length - 1) {
+        var heading = lines.filter(function (l) { return !/^[\u2022\-]\s*/.test(l); })[0];
+        if (heading) html += '<h2 class="section-heading">' + esc(heading) + '</h2>';
+        html += '<div class="why-grid">' + bullets.map(function (l) {
+          return '<div class="why-card"><span class="why-tick">\u2713</span><span>' +
+            esc(l.replace(/^[\u2022\-]\s*/, '')) + '</span></div>';
+        }).join('') + '</div>';
+      } else if (/\d+\+/.test(para) && para.length < 120) {
+        html += '<div class="stat-band">' + esc(para) + '</div>';
+      } else {
+        html += '<p class="' + (index === 0 ? 'story-lead' : 'story-text') + '">' +
+          esc(lines.join(' ')) + '</p>';
+      }
+    });
     var team = section.team || [];
     if (team.length) {
       if (section.teamHeading) html += '<h2 class="section-heading">' + esc(section.teamHeading) + '</h2>';
