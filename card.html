@@ -16,7 +16,7 @@
 </head>
 <body>
 <main id="card-root"><p id="card-status">Loading card…</p></main>
-<script src="cards/templates.js?v=10"></script>
+<script src="cards/templates.js?v=31"></script>
 <script>
 'use strict';
 (function () {
@@ -95,7 +95,7 @@
     } catch (e) { /* fall through to live card */ }
   }
   if (!slug) { fail('This card link is missing its card name.'); return; }
-  fetch('cards/' + slug + '.json', { cache: 'no-cache' })
+  fetch('cards/' + slug + '.json', {})
     .then(function (r) {
       if (!r.ok) throw new Error('not found');
       return r.json();
