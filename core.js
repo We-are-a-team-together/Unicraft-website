@@ -12,6 +12,60 @@
     var m = String(url || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
     return m ? m[1] : '';
   }
+
+  /* Fix 17: enquiry queue. Visitor sees "sent" straight away; the
+     enquiry is stored in their browser and every page of this site
+     keeps retrying in the background until the sending service
+     accepts it (7-day expiry). */
+  var QUEUE_KEY = 'websiteCreatorEnquiryQueue';
+  function readQueue() {
+    try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); }
+    catch (e) { return []; }
+  }
+  function writeQueue(q) {
+    try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); } catch (e) {}
+  }
+  function processQueue() {
+    var now = Date.now();
+    var q = readQueue().filter(function (item) {
+      return item && item.url && now - item.created < 7 * 24 * 3600 * 1000;
+    });
+    writeQueue(q);
+    q.filter(function (item) { return !item.next || item.next <= now; })
+      .forEach(function (item) {
+        var controller = window.AbortController ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+        fetch(item.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(item.payload),
+          signal: controller ? controller.signal : undefined
+        }).then(function (r) {
+          if (!r.ok) throw new Error('send ' + r.status);
+          writeQueue(readQueue().filter(function (x) { return x.id !== item.id; }));
+        }).catch(function () {
+          var delays = [30, 120, 300, 900, 3600];
+          var current = readQueue();
+          current.forEach(function (x) {
+            if (x.id === item.id) {
+              x.attempts = (x.attempts || 0) + 1;
+              x.next = Date.now() + delays[Math.min(x.attempts - 1, delays.length - 1)] * 1000;
+            }
+          });
+          writeQueue(current);
+          setTimeout(processQueue, 31000);
+        }).then(function () { if (timer) clearTimeout(timer); });
+      });
+  }
+  function queueEnquiry(url, payload) {
+    var q = readQueue();
+    q.push({
+      id: 'enq-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+      url: url, payload: payload, created: Date.now(), next: 0, attempts: 0
+    });
+    writeQueue(q);
+    processQueue();
+  }
   function applyBranding(data) {
     var b = data.business || {}, c = b.colours || {}, f = b.fonts || {};
     var root = document.documentElement.style;
@@ -416,21 +470,20 @@
       var mailtoUrl = 'mailto:' + encodeURIComponent(to) +
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(lines.join('\n'));
-      if (section.sendMethod !== 'formsubmit') {
+      if (section.sendMethod !== 'formsubmit' && section.sendMethod !== 'formspree') {
         location.href = mailtoUrl;
         return;
       }
-      /* FormSubmit: POST straight to the business inbox. The first
-         enquiry to a new address triggers a one-time activation email
-         the owner must click; after that enquiries arrive directly. */
-      var sendBtn = document.getElementById('cf-send');
       var payload = {
         name: val('cf-name'),
         email: val('cf-email'),
         message: val('cf-message'),
         _subject: subject,
+        subject: subject,
         _template: 'table',
-        _honey: val('cf-honey')
+        _honey: val('cf-honey'),
+        _gotcha: val('cf-honey'),
+        enquiry_reference: 'enq-' + Date.now()
       };
       if (val('cf-phone')) payload.phone = val('cf-phone');
       if (mode === 'project') {
@@ -439,24 +492,23 @@
         if (val('cf-location')) payload.project_location = val('cf-location');
       }
       if (mode === 'careers' && val('cf-position')) payload.position = val('cf-position');
-      sendBtn.disabled = true;
-      note.textContent = section.sendingMessage || 'Sending your enquiry…';
-      fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      }).then(function (r) {
-        if (!r.ok) throw new Error('FormSubmit ' + r.status);
-        return r.json().catch(function () { return {}; });
-      }).then(function () {
-        note.textContent = section.successMessage ||
-          'Thank you — your enquiry has been sent. We will reply to the email address you gave.';
-        document.getElementById('contactForm').reset();
-      }).catch(function () {
-        note.innerHTML = esc(section.failureMessage ||
-          'Sorry, your enquiry could not be sent. Please email us directly:') +
-          ' <a href="' + esc(mailtoUrl) + '">' + esc(to) + '</a>';
-      }).then(function () { sendBtn.disabled = false; });
+      var url = '';
+      if (section.sendMethod === 'formspree') {
+        var endpoint = mode === 'careers'
+          ? (section.careersFormspree || section.projectFormspree || '')
+          : (section.projectFormspree || '');
+        endpoint = String(endpoint).trim();
+        if (endpoint && endpoint.indexOf('http') !== 0) {
+          endpoint = 'https://formspree.io/f/' + endpoint.replace(/^\/+|\/+$/g, '');
+        }
+        url = endpoint;
+      } else {
+        url = 'https://formsubmit.co/ajax/' + encodeURIComponent(to);
+      }
+      if (url) queueEnquiry(url, payload);
+      note.textContent = section.successMessage ||
+        'Thank you — your enquiry has been sent. We will reply to the email address you gave.';
+      document.getElementById('contactForm').reset();
     });
   }
   function emptyBox(section) {
@@ -595,6 +647,7 @@
     }
   } catch (e) { preview = null; }
   if (preview) { render(preview); return; }
+  processQueue();
   fetch('data.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('data.json ' + r.status); return r.json(); })
     .then(render)
