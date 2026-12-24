@@ -98,8 +98,39 @@
     setText('overlayEyebrow', o.eyebrow);
     setText('overlayHeadline', o.headline);
     setText('overlaySubtext', o.subtext);
-    var headline = document.getElementById('overlayHeadline');
-    if (headline && o.size) headline.style.fontSize = o.size;
+    /* Fix 16: px sizes are a MAXIMUM. Eyebrow/headline shrink to fit
+       one line on narrow screens (floor, then wrap); sentence/buttons
+       use the px size capped by screen width. */
+    var px = function (v, fallback) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n : fallback; };
+    var legacyPx = { '1.8rem': 29, '2.2rem': 35, '2.6rem': 42, '3.2rem': 51 };
+    var fitOneLine = function (el, maxPx, floorPx) {
+      if (!el) return;
+      el.style.whiteSpace = 'nowrap';
+      el.style.fontSize = maxPx + 'px';
+      var avail = el.parentElement ? el.parentElement.clientWidth - 8 : el.clientWidth;
+      if (avail > 0 && el.scrollWidth > avail) {
+        var fitted = Math.max(floorPx, Math.floor(maxPx * avail / el.scrollWidth));
+        el.style.fontSize = fitted + 'px';
+        if (el.scrollWidth > avail) el.style.whiteSpace = 'normal';
+      }
+    };
+    var applySizes = function () {
+      fitOneLine(document.getElementById('overlayEyebrow'), px(o.eyebrowSizePx, 14), 10);
+      fitOneLine(document.getElementById('overlayHeadline'),
+        px(o.headlineSizePx, legacyPx[o.size] || 42), 20);
+      var sub = document.getElementById('overlaySubtext');
+      if (sub) sub.style.fontSize = Math.min(px(o.subtextSizePx, 17),
+        Math.max(14, window.innerWidth / 22)) + 'px';
+      var btnPx = Math.min(px(o.buttonSizePx, 16), Math.max(12, window.innerWidth / 24));
+      document.querySelectorAll('#homeButtons a').forEach(function (a) {
+        a.style.fontSize = btnPx + 'px';
+      });
+    };
+    applySizes();
+    if (!window.__homeSizeFit) {
+      window.__homeSizeFit = true;
+      window.addEventListener('resize', function () { applySizes(); });
+    }
     var byId = {};
     visiblePages(data).forEach(function (p) { byId[p.id] = p; });
     var buttons = document.getElementById('homeButtons');
@@ -112,6 +143,7 @@
           return '<a href="' + esc(p.file) + '">' + esc(p.label) + '</a>';
         }).join('');
     }
+    applySizes();
   }
   /* Footer: same business details on every inner page, never the homepage
      (plan item 12). Empty fields show nothing — no blanks (item 17). */
