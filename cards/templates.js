@@ -171,11 +171,13 @@
       Number(c.sizes.name || 1.9) + 'rem;line-height:1.15;color:' + esc(col) + '">' + esc(c.name) + '</div>';
     if (c.role) h += '<div style="color:' + esc(c.colours.accent) + ';letter-spacing:.08em;text-transform:uppercase;' +
       'font-size:.82rem;margin-top:6px">' + esc(c.role) + '</div>';
-    if (c.businessName) h += '<div style="font-family:' + esc(c.fonts.heading) + ';font-size:1.15rem;margin-top:10px;color:' +
-      esc(col) + '">' + esc(c.businessName) + '</div>';
+    if (c.businessName) h += '<div style="font-size:.95rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:14px;color:' +
+      esc(c.colours.accent) + '">' + esc(c.businessName) + '</div>';
     if (c.slogan) h += '<div style="font-style:italic;opacity:.85;margin-top:2px;color:' + esc(col) + '">' + esc(c.slogan) + '</div>';
-    if (c.tagline) h += '<div style="margin-top:12px;color:' + esc(col) + '">' + esc(c.tagline) + '</div>';
-    if (c.description) h += '<p style="margin:12px 0 0;line-height:1.55;color:' + esc(col) + ';opacity:.92">' +
+    if (c.tagline) h += '<div style="margin:16px auto 0;max-width:88%;font-family:' + esc(c.fonts.heading) +
+      ';font-style:italic;font-size:1.08rem;color:' + esc(col) + '">' + esc(c.tagline) + '</div>' +
+      '<div style="width:54px;height:2px;background:' + esc(c.colours.accent) + ';margin:16px auto 0;opacity:.8"></div>';
+    if (c.description) h += '<p style="margin:14px auto 0;max-width:92%;font-size:.92rem;line-height:1.6;color:' + esc(col) + ';opacity:.78">' +
       esc(c.description).replace(/\n/g, '<br>') + '</p>';
     return h + '</div>';
   }
