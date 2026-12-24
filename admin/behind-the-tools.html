@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Behind the Tools — Website admin</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="admin.css?v=10">
+<link rel="stylesheet" href="admin.css?v=26">
 </head>
 <body>
 <main>
@@ -33,6 +33,18 @@
 <label for="f-story">Your story</label>
 <textarea id="f-story" data-bind="about.story" rows="8" placeholder="How the business started and how you like to work"></textarea>
 <p class="field-help">Shown under the heading. Leave a blank line between paragraphs. Honest, plain words build trust.</p>
+<label for="f-slicesStyle">Image slices at the top</label>
+<select id="f-slicesStyle" data-bind="about.slicesStyle"><option value="show">Show image slices</option><option value="hidden">Hide image slices</option></select>
+<p class="field-help">Three photos in a row under the intro. Your main photo is the big one; project photos fill the rest.</p>
+<label for="f-leadStyle">First paragraph style</label>
+<select id="f-leadStyle" data-bind="about.leadStyle"><option value="gold-edge">Bigger, with gold edge</option><option value="plain">Plain, same as other paragraphs</option></select>
+<p class="field-help">How the first paragraph of your story looks.</p>
+<label for="f-statStyle">Highlight band style</label>
+<select id="f-statStyle" data-bind="about.statStyle"><option value="navy">Navy band, gold words</option><option value="gold">Gold band, navy words</option><option value="light">Light grey band</option><option value="off">No band — plain paragraph</option></select>
+<p class="field-help">A short paragraph with a number like 50+ becomes this band automatically.</p>
+<label for="f-bulletStyle">Bullet points style</label>
+<select id="f-bulletStyle" data-bind="about.bulletStyle"><option value="tick">Cards with gold ticks</option><option value="star">Cards with stars</option><option value="numbered">Cards with numbers</option><option value="plain">Plain bullet list</option></select>
+<p class="field-help">Lines in your story starting with • become this. The line above them becomes the heading.</p>
 <label for="f-photoAlt">Photo description for blind visitors</label>
 <input type="text" id="f-photoAlt" data-bind="about.photoAlt" placeholder="For example: Our team outside a finished job">
 <p class="field-help">Read aloud by screen readers and shown if the photo cannot load. Leave empty if the photo is only decoration.</p>
@@ -55,7 +67,7 @@
   <button class="secondary" id="previewButton" type="button">Preview</button>
   <button class="primary" id="saveButton" type="button">Save</button>
 </div>
-<script src="core.js?v=10"></script>
+<script src="core.js?v=26"></script>
 <script>
 'use strict';
 var CONFIG = {
