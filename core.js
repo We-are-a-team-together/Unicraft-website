@@ -109,7 +109,15 @@
     set('meta[name="description"]', page.seo.description);
     set('meta[property="og:title"]', page.seo.title);
     set('meta[property="og:description"]', page.seo.description);
-    set('meta[property="og:image"]', page.seo.sharePicture);
+    var img = page.seo.sharePicture || (data.business && (data.business.logoDesktop || data.business.logo)) || '';
+    if (img && !/^https?:/i.test(img)) img = location.origin + location.pathname.replace(/[^/]*$/, '') + img;
+    set('meta[property="og:image"]', img);
+    set('meta[name="twitter:image"]', img);
+    if (img) ['icon','apple-touch-icon'].forEach(function(rel){
+      var l=document.querySelector('link[rel="'+rel+'"]');
+      if(!l){l=document.createElement('link');l.rel=rel;document.head.appendChild(l);}
+      l.href=img;
+    });
   }
   function renderHomepage(data) {
     var home = data.homepage || {}, o = home.overlay || {};
