@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home Landing Page — Website admin</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="admin.css?v=10">
+<link rel="stylesheet" href="admin.css?v=20">
 </head>
 <body>
 <main>
@@ -65,14 +65,21 @@
     placeholder="One or two sentences about what your business does and who it helps"></textarea>
   <p class="field-help">Visitors read this while the video plays behind it.</p>
 
-  <label for="f-size">Headline size</label>
-  <select id="f-size" data-bind="homepage.overlay.size">
-    <option value="1.8rem">Small</option>
-    <option value="2.2rem">Medium</option>
-    <option value="2.6rem">Large</option>
-    <option value="3.2rem">Extra large</option>
-  </select>
-  <p class="field-help">How big the headline words are. Preview to see it.</p>
+  <label for="f-eyebrowSize">Small line size</label>
+  <select id="f-eyebrowSize" data-bind="homepage.overlay.eyebrowSizePx"><option value="10">10px</option><option value="11">11px</option><option value="12">12px</option><option value="13">13px</option><option value="14">14px</option><option value="15">15px</option><option value="16">16px</option><option value="17">17px</option><option value="18">18px</option><option value="19">19px</option><option value="20">20px</option><option value="21">21px</option><option value="22">22px</option><option value="23">23px</option><option value="24">24px</option><option value="25">25px</option><option value="26">26px</option><option value="27">27px</option><option value="28">28px</option></select>
+  <p class="field-help">Biggest size in pixels. On a narrow phone it shrinks by itself to stay on one line.</p>
+
+  <label for="f-size">Big headline size</label>
+  <select id="f-size" data-bind="homepage.overlay.headlineSizePx"><option value="20">20px</option><option value="22">22px</option><option value="24">24px</option><option value="26">26px</option><option value="28">28px</option><option value="30">30px</option><option value="32">32px</option><option value="34">34px</option><option value="36">36px</option><option value="38">38px</option><option value="40">40px</option><option value="42">42px</option><option value="44">44px</option><option value="46">46px</option><option value="48">48px</option><option value="50">50px</option><option value="52">52px</option><option value="54">54px</option><option value="56">56px</option><option value="58">58px</option><option value="60">60px</option><option value="62">62px</option><option value="64">64px</option><option value="66">66px</option><option value="68">68px</option><option value="70">70px</option><option value="72">72px</option></select>
+  <p class="field-help">Biggest size in pixels. On a narrow phone it shrinks by itself to stay on one line.</p>
+
+  <label for="f-subtextSize">Sentence size</label>
+  <select id="f-subtextSize" data-bind="homepage.overlay.subtextSizePx"><option value="12">12px</option><option value="13">13px</option><option value="14">14px</option><option value="15">15px</option><option value="16">16px</option><option value="17">17px</option><option value="18">18px</option><option value="19">19px</option><option value="20">20px</option><option value="21">21px</option><option value="22">22px</option><option value="23">23px</option><option value="24">24px</option><option value="25">25px</option><option value="26">26px</option><option value="27">27px</option><option value="28">28px</option></select>
+  <p class="field-help">Biggest size in pixels; phones cap it so it stays readable.</p>
+
+  <label for="f-buttonSize">Bottom buttons size</label>
+  <select id="f-buttonSize" data-bind="homepage.overlay.buttonSizePx"><option value="12">12px</option><option value="13">13px</option><option value="14">14px</option><option value="15">15px</option><option value="16">16px</option><option value="17">17px</option><option value="18">18px</option><option value="19">19px</option><option value="20">20px</option><option value="21">21px</option><option value="22">22px</option><option value="23">23px</option><option value="24">24px</option></select>
+  <p class="field-help">Biggest size in pixels for the bottom bar buttons.</p>
 
   <label for="f-colour">Words colour</label>
   <input type="color" id="f-colour" data-bind="homepage.overlay.colour">
@@ -103,7 +110,7 @@
   <button class="secondary" id="previewButton" type="button">Preview</button>
   <button class="primary" id="saveButton" type="button">Save</button>
 </div>
-<script src="core.js?v=10"></script>
+<script src="core.js?v=20"></script>
 <script>
 'use strict';
 var data = null;
@@ -147,6 +154,13 @@ function fill() {
     var value = getPath(data, el.getAttribute('data-bind'));
     if (value != null) el.value = value;
   });
+  /* Fix 16 defaults (px maximums) when a site has not set them yet. */
+  var ov = (data.homepage && data.homepage.overlay) || {};
+  var legacy = { '1.8rem': '30', '2.2rem': '36', '2.6rem': '42', '3.2rem': '52' };
+  if (!ov.eyebrowSizePx) document.getElementById('f-eyebrowSize').value = '14';
+  if (!ov.headlineSizePx) document.getElementById('f-size').value = legacy[ov.size] || '42';
+  if (!ov.subtextSizePx) document.getElementById('f-subtextSize').value = '17';
+  if (!ov.buttonSizePx) document.getElementById('f-buttonSize').value = '16';
   document.getElementById('f-videoSource').value = videoSource();
   showVideoBoxes();
   showCurrentVideo();
