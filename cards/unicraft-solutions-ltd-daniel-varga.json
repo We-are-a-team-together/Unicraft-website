@@ -1,0 +1,32 @@
+{
+  "slug": "unicraft-solutions-ltd-daniel-varga",
+  "name": "Daniel Varga",
+  "role": "Managing Director",
+  "businessName": "Unicraft Solutions Ltd",
+  "slogan": "",
+  "tagline": "No problems — only solutions.",
+  "description": "",
+  "phone": "",
+  "email": "danielvarga@unicraft.uk",
+  "website": "https://we-are-a-team-together.github.io/Website_creator/",
+  "links": [],
+  "photo": "assets/uploads/1798110203502-f5abd584-ba0c-4d1b-9e07-771873467a0d-photo-624192f0-d4d2-4304-bc97-79e2244fce7d.jpg",
+  "logo": "assets/uploads/1798110212673-ed484503-ff0b-4a0e-af67-61266b328d2c-photo-8bf6dbca-6817-472f-99a6-babf1746cae2.jpg",
+  "previewImage": "",
+  "template": 2,
+  "colours": {
+    "background": "#14213d",
+    "text": "#e8cf9a",
+    "accent": "#c9a227",
+    "panel": "#14213d",
+    "panelText": "#e8cf9a"
+  },
+  "fonts": {
+    "heading": "Georgia, 'Times New Roman', serif",
+    "body": "Arial, Helvetica, sans-serif"
+  },
+  "sizes": {
+    "name": 1.9,
+    "body": 1
+  }
+}
