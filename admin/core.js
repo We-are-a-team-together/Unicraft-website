@@ -280,8 +280,18 @@ window.AdminCore = (function () {
       if (sha) body.sha = sha;
       return api(repo + '/contents/' + path, { method: 'PUT', body: JSON.stringify(body) });
     }
-    return api(repo + '/contents/' + path + '?ref=' + encodeURIComponent(branch(data)))
-      .then(function (file) { return put(file.sha); }, function () { return put(null); });
+    function attempt(n) {
+      return api(repo + '/contents/' + path + '?ref=' + encodeURIComponent(branch(data)) + '&t=' + Date.now())
+        .then(function (file) { return put(file.sha); }, function () { return put(null); })
+        .catch(function (err) {
+          if (n < 6 && /does not match|409|422/.test(String(err && err.message))) {
+            return new Promise(function (r) { setTimeout(r, 2000 * (n + 1)); })
+              .then(function () { return attempt(n + 1); });
+          }
+          throw err;
+        });
+    }
+    return attempt(0);
   }
   /* Pack D: save/delete arbitrary repository files (per-card JSON and its
      share-preview page). deleteFile above already erases any repo file. */
