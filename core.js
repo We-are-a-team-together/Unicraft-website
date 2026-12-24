@@ -232,7 +232,8 @@
       '<div class="footer-col"><div class="footer-heading">Contact</div>' + contact.join('') + '</div>' +
       '</div>' +
       '<div class="footer-legal">\u00a9 ' + new Date().getFullYear() + ' ' +
-        esc(b.name || '') + '. All rights reserved.</div>';
+        esc(b.name || '') + '. All rights reserved.' +
+        (b.footerCredit ? '<div>' + esc(b.footerCredit) + '</div>' : '') + '</div>';
     var shareBtn = document.getElementById('sharePageButton');
     if (shareBtn) shareBtn.addEventListener('click', function () {
       var shareData = { title: document.title, text: document.title, url: location.href };
