@@ -1,4 +1,4 @@
-# Website_creator — complete template (Packs A + B + C + D)
+# Unicraft-website — complete template (Packs A + B + C + D)
 
 Fresh code from scratch. Blank reusable template: placeholder content only,
 no real business name, logo, footage, contact details or API keys anywhere.
@@ -134,7 +134,7 @@ no real business name, logo, footage, contact details or API keys anywhere.
 ## How to test locally
 
 ```bash
-cd Website_creator
+cd Unicraft-website
 python3 -m http.server 8000
 ```
 
