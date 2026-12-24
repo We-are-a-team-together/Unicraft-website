@@ -98,7 +98,7 @@
         '<link rel="apple-touch-icon" href="' + esc(absImg) + '">\n' : '') +
       '<meta name="twitter:card" content="summary_large_image">\n' +
       '<meta http-equiv="refresh" content="0; url=' + esc(target) + '">\n' +
-      '</head>\n<body>\n<p><a href="' + esc(target) + '">' + esc(title) + '</a></p>\n' +
+      '</head>\n<body style="margin:0;background:#14213d">\n' +
       '<script>location.replace(' + JSON.stringify(target) + ');<\/script>\n' +
       '</body>\n</html>\n';
   }
@@ -124,7 +124,7 @@
   }
   function photoHtml(c, style) {
     var src = safeUrl(c.photo);
-    if (src) return '<img alt="" src="' + esc(src) + '" style="' + style + 'object-fit:cover;display:block">';
+    if (src) return '<img alt="" src="' + esc(src) + '" style="' + style + 'object-fit:cover;object-position:top center;display:block">';
     return '<div aria-hidden="true" style="' + style + 'display:flex;align-items:center;justify-content:center;' +
       'background:' + esc(c.colours.accent) + ';color:' + esc(c.colours.background) + ';font-weight:700;font-size:2rem;' +
       'font-family:' + esc(c.fonts.heading) + '">' + esc(initials(c.name)) + '</div>';
@@ -254,8 +254,9 @@
           '</div>' + pad(nameBlock(c, 'center') + iconRow(c, true) + linkPills(c) + buttons(c)));
       case 'frame':
         return shell(c, pad('<div style="border:2px solid ' + esc(A) + ';outline:1px solid ' + esc(A) +
-          ';outline-offset:6px;padding:28px 22px">' + centreLogo(c) +
-          photoHtml(c, 'width:110px;height:110px;border-radius:50%;margin:0 auto 18px;') +
+          ';outline-offset:6px;padding:28px 22px">' +
+          photoHtml(c, 'width:170px;height:205px;border-radius:18px;margin:0 auto 14px;') +
+          centreLogo(c, 64) +
           nameBlock(c, 'center') + iconRow(c) + linkPills(c) + buttons(c) + '</div>'));
       case 'panel':
         return shell(c, photoHtml(c, 'width:100%;height:300px;') +
