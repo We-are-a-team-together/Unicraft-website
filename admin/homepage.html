@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home Landing Page — Website admin</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="admin.css?v=20">
+<link rel="stylesheet" href="admin.css?v=27">
 </head>
 <body>
 <main>
@@ -83,7 +83,19 @@
 
   <label for="f-colour">Words colour</label>
   <input type="color" id="f-colour" data-bind="homepage.overlay.colour">
-  <p class="field-help">The colour of the words over the video. White usually reads best on video.</p>
+  <p class="field-help">Fallback colour for any line without its own colour below.</p>
+
+  <label for="f-eyebrowColour">Small line colour</label>
+  <input type="color" id="f-eyebrowColour" data-bind="homepage.overlay.eyebrowColour">
+  <p class="field-help">Colour of the small line above the headline.</p>
+
+  <label for="f-headlineColour">Big headline colour</label>
+  <input type="color" id="f-headlineColour" data-bind="homepage.overlay.headlineColour">
+  <p class="field-help">Colour of the biggest words. White usually reads best on video.</p>
+
+  <label for="f-subtextColour">Sentence colour</label>
+  <input type="color" id="f-subtextColour" data-bind="homepage.overlay.subtextColour">
+  <p class="field-help">Colour of the sentence under the headline.</p>
 
   <label for="f-font">Words font</label>
   <input type="text" id="f-font" data-bind="homepage.overlay.font"
@@ -110,7 +122,7 @@
   <button class="secondary" id="previewButton" type="button">Preview</button>
   <button class="primary" id="saveButton" type="button">Save</button>
 </div>
-<script src="core.js?v=20"></script>
+<script src="core.js?v=27"></script>
 <script>
 'use strict';
 var data = null;
