@@ -23,7 +23,7 @@
   "repoOwner": "We-are-a-team-together",
   "shortName": "US Ltd",
   "tagline": "No problems \u2014 only solutions.",
-  "logoDesktop": "assets/uploads/1798061756441-e6f2501c-395e-4313-8e9f-99c50c124872-photo-7767d007-aef2-4c3c-be3b-59bc7ccbdacb.jpg",
+  "logoDesktop": "assets/uploads/1798118421215-unicraft-logo-small.jpg",
   "openingHours": "",
   "footerCredit": "Website crafted by We are a team together Ltd "
  },
@@ -102,7 +102,7 @@
    "seo": {
     "description": "What our customers say about working with us.",
     "sharePicture": "",
-    "title": "Customer Feedback | Your Business Name"
+    "title": "Customer Feedback | Unicraft Solutions Ltd"
    },
    "visible": true
   },
@@ -113,7 +113,7 @@
    "seo": {
     "description": "Watch videos of our work.",
     "sharePicture": "",
-    "title": "Gallery | Your Business Name"
+    "title": "Gallery | Unicraft Solutions Ltd"
    },
    "visible": true
   },
@@ -172,7 +172,7 @@
    "seo": {
     "description": "Our terms of service and privacy policy.",
     "sharePicture": "",
-    "title": "Terms and Privacy | Your Business Name"
+    "title": "Terms and Privacy | Unicraft Solutions Ltd"
    },
    "visible": true
   },
@@ -283,26 +283,13 @@
  },
  "feedback": {
   "heading": "Just Feedback",
-  "intro": "What customers say about working with us. Replace these examples with real feedback in admin.",
+  "intro": "What customers say about working with us.",
   "font": "Georgia, 'Times New Roman', serif",
   "headingColour": "#14213d",
   "textColour": "#1d2733",
   "headingSize": "2.2rem",
   "emptyMessage": "Feedback will appear here soon.",
-  "items": [
-   {
-    "words": "Example feedback: the team turned up when they said they would, kept the site tidy, and the finish was exactly what was promised.",
-    "name": "Example Customer",
-    "business": "Example Business",
-    "logo": ""
-   },
-   {
-    "words": "Example feedback: clear communication from start to finish and a result we are proud to show people.",
-    "name": "Another Example Customer",
-    "business": "",
-    "logo": ""
-   }
-  ]
+  "items": []
  },
  "contact": {
   "heading": "Get in Touch",
@@ -396,9 +383,9 @@
   "textColour": "#1d2733",
   "headingSize": "2.2rem",
   "termsHeading": "Terms of Service",
-  "termsText": "Replace this example wording in admin with your own terms, or paste in the terms your business already uses.\n\n1. Quotes and work agreed\nSay here how quotes work, how long a quote stays valid, and what counts as the work being agreed.\n\n2. Payment\nSay here when payment is due, how it can be paid, and what happens if payment is late.\n\n3. Changes and cancellations\nSay here what happens if the job changes after it starts, or if either side needs to cancel or move dates.\n\n4. Guarantees\nSay here what you guarantee about your work, and for how long.",
+  "termsText": "Unicraft Solutions Ltd, company number 14920348, 41 Thirlmere Gardens, Wembley HA9 8RH.\n\n1. Enquiries and quotations\nWebsite enquiries do not create a contract. Work is agreed only when scope, price and programme are confirmed in writing.\n\n2. Subcontract work\nInstallation packages are carried out to the agreed specification, drawings and site rules. Variations must be agreed in writing before extra work starts, unless urgent safety work is required.\n\n3. Payment\nPayment terms are as agreed in the subcontract or purchase order for each package.\n\n4. Safety and compliance\nOur operatives follow site induction, permit and safety requirements and stop work where conditions are unsafe.\n\n5. Liability\nNothing in these terms limits liability where it cannot be limited by law.",
   "privacyHeading": "Privacy Policy",
-  "privacyText": "Replace this example wording in admin with your own privacy policy, or paste in the one your business already uses.\n\nWhat we collect\nSay here what details you collect (for example name, phone number and email when someone contacts you) and why you need them.\n\nHow we use it\nSay here that details are used to reply, quote and do the work \u2014 and whether you ever send marketing.\n\nWho we share it with\nSay here if details are ever shared, and with whom. If you never sell details, say so plainly.\n\nYour rights\nSay here how someone can ask to see, correct or delete the details you hold about them, and who to contact."
+  "privacyText": "Who we are\nUnicraft Solutions Ltd, company number 14920348, 41 Thirlmere Gardens, Wembley HA9 8RH. Contact: tofancatalin@unicraft.uk.\n\nWhat we collect\nWhen you contact us we collect the details you send, such as name, company, role, email, phone, project location and message. Careers enquiries may include your position or trade.\n\nHow we use it\nWe use these details to reply, assess tender or subcontract opportunities, consider careers enquiries and manage work we agree with you. We do not sell personal details.\n\nSharing\nEnquiry forms may pass through our form provider so the message reaches our inbox. We share details only where needed to respond, carry out agreed work, or meet legal duties.\n\nHow long we keep it\nWe keep enquiry details only as long as needed for the purpose above and our legal or accounting duties.\n\nYour rights\nYou can ask to see, correct or delete personal details we hold about you, or object to how we use them, by emailing tofancatalin@unicraft.uk. You can also complain to the UK Information Commissioner's Office."
  },
  "questions": {
   "heading": "Questions People Ask",
