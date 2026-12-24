@@ -104,15 +104,19 @@
     var px = function (v, fallback) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n : fallback; };
     var legacyPx = { '1.8rem': 29, '2.2rem': 35, '2.6rem': 42, '3.2rem': 51 };
     var fitOneLine = function (el, maxPx, floorPx) {
-      if (!el) return;
+      if (!el || !el.textContent) return;
       el.style.whiteSpace = 'nowrap';
-      el.style.fontSize = maxPx + 'px';
-      var avail = el.parentElement ? el.parentElement.clientWidth - 8 : el.clientWidth;
-      if (avail > 0 && el.scrollWidth > avail) {
-        var fitted = Math.max(floorPx, Math.floor(maxPx * avail / el.scrollWidth));
-        el.style.fontSize = fitted + 'px';
-        if (el.scrollWidth > avail) el.style.whiteSpace = 'normal';
+      var avail = Math.min(window.innerWidth - 32,
+        (el.parentElement ? el.parentElement.clientWidth : window.innerWidth) - 8);
+      var size = maxPx;
+      el.style.fontSize = size + 'px';
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      while (size > floorPx && range.getBoundingClientRect().width > avail) {
+        size -= 1;
+        el.style.fontSize = size + 'px';
       }
+      if (range.getBoundingClientRect().width > avail) el.style.whiteSpace = 'normal';
     };
     var applySizes = function () {
       fitOneLine(document.getElementById('overlayEyebrow'), px(o.eyebrowSizePx, 14), 10);
