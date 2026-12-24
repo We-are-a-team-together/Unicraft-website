@@ -1,0 +1,37 @@
+{
+ "slug": "luciana",
+ "name": "Luciana Boldor",
+ "role": "Executive Assistant",
+ "businessName": "Unicraft Solutions Ltd",
+ "slogan": "",
+ "tagline": "No problems \u2014 only solutions.",
+ "description": "Reliable, high-quality fa\u00e7ade and cladding installation across London and the UK \u2014 curtain walling, unitised systems, SFS and steel frames, delivered with precision and a client-first mindset.",
+ "phone": "07455590834",
+ "email": "luciana@unicraft.uk",
+ "website": "https://we-are-a-team-together.github.io/Unicraft-website/",
+ "links": [
+  {
+   "label": "LinkedIn",
+   "url": "https://www.linkedin.com/company/unicraft-solutions-ltd/"
+  }
+ ],
+ "photo": "assets/uploads/luciana-photo-small.jpg",
+ "logo": "assets/uploads/1798118421215-unicraft-logo-small.jpg",
+ "previewImage": "",
+ "template": 2,
+ "colours": {
+  "background": "#14213d",
+  "text": "#e8cf9a",
+  "accent": "#c9a227",
+  "panel": "#14213d",
+  "panelText": "#e8cf9a"
+ },
+ "fonts": {
+  "heading": "Georgia, 'Times New Roman', serif",
+  "body": "Arial, Helvetica, sans-serif"
+ },
+ "sizes": {
+  "name": 1.9,
+  "body": 1
+ }
+}
