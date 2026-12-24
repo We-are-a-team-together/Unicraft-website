@@ -1,5 +1,5 @@
 'use strict';
-/* Website_creator core: renders header, menu and homepage from data.json.
+/* Unicraft-website core: renders header, menu and homepage from data.json.
    Branding comes from data only — nothing about a specific business is
    hard-coded here. Preview drafts arrive via sessionStorage from admin. */
 (function () {
