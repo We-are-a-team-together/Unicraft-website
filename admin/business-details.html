@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Business Details — Website admin</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="admin.css?v=12">
+<link rel="stylesheet" href="admin.css?v=23">
 </head>
 <body>
 <main>
@@ -101,6 +101,11 @@
     placeholder="Your Companies House number, if you have one">
   <p class="field-help">Shown in the footer for limited companies. Leave empty if it does not apply.</p>
 
+  <label for="f-openingHours">Opening hours</label>
+  <input type="text" id="f-openingHours" data-bind="business.openingHours"
+    placeholder="For example: Mon–Fri: 07:30 – 17:30">
+  <p class="field-help">Shown in the footer Contact section. Leave empty and nothing shows.</p>
+
   <label for="f-repoOwner">GitHub owner (set up once)</label>
   <input type="text" id="f-repoOwner" data-bind="business.repoOwner"
     placeholder="The GitHub account that owns this website">
@@ -118,7 +123,7 @@
   <button class="secondary" id="previewButton" type="button">Preview</button>
   <button class="primary" id="saveButton" type="button">Save</button>
 </div>
-<script src="core.js?v=12"></script>
+<script src="core.js?v=23"></script>
 <script>
 'use strict';
 var data = null;
