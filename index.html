@@ -36,8 +36,11 @@
   .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.85rem;margin:0 0 10px}
   .headline{margin:0 0 12px;line-height:1.15}
   .subtext{margin:0 auto;max-width:640px;font-size:1.05rem;line-height:1.5}
-  .home-buttons{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,40%),1fr));gap:10px;padding:16px}
-  .home-buttons a{background:var(--header-bg,#14213d);color:var(--header-text,#f2c14e);text-align:center;text-decoration:none;padding:16px 8px;border-radius:12px;font-weight:700}
+  /* Fix 15: bottom bar like the old site — buttons share the full
+     width equally however many are shown (1-4), no empty hole. */
+  .home-buttons{position:relative;z-index:2;display:flex;background:var(--header-bg,#14213d)}
+  .home-buttons a{flex:1 1 0;color:var(--header-text,#f2c14e);text-align:center;text-decoration:none;padding:18px 4px;font-weight:700;line-height:1.25;display:flex;align-items:center;justify-content:center}
+  .home-buttons a + a{border-left:1px solid rgba(255,255,255,.18)}
   @media (max-width:700px){
     body.mobile-logo header.site-header{padding:4px 10px}
     body.mobile-logo .logo-circle,body.mobile-logo .business-name{display:none}
@@ -64,6 +67,6 @@
   </section>
   <nav class="home-buttons" id="homeButtons" aria-label="Most important pages"></nav>
 </main>
-<script src="core.js?v=12"></script>
+<script src="core.js?v=19"></script>
 </body>
 </html>
