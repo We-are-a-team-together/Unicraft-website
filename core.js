@@ -587,7 +587,7 @@
     ((data.projects && data.projects.items) || []).forEach(function (item) {
       if (slices.length < 3 && item.photos && item.photos[0]) slices.push(item.photos[0]);
     });
-    if (slices.length) {
+    if (slices.length && section.slicesStyle !== 'hidden') {
       html += '<div class="about-slices" aria-hidden="true">' + slices.map(function (src) {
         return '<img src="' + esc(src) + '" alt="" loading="lazy">';
       }).join('') + '</div>';
@@ -602,14 +602,22 @@
       if (bullets.length && bullets.length >= lines.length - 1) {
         var heading = lines.filter(function (l) { return !/^[\u2022\-]\s*/.test(l); })[0];
         if (heading) html += '<h2 class="section-heading">' + esc(heading) + '</h2>';
-        html += '<div class="why-grid">' + bullets.map(function (l) {
-          return '<div class="why-card"><span class="why-tick">\u2713</span><span>' +
-            esc(l.replace(/^[\u2022\-]\s*/, '')) + '</span></div>';
-        }).join('') + '</div>';
-      } else if (/\d+\+/.test(para) && para.length < 120) {
-        html += '<div class="stat-band">' + esc(para) + '</div>';
+        if (section.bulletStyle === 'plain') {
+          html += '<ul class="why-plain">' + bullets.map(function (l) {
+            return '<li>' + esc(l.replace(/^[\u2022\-]\s*/, '')) + '</li>';
+          }).join('') + '</ul>';
+        } else {
+          html += '<div class="why-grid">' + bullets.map(function (l, i) {
+            var mark = section.bulletStyle === 'numbered' ? String(i + 1) :
+              section.bulletStyle === 'star' ? '\u2605' : '\u2713';
+            return '<div class="why-card"><span class="why-tick">' + mark + '</span><span>' +
+              esc(l.replace(/^[\u2022\-]\s*/, '')) + '</span></div>';
+          }).join('') + '</div>';
+        }
+      } else if (/\d+\+/.test(para) && para.length < 120 && section.statStyle !== 'off') {
+        html += '<div class="stat-band stat-' + esc(section.statStyle || 'navy') + '">' + esc(para) + '</div>';
       } else {
-        html += '<p class="' + (index === 0 ? 'story-lead' : 'story-text') + '">' +
+        html += '<p class="' + (index === 0 && section.leadStyle !== 'plain' ? 'story-lead' : 'story-text') + '">' +
           esc(lines.join(' ')) + '</p>';
       }
     });
