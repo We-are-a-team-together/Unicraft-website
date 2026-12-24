@@ -304,8 +304,8 @@
     "headingSize": "2.2rem",
     "projectButton": "Project & Tender Enquiry",
     "careersButton": "Careers & Subcontractors",
-    "projectEmail": "tofancatalin@unicraft.uk",
-    "careersEmail": "danielvarga@unicraft.uk",
+    "projectEmail": "22dcatana30@gmail.com",
+    "careersEmail": "22dcatana30@gmail.com",
     "nameLabel": "Your name",
     "emailLabel": "Your email",
     "phoneLabel": "Your phone number (optional)",
@@ -319,7 +319,10 @@
     "sendMethod": "formsubmit",
     "sendingMessage": "",
     "successMessage": "",
-    "failureMessage": ""
+    "failureMessage": "",
+    "companyLabel": "",
+    "roleLabel": "",
+    "locationLabel": ""
   },
   "craft": {
     "heading": "Our Craft",
