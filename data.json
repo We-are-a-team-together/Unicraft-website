@@ -1,483 +1,483 @@
 {
-  "business": {
-    "address": "41 Thirlmere Gardens, Wembley HA9 8RH",
-    "branch": "main",
-    "colours": {
-      "accent": "#f2c14e",
-      "bodyText": "#1d2733",
-      "headerBackground": "#14213d",
-      "headerText": "#f2c14e",
-      "pageBackground": "#ffffff"
-    },
-    "companyNumber": "14920348",
-    "email": "tofancatalin@unicraft.uk",
-    "fonts": {
-      "body": "Arial, Helvetica, sans-serif",
-      "heading": "Georgia, 'Times New Roman', serif"
-    },
-    "logo": "assets/uploads/1798060565517-666a8110-90ae-4ed5-8ef8-d245afcef71a-photo-c75b1028-b94b-47a6-ab8e-aee7c65db294.jpg",
-    "mobileHeaderStyle": "logo",
-    "name": "Unicraft Solutions Ltd",
-    "phone": "+44 (0)7399 582 542",
-    "repoName": "Unicraft-website",
-    "repoOwner": "We-are-a-team-together",
-    "shortName": "US Ltd",
-    "tagline": "No problems — only solutions.",
-    "logoDesktop": "assets/uploads/1798118421215-unicraft-logo-small.jpg",
-    "openingHours": "",
-    "footerCredit": "Website crafted by We are a team together Ltd ",
-    "favicon": "assets/uploads/1798118421215-unicraft-logo-small.jpg"
+ "business": {
+  "address": "41 Thirlmere Gardens, Wembley HA9 8RH",
+  "branch": "main",
+  "colours": {
+   "accent": "#f2c14e",
+   "bodyText": "#1d2733",
+   "headerBackground": "#14213d",
+   "headerText": "#f2c14e",
+   "pageBackground": "#ffffff"
   },
-  "gallery": {
-    "heading": "Gallery",
-    "intro": "Footage of our work.",
-    "font": "Georgia, 'Times New Roman', serif",
-    "headingColour": "#14213d",
-    "textColour": "#1d2733",
-    "headingSize": "2.2rem",
-    "youtubeChannelId": "UCQi9rvPsXb63BP2Pneg4ziw",
-    "youtubeApiKey": "AIzaSyBNo0PROIliWe8A2FoI9cUa8QQFl8bn0xo",
-    "emptyMessage": "Videos will appear here once the YouTube channel is connected in admin.",
-    "loadingMessage": "Loading videos…",
-    "errorMessage": "Videos could not load just now. Please try again later."
+  "companyNumber": "14920348",
+  "email": "tofancatalin@unicraft.uk",
+  "fonts": {
+   "body": "Arial, Helvetica, sans-serif",
+   "heading": "Georgia, 'Times New Roman', serif"
   },
-  "homepage": {
-    "buttons": [
-      "projects",
-      "hidden",
-      "gallery",
-      "hidden"
-    ],
-    "overlay": {
-      "colour": "#d0d600",
-      "eyebrow": "Façade & Cladding Installation Specialists",
-      "font": "Georgia, 'Times New Roman', serif",
-      "headline": "UNICRAFT SOLUTIONS LTD ",
-      "position": "centre",
-      "size": "2.2rem",
-      "subtext": "No problems — only solutions. \nReliable, high-quality façade and cladding installation across London and the UK.",
-      "eyebrowSizePx": "14",
-      "headlineSizePx": "36",
-      "subtextSizePx": "17",
-      "buttonSizePx": "16",
-      "eyebrowColour": "#00c0f4",
-      "headlineColour": "#f9fff8",
-      "subtextColour": "#bcb600"
-    },
-    "videoUrl": "https://youtube.com/shorts/SB8SysxS7zM?si=qVmRZ5KYF3I6dDMb",
-    "videoFile": "assets/video/1798039460170-29-november-2026.mp4",
-    "videoSource": "file"
-  },
-  "meta": {
-    "pack": "D",
-    "template": "Unicraft-website",
-    "version": 4
-  },
-  "pages": [
-    {
-      "file": "index.html",
-      "id": "home",
-      "label": "Home",
-      "seo": {
-        "description": "Specialist façade and cladding installation subcontractor across London and the UK: curtain walling, rainscreen cladding, unitised systems and steel framing.",
-        "sharePicture": "",
-        "title": "Unicraft Solutions Ltd | Façade & Cladding Installation Specialists, London & UK"
-      },
-      "visible": true
-    },
-    {
-      "file": "projects.html",
-      "id": "projects",
-      "label": "Projects",
-      "seo": {
-        "description": "Façade and cladding installation projects including Aldgate East, Chelsea Bridge, Luton Airport and Bournemouth.",
-        "sharePicture": "",
-        "title": "Projects | Unicraft Solutions Ltd"
-      },
-      "visible": true
-    },
-    {
-      "file": "just-feedback.html",
-      "id": "just-feedback",
-      "label": "Just Feedback",
-      "seo": {
-        "description": "What our customers say about working with us.",
-        "sharePicture": "",
-        "title": "Customer Feedback | Unicraft Solutions Ltd"
-      },
-      "visible": true
-    },
-    {
-      "file": "gallery.html",
-      "id": "gallery",
-      "label": "Gallery",
-      "seo": {
-        "description": "Watch videos of our work.",
-        "sharePicture": "",
-        "title": "Gallery | Unicraft Solutions Ltd"
-      },
-      "visible": true
-    },
-    {
-      "file": "get-in-touch.html",
-      "id": "get-in-touch",
-      "label": "Get in Touch",
-      "seo": {
-        "description": "Invitations to tender and subcontracting opportunities for façade and cladding packages.",
-        "sharePicture": "",
-        "title": "Contact Unicraft Solutions Ltd"
-      },
-      "visible": true
-    },
-    {
-      "file": "our-craft.html",
-      "id": "our-craft",
-      "label": "Our Craft",
-      "seo": {
-        "description": "Façade systems, cladding, structural framing, windows and doors installation packages.",
-        "sharePicture": "",
-        "title": "Services | Unicraft Solutions Ltd"
-      },
-      "visible": true
-    },
-    {
-      "file": "behind-the-tools.html",
-      "id": "behind-the-tools",
-      "label": "Behind the Tools",
-      "seo": {
-        "description": "Specialist façade and cladding installation subcontractor with 50+ installers, London and UK.",
-        "sharePicture": "",
-        "title": "About Unicraft Solutions Ltd"
-      },
-      "visible": true
-    },
-    {
-      "file": "accreditations.html",
-      "id": "accreditations",
-      "label": "Accreditations",
-      "seo": {
-        "description": "Trained, certified, site-ready façade and cladding installers.",
-        "sharePicture": "",
-        "title": "Accreditations & Safety | Unicraft Solutions Ltd"
-      },
-      "visible": true
-    },
-    {
-      "file": "legal.html",
-      "id": "legal",
-      "label": "Just boring small print",
-      "labelLines": [
-        "Just boring",
-        "small print"
-      ],
-      "seo": {
-        "description": "Our terms of service and privacy policy.",
-        "sharePicture": "",
-        "title": "Terms and Privacy | Unicraft Solutions Ltd"
-      },
-      "visible": true
-    },
-    {
-      "file": "questions.html",
-      "id": "questions",
-      "label": "Questions People Ask",
-      "seo": {
-        "description": "Common questions about Unicraft façade and cladding installation.",
-        "sharePicture": "",
-        "title": "FAQs | Unicraft Solutions Ltd"
-      },
-      "visible": false
-    },
-    {
-      "file": "areas.html",
-      "id": "areas",
-      "label": "Areas We Cover",
-      "seo": {
-        "description": "Façade and cladding installation across London and the UK.",
-        "sharePicture": "",
-        "title": "Areas We Cover | Unicraft Solutions Ltd"
-      },
-      "visible": true
-    }
+  "logo": "assets/uploads/1798060565517-666a8110-90ae-4ed5-8ef8-d245afcef71a-photo-c75b1028-b94b-47a6-ab8e-aee7c65db294.jpg",
+  "mobileHeaderStyle": "logo",
+  "name": "Unicraft Solutions Ltd",
+  "phone": "+44 (0)7399 582 542",
+  "repoName": "Unicraft-website",
+  "repoOwner": "We-are-a-team-together",
+  "shortName": "US Ltd",
+  "tagline": "No problems \u2014 only solutions.",
+  "logoDesktop": "assets/uploads/1798118421215-unicraft-logo-small.jpg",
+  "openingHours": "",
+  "footerCredit": "Website crafted by We are a team together Ltd ",
+  "favicon": "assets/uploads/1798118421215-unicraft-logo-small.jpg"
+ },
+ "gallery": {
+  "heading": "Gallery",
+  "intro": "Footage of our work.",
+  "font": "Georgia, 'Times New Roman', serif",
+  "headingColour": "#14213d",
+  "textColour": "#1d2733",
+  "headingSize": "2.2rem",
+  "youtubeChannelId": "UCQi9rvPsXb63BP2Pneg4ziw",
+  "youtubeApiKey": "AIzaSyBNo0PROIliWe8A2FoI9cUa8QQFl8bn0xo",
+  "emptyMessage": "Videos will appear here once the YouTube channel is connected in admin.",
+  "loadingMessage": "Loading videos\u2026",
+  "errorMessage": "Videos could not load just now. Please try again later."
+ },
+ "homepage": {
+  "buttons": [
+   "projects",
+   "hidden",
+   "gallery",
+   "hidden"
   ],
-  "projects": {
-    "heading": "Projects",
-    "intro": "Examples of our work, with the story behind each job.",
-    "font": "Georgia, 'Times New Roman', serif",
-    "headingColour": "#14213d",
-    "textColour": "#1d2733",
-    "headingSize": "2.2rem",
-    "emptyMessage": "Projects will appear here soon.",
-    "photoPlaceholder": "Add photos for this project in admin",
-    "items": [
-      {
-        "title": "Aldgate East — Brick Cladding",
-        "story": "Installation of brick slip cladding system including support rails and detailing around openings.",
-        "photos": [
-          "assets/uploads/1798063687849-slide-05-1-aldgate-east-brick-cladding.jpg"
-        ]
-      },
-      {
-        "title": "Grange Farm Project",
-        "story": "Façade installation works including cladding and framing elements.",
-        "photos": [
-          "assets/uploads/1798063704360-slide-06-1-grange-farm-project.jpg"
-        ]
-      },
-      {
-        "title": "Chiswick Park Wood — Framing",
-        "story": "Timber and steel framing installation for façade support structures.",
-        "photos": [
-          "assets/uploads/1798063744940-slide-07-1-chiswick-park-wood-framing.jpg"
-        ]
-      },
-      {
-        "title": "Chelsea Bridge — Unitised & Curtain Wall",
-        "story": "Full installation of unitised façade panels and curtain wall stickwork to main elevations.",
-        "photos": [
-          "assets/uploads/1798063759795-slide-08-1-chelsea-bridge-unitised-curtain-wall.jpg"
-        ]
-      },
-      {
-        "title": "Luton Airport — Lift Shaft Stickwork",
-        "story": "Specialist stickwork installation to lift shaft structures within the airport terminal.",
-        "photos": [
-          "assets/uploads/1798063775697-slide-09-1-luton-airport-lift-shaft-stickwork.jpg"
-        ]
-      },
-      {
-        "title": "Slough Project — Euro Panels",
-        "story": "Installation of Euro panel cladding system including finishing details.",
-        "photos": [
-          "assets/uploads/1798063795136-slide-10-1-slough-project-euro-panels.jpg"
-        ]
-      },
-      {
-        "title": "Shetland Road — Cladding",
-        "story": "Complete cladding installation package for residential façades.",
-        "photos": [
-          "assets/uploads/1798063815279-slide-11-1-shetland-road-cladding.jpg"
-        ]
-      },
-      {
-        "title": "Bournemouth — Curtain Wall & Frame Installation",
-        "story": "Curtain wall stickwork and frame installation across multiple elevations.",
-        "photos": [
-          "assets/uploads/1798063841325-slide-12-1-bournemouth-curtain-wall-frame-installation.jpg"
-        ]
-      },
-      {
-        "title": "Carrington Street, London — Acoustic Screen Cladding",
-        "story": "Installation of acoustic cladding systems designed for noise reduction.",
-        "photos": [
-          "assets/uploads/1798063854192-slide-13-1-carrington-street-london-acoustic-screen-cladding.jpg"
-        ]
-      },
-      {
-        "title": "200 Berkshire Place — Brise Soleil",
-        "story": "Installation of architectural brise soleil shading structures.",
-        "photos": [
-          "assets/uploads/1798063872281-slide-14-1-200-berkshire-place-brise-soleil.jpg"
-        ]
-      }
-    ]
+  "overlay": {
+   "colour": "#d0d600",
+   "eyebrow": "Fa\u00e7ade & Cladding Installation Specialists",
+   "font": "Georgia, 'Times New Roman', serif",
+   "headline": "UNICRAFT SOLUTIONS LTD ",
+   "position": "centre",
+   "size": "2.2rem",
+   "subtext": "No problems \u2014 only solutions. \nReliable, high-quality fa\u00e7ade and cladding installation across London and the UK.",
+   "eyebrowSizePx": "14",
+   "headlineSizePx": "36",
+   "subtextSizePx": "17",
+   "buttonSizePx": "16",
+   "eyebrowColour": "#00c0f4",
+   "headlineColour": "#f9fff8",
+   "subtextColour": "#bcb600"
   },
-  "feedback": {
-    "heading": "Just Feedback",
-    "intro": "What customers say about working with us.",
-    "font": "Georgia, 'Times New Roman', serif",
-    "headingColour": "#14213d",
-    "textColour": "#1d2733",
-    "headingSize": "2.2rem",
-    "emptyMessage": "Feedback will appear here soon.",
-    "items": []
+  "videoUrl": "https://youtube.com/shorts/SB8SysxS7zM?si=qVmRZ5KYF3I6dDMb",
+  "videoFile": "assets/video/1798039460170-29-november-2026.mp4",
+  "videoSource": "file"
+ },
+ "meta": {
+  "pack": "D",
+  "template": "Unicraft-website",
+  "version": 4
+ },
+ "pages": [
+  {
+   "file": "index.html",
+   "id": "home",
+   "label": "Home",
+   "seo": {
+    "description": "Specialist fa\u00e7ade and cladding installation subcontractor across London and the UK: curtain walling, rainscreen cladding, unitised systems and steel framing.",
+    "sharePicture": "",
+    "title": "Unicraft Solutions Ltd | Fa\u00e7ade & Cladding Installation Specialists, London & UK"
+   },
+   "visible": true
   },
-  "contact": {
-    "heading": "Get in Touch",
-    "intro": "We welcome invitations to tender and subcontracting opportunities for façade and cladding packages. Our team is ready to support your upcoming projects with reliable delivery, strong workmanship, and a solutions-focused approach.",
-    "font": "Georgia, 'Times New Roman', serif",
-    "headingColour": "#14213d",
-    "textColour": "#1d2733",
-    "headingSize": "2.2rem",
-    "projectButton": "Project & Tender Enquiry",
-    "careersButton": "Careers & Subcontractors",
-    "projectEmail": "22dcatana30@gmail.com",
-    "careersEmail": "22dcatana30@gmail.com",
-    "nameLabel": "Your name",
-    "emailLabel": "Your email",
-    "phoneLabel": "Your phone number (optional)",
-    "positionLabel": "Position / Trade Role",
-    "messageLabel": "Your message",
-    "projectMessagePlaceholder": "Tell us about the project: where it is, what needs doing, and when.",
-    "careersMessagePlaceholder": "Tell us about your experience and when you are available.",
-    "sendButton": "Send enquiry",
-    "noEmailMessage": "Please add a contact email in admin so this form can send.",
-    "subjectPrefix": "Website enquiry",
-    "sendMethod": "formsubmit",
-    "sendingMessage": "",
-    "successMessage": "",
-    "failureMessage": "",
-    "companyLabel": "",
-    "roleLabel": "",
-    "locationLabel": ""
+  {
+   "file": "projects.html",
+   "id": "projects",
+   "label": "Projects",
+   "seo": {
+    "description": "Fa\u00e7ade and cladding installation projects including Aldgate East, Chelsea Bridge, Luton Airport and Bournemouth.",
+    "sharePicture": "",
+    "title": "Projects | Unicraft Solutions Ltd"
+   },
+   "visible": true
   },
-  "craft": {
-    "heading": "Our Craft",
-    "intro": "Complete façade installation packages.",
-    "font": "Georgia, 'Times New Roman', serif",
-    "headingColour": "#14213d",
-    "textColour": "#1d2733",
-    "headingSize": "2.2rem",
-    "emptyMessage": "Our services will be listed here soon. Get in touch and tell us what you need.",
-    "items": [
-      {
-        "title": "Façade Systems",
-        "description": "Stick curtain wall • Unitised panels • Atriums • Entrances • Shop fronts • Balustrades",
-        "image": "assets/uploads/1798063934550-slide-08-1-chelsea-bridge-unitised-curtain-wall.jpg"
-      },
-      {
-        "title": "Cladding",
-        "description": "Rainscreen • Aluminium • Equitone • Euro panels • GRC • Stone • Brick slip • Acoustic",
-        "image": "assets/uploads/1798063946019-slide-05-1-aldgate-east-brick-cladding.jpg"
-      },
-      {
-        "title": "Structural",
-        "description": "SFS • Steel frames • Canopies • Soffits • Brise soleil",
-        "image": "assets/uploads/1798063998709-slide-07-1-chiswick-park-wood-framing.jpg"
-      },
-      {
-        "title": "Windows & Doors",
-        "description": "Window installation • Door systems • Frame removal & replacement",
-        "image": "assets/uploads/1798064009666-slide-12-1-bournemouth-curtain-wall-frame-installation.jpg"
-      }
-    ]
+  {
+   "file": "just-feedback.html",
+   "id": "just-feedback",
+   "label": "Just Feedback",
+   "seo": {
+    "description": "What our customers say about working with us.",
+    "sharePicture": "",
+    "title": "Customer Feedback | Unicraft Solutions Ltd"
+   },
+   "visible": true
   },
-  "about": {
-    "heading": "Behind the Tools",
-    "intro": "The people behind the work, and how we like to do a job.",
-    "font": "Georgia, 'Times New Roman', serif",
-    "headingColour": "#14213d",
-    "textColour": "#1d2733",
-    "headingSize": "2.2rem",
-    "story": "Unicraft Solutions Ltd delivers reliable, high-quality façade and cladding installation across London and the UK. We support contractors and developers with curtain walling, rainscreen cladding, unitised systems, steel framing and specialist architectural elements.\n\nFast mobilisation with a skilled team of 50+ installers.\n\nWhy choose Unicraft?\n• Proven delivery on complex façade and cladding packages\n• Strong problem-solving culture and proactive communication\n• Experience across new-build, refurbishment, commercial, and residential\n• High standards of workmanship and attention to detail\n• Fully compliant with UK construction regulations and site requirements\n• Reliable, flexible, and focused on helping clients meet programme deadlines",
-    "photo": "",
-    "photoAlt": "",
-    "teamHeading": "Meet the team",
-    "emptyMessage": "More about us will appear here soon.",
-    "team": []
+  {
+   "file": "gallery.html",
+   "id": "gallery",
+   "label": "Gallery",
+   "seo": {
+    "description": "Watch videos of our work.",
+    "sharePicture": "",
+    "title": "Gallery | Unicraft Solutions Ltd"
+   },
+   "visible": true
   },
-  "accreditations": {
-    "heading": "Accreditations",
-    "intro": "Safe delivery is part of quality delivery. We maintain strict compliance with UK construction safety standards and site protocols. Our team is trained, certified, and committed to safe working practices, with full alignment with contractor requirements.",
-    "font": "Georgia, 'Times New Roman', serif",
-    "headingColour": "#14213d",
-    "textColour": "#1d2733",
-    "headingSize": "2.2rem",
-    "emptyMessage": "",
-    "items": []
+  {
+   "file": "get-in-touch.html",
+   "id": "get-in-touch",
+   "label": "Get in Touch",
+   "seo": {
+    "description": "Invitations to tender and subcontracting opportunities for fa\u00e7ade and cladding packages.",
+    "sharePicture": "",
+    "title": "Contact Unicraft Solutions Ltd"
+   },
+   "visible": true
   },
-  "legal": {
-    "heading": "Terms and Privacy",
-    "intro": "The boring small print — written plainly, so you know where you stand.",
-    "font": "Georgia, 'Times New Roman', serif",
-    "headingColour": "#14213d",
-    "textColour": "#1d2733",
-    "headingSize": "2.2rem",
-    "termsHeading": "Terms of Service",
-    "termsText": "Unicraft Solutions Ltd, company number 14920348, 41 Thirlmere Gardens, Wembley HA9 8RH.\n\n1. Enquiries and quotations\nWebsite enquiries do not create a contract. Work is agreed only when scope, price and programme are confirmed in writing.\n\n2. Subcontract work\nInstallation packages are carried out to the agreed specification, drawings and site rules. Variations must be agreed in writing before extra work starts, unless urgent safety work is required.\n\n3. Payment\nPayment terms are as agreed in the subcontract or purchase order for each package.\n\n4. Safety and compliance\nOur operatives follow site induction, permit and safety requirements and stop work where conditions are unsafe.\n\n5. Liability\nNothing in these terms limits liability where it cannot be limited by law.",
-    "privacyHeading": "Privacy Policy",
-    "privacyText": "Who we are\nUnicraft Solutions Ltd, company number 14920348, 41 Thirlmere Gardens, Wembley HA9 8RH. Contact: tofancatalin@unicraft.uk.\n\nWhat we collect\nWhen you contact us we collect the details you send, such as name, company, role, email, phone, project location and message. Careers enquiries may include your position or trade.\n\nHow we use it\nWe use these details to reply, assess tender or subcontract opportunities, consider careers enquiries and manage work we agree with you. We do not sell personal details.\n\nSharing\nEnquiry forms may pass through our form provider so the message reaches our inbox. We share details only where needed to respond, carry out agreed work, or meet legal duties.\n\nHow long we keep it\nWe keep enquiry details only as long as needed for the purpose above and our legal or accounting duties.\n\nYour rights\nYou can ask to see, correct or delete personal details we hold about you, or object to how we use them, by emailing tofancatalin@unicraft.uk. You can also complain to the UK Information Commissioner's Office."
+  {
+   "file": "our-craft.html",
+   "id": "our-craft",
+   "label": "Our Craft",
+   "seo": {
+    "description": "Fa\u00e7ade systems, cladding, structural framing, windows and doors installation packages.",
+    "sharePicture": "",
+    "title": "Services | Unicraft Solutions Ltd"
+   },
+   "visible": true
   },
-  "questions": {
-    "heading": "Questions People Ask",
-    "intro": "Straight answers to the questions customers ask us most.",
-    "font": "Georgia, 'Times New Roman', serif",
-    "headingColour": "#14213d",
-    "textColour": "#1d2733",
-    "headingSize": "2.2rem",
-    "emptyMessage": "Answers to common questions will appear here soon. In the meantime, get in touch and ask us directly.",
-    "items": [
-      {
-        "question": "What do you install?",
-        "answer": "Curtain walling, rainscreen cladding, unitised systems, steel framing and specialist architectural elements."
-      },
-      {
-        "question": "Where do you work?",
-        "answer": "London and across the UK."
-      },
-      {
-        "question": "How fast can you mobilise?",
-        "answer": "We have a skilled team of 50+ installers and can mobilise quickly across London and the UK."
-      },
-      {
-        "question": "Do you take subcontracting packages?",
-        "answer": "Yes — we welcome invitations to tender and subcontracting opportunities for façade and cladding packages."
-      }
-    ]
+  {
+   "file": "behind-the-tools.html",
+   "id": "behind-the-tools",
+   "label": "Behind the Tools",
+   "seo": {
+    "description": "Specialist fa\u00e7ade and cladding installation subcontractor with 50+ installers, London and UK.",
+    "sharePicture": "",
+    "title": "About Unicraft Solutions Ltd"
+   },
+   "visible": true
   },
-  "areas": {
-    "heading": "Areas We Cover",
-    "intro": "London and across the UK.",
-    "font": "Georgia, 'Times New Roman', serif",
-    "headingColour": "#14213d",
-    "textColour": "#1d2733",
-    "headingSize": "2.2rem",
-    "emptyMessage": "Our coverage areas will be listed here soon. Not sure if we cover your area? Get in touch and ask.",
-    "items": [
-      {
-        "name": "London",
-        "postcode": ""
-      },
-      {
-        "name": "Across the UK",
-        "postcode": ""
-      }
-    ]
+  {
+   "file": "accreditations.html",
+   "id": "accreditations",
+   "label": "Accreditations",
+   "seo": {
+    "description": "Trained, certified, site-ready fa\u00e7ade and cladding installers.",
+    "sharePicture": "",
+    "title": "Accreditations & Safety | Unicraft Solutions Ltd"
+   },
+   "visible": true
   },
-  "seo": {
-    "siteDomain": "https://unicraft.uk"
+  {
+   "file": "legal.html",
+   "id": "legal",
+   "label": "Just boring small print",
+   "labelLines": [
+    "Just boring",
+    "small print"
+   ],
+   "seo": {
+    "description": "Our terms of service and privacy policy.",
+    "sharePicture": "",
+    "title": "Terms and Privacy | Unicraft Solutions Ltd"
+   },
+   "visible": true
   },
-  "cards": {
-    "defaults": {
-      "template": 1,
-      "colours": {
-        "background": "#14213d",
-        "text": "#ffffff",
-        "accent": "#f2c14e",
-        "panel": "#ffffff",
-        "panelText": "#1d2733"
-      },
-      "fonts": {
-        "heading": "Georgia, 'Times New Roman', serif",
-        "body": "Arial, Helvetica, sans-serif"
-      },
-      "sizes": {
-        "name": 1.9,
-        "body": 1
-      }
-    },
-    "items": [
-      {
-        "slug": "unicraft-solutions-ltd-daniel-varga",
-        "name": "Daniel Varga",
-        "role": "Managing Director",
-        "businessName": "Unicraft Solutions Ltd",
-        "template": 2
-      },
-      {
-        "slug": "unicraft-solutions-ltd-catalin-tofan",
-        "name": "Catalin Tofan",
-        "role": "Managing Director",
-        "businessName": "Unicraft Solutions Ltd",
-        "template": 2
-      },
-      {
-        "slug": "unicraft-solutions-ltd-luciana-boldor",
-        "name": "Luciana Boldor",
-        "role": "Executive Assistant",
-        "businessName": "Unicraft Solutions Ltd",
-        "template": 2
-      }
-    ]
+  {
+   "file": "questions.html",
+   "id": "questions",
+   "label": "Questions People Ask",
+   "seo": {
+    "description": "Common questions about Unicraft fa\u00e7ade and cladding installation.",
+    "sharePicture": "",
+    "title": "FAQs | Unicraft Solutions Ltd"
+   },
+   "visible": false
+  },
+  {
+   "file": "areas.html",
+   "id": "areas",
+   "label": "Areas We Cover",
+   "seo": {
+    "description": "Fa\u00e7ade and cladding installation across London and the UK.",
+    "sharePicture": "",
+    "title": "Areas We Cover | Unicraft Solutions Ltd"
+   },
+   "visible": true
   }
+ ],
+ "projects": {
+  "heading": "Projects",
+  "intro": "Examples of our work, with the story behind each job.",
+  "font": "Georgia, 'Times New Roman', serif",
+  "headingColour": "#14213d",
+  "textColour": "#1d2733",
+  "headingSize": "2.2rem",
+  "emptyMessage": "Projects will appear here soon.",
+  "photoPlaceholder": "Add photos for this project in admin",
+  "items": [
+   {
+    "title": "Aldgate East \u2014 Brick Cladding",
+    "story": "Installation of brick slip cladding system including support rails and detailing around openings.",
+    "photos": [
+     "assets/uploads/1798063687849-slide-05-1-aldgate-east-brick-cladding.jpg"
+    ]
+   },
+   {
+    "title": "Grange Farm Project",
+    "story": "Fa\u00e7ade installation works including cladding and framing elements.",
+    "photos": [
+     "assets/uploads/1798063704360-slide-06-1-grange-farm-project.jpg"
+    ]
+   },
+   {
+    "title": "Chiswick Park Wood \u2014 Framing",
+    "story": "Timber and steel framing installation for fa\u00e7ade support structures.",
+    "photos": [
+     "assets/uploads/1798063744940-slide-07-1-chiswick-park-wood-framing.jpg"
+    ]
+   },
+   {
+    "title": "Chelsea Bridge \u2014 Unitised & Curtain Wall",
+    "story": "Full installation of unitised fa\u00e7ade panels and curtain wall stickwork to main elevations.",
+    "photos": [
+     "assets/uploads/1798063759795-slide-08-1-chelsea-bridge-unitised-curtain-wall.jpg"
+    ]
+   },
+   {
+    "title": "Luton Airport \u2014 Lift Shaft Stickwork",
+    "story": "Specialist stickwork installation to lift shaft structures within the airport terminal.",
+    "photos": [
+     "assets/uploads/1798063775697-slide-09-1-luton-airport-lift-shaft-stickwork.jpg"
+    ]
+   },
+   {
+    "title": "Slough Project \u2014 Euro Panels",
+    "story": "Installation of Euro panel cladding system including finishing details.",
+    "photos": [
+     "assets/uploads/1798063795136-slide-10-1-slough-project-euro-panels.jpg"
+    ]
+   },
+   {
+    "title": "Shetland Road \u2014 Cladding",
+    "story": "Complete cladding installation package for residential fa\u00e7ades.",
+    "photos": [
+     "assets/uploads/1798063815279-slide-11-1-shetland-road-cladding.jpg"
+    ]
+   },
+   {
+    "title": "Bournemouth \u2014 Curtain Wall & Frame Installation",
+    "story": "Curtain wall stickwork and frame installation across multiple elevations.",
+    "photos": [
+     "assets/uploads/1798063841325-slide-12-1-bournemouth-curtain-wall-frame-installation.jpg"
+    ]
+   },
+   {
+    "title": "Carrington Street, London \u2014 Acoustic Screen Cladding",
+    "story": "Installation of acoustic cladding systems designed for noise reduction.",
+    "photos": [
+     "assets/uploads/1798063854192-slide-13-1-carrington-street-london-acoustic-screen-cladding.jpg"
+    ]
+   },
+   {
+    "title": "200 Berkshire Place \u2014 Brise Soleil",
+    "story": "Installation of architectural brise soleil shading structures.",
+    "photos": [
+     "assets/uploads/1798063872281-slide-14-1-200-berkshire-place-brise-soleil.jpg"
+    ]
+   }
+  ]
+ },
+ "feedback": {
+  "heading": "Just Feedback",
+  "intro": "What customers say about working with us.",
+  "font": "Georgia, 'Times New Roman', serif",
+  "headingColour": "#14213d",
+  "textColour": "#1d2733",
+  "headingSize": "2.2rem",
+  "emptyMessage": "Feedback will appear here soon.",
+  "items": []
+ },
+ "contact": {
+  "heading": "Get in Touch",
+  "intro": "We welcome invitations to tender and subcontracting opportunities for fa\u00e7ade and cladding packages. Our team is ready to support your upcoming projects with reliable delivery, strong workmanship, and a solutions-focused approach.",
+  "font": "Georgia, 'Times New Roman', serif",
+  "headingColour": "#14213d",
+  "textColour": "#1d2733",
+  "headingSize": "2.2rem",
+  "projectButton": "Project & Tender Enquiry",
+  "careersButton": "Careers & Subcontractors",
+  "projectEmail": "22dcatana30@gmail.com",
+  "careersEmail": "22dcatana30@gmail.com",
+  "nameLabel": "Your name",
+  "emailLabel": "Your email",
+  "phoneLabel": "Your phone number (optional)",
+  "positionLabel": "Position / Trade Role",
+  "messageLabel": "Your message",
+  "projectMessagePlaceholder": "Tell us about the project: where it is, what needs doing, and when.",
+  "careersMessagePlaceholder": "Tell us about your experience and when you are available.",
+  "sendButton": "Send enquiry",
+  "noEmailMessage": "Please add a contact email in admin so this form can send.",
+  "subjectPrefix": "Website enquiry",
+  "sendMethod": "formsubmit",
+  "sendingMessage": "",
+  "successMessage": "",
+  "failureMessage": "",
+  "companyLabel": "",
+  "roleLabel": "",
+  "locationLabel": ""
+ },
+ "craft": {
+  "heading": "Our Craft",
+  "intro": "Complete fa\u00e7ade installation packages.",
+  "font": "Georgia, 'Times New Roman', serif",
+  "headingColour": "#14213d",
+  "textColour": "#1d2733",
+  "headingSize": "2.2rem",
+  "emptyMessage": "Our services will be listed here soon. Get in touch and tell us what you need.",
+  "items": [
+   {
+    "title": "Fa\u00e7ade Systems",
+    "description": "Stick curtain wall \u2022 Unitised panels \u2022 Atriums \u2022 Entrances \u2022 Shop fronts \u2022 Balustrades",
+    "image": "assets/uploads/1798063934550-slide-08-1-chelsea-bridge-unitised-curtain-wall.jpg"
+   },
+   {
+    "title": "Cladding",
+    "description": "Rainscreen \u2022 Aluminium \u2022 Equitone \u2022 Euro panels \u2022 GRC \u2022 Stone \u2022 Brick slip \u2022 Acoustic",
+    "image": "assets/uploads/1798063946019-slide-05-1-aldgate-east-brick-cladding.jpg"
+   },
+   {
+    "title": "Structural",
+    "description": "SFS \u2022 Steel frames \u2022 Canopies \u2022 Soffits \u2022 Brise soleil",
+    "image": "assets/uploads/1798063998709-slide-07-1-chiswick-park-wood-framing.jpg"
+   },
+   {
+    "title": "Windows & Doors",
+    "description": "Window installation \u2022 Door systems \u2022 Frame removal & replacement",
+    "image": "assets/uploads/1798064009666-slide-12-1-bournemouth-curtain-wall-frame-installation.jpg"
+   }
+  ]
+ },
+ "about": {
+  "heading": "Behind the Tools",
+  "intro": "The people behind the work, and how we like to do a job.",
+  "font": "Georgia, 'Times New Roman', serif",
+  "headingColour": "#14213d",
+  "textColour": "#1d2733",
+  "headingSize": "2.2rem",
+  "story": "Unicraft Solutions Ltd delivers reliable, high-quality fa\u00e7ade and cladding installation across London and the UK. We support contractors and developers with curtain walling, rainscreen cladding, unitised systems, steel framing and specialist architectural elements.\n\nFast mobilisation with a skilled team of 50+ installers.\n\nWhy choose Unicraft?\n\u2022 Proven delivery on complex fa\u00e7ade and cladding packages\n\u2022 Strong problem-solving culture and proactive communication\n\u2022 Experience across new-build, refurbishment, commercial, and residential\n\u2022 High standards of workmanship and attention to detail\n\u2022 Fully compliant with UK construction regulations and site requirements\n\u2022 Reliable, flexible, and focused on helping clients meet programme deadlines",
+  "photo": "",
+  "photoAlt": "",
+  "teamHeading": "Meet the team",
+  "emptyMessage": "More about us will appear here soon.",
+  "team": []
+ },
+ "accreditations": {
+  "heading": "Accreditations",
+  "intro": "Safe delivery is part of quality delivery. We maintain strict compliance with UK construction safety standards and site protocols. Our team is trained, certified, and committed to safe working practices, with full alignment with contractor requirements.",
+  "font": "Georgia, 'Times New Roman', serif",
+  "headingColour": "#14213d",
+  "textColour": "#1d2733",
+  "headingSize": "2.2rem",
+  "emptyMessage": "",
+  "items": []
+ },
+ "legal": {
+  "heading": "Terms and Privacy",
+  "intro": "The boring small print \u2014 written plainly, so you know where you stand.",
+  "font": "Georgia, 'Times New Roman', serif",
+  "headingColour": "#14213d",
+  "textColour": "#1d2733",
+  "headingSize": "2.2rem",
+  "termsHeading": "Terms of Service",
+  "termsText": "Unicraft Solutions Ltd, company number 14920348, 41 Thirlmere Gardens, Wembley HA9 8RH.\n\n1. Enquiries and quotations\nWebsite enquiries do not create a contract. Work is agreed only when scope, price and programme are confirmed in writing.\n\n2. Subcontract work\nInstallation packages are carried out to the agreed specification, drawings and site rules. Variations must be agreed in writing before extra work starts, unless urgent safety work is required.\n\n3. Payment\nPayment terms are as agreed in the subcontract or purchase order for each package.\n\n4. Safety and compliance\nOur operatives follow site induction, permit and safety requirements and stop work where conditions are unsafe.\n\n5. Liability\nNothing in these terms limits liability where it cannot be limited by law.",
+  "privacyHeading": "Privacy Policy",
+  "privacyText": "Who we are\nUnicraft Solutions Ltd, company number 14920348, 41 Thirlmere Gardens, Wembley HA9 8RH. Contact: tofancatalin@unicraft.uk.\n\nWhat we collect\nWhen you contact us we collect the details you send, such as name, company, role, email, phone, project location and message. Careers enquiries may include your position or trade.\n\nHow we use it\nWe use these details to reply, assess tender or subcontract opportunities, consider careers enquiries and manage work we agree with you. We do not sell personal details.\n\nSharing\nEnquiry forms may pass through our form provider so the message reaches our inbox. We share details only where needed to respond, carry out agreed work, or meet legal duties.\n\nHow long we keep it\nWe keep enquiry details only as long as needed for the purpose above and our legal or accounting duties.\n\nYour rights\nYou can ask to see, correct or delete personal details we hold about you, or object to how we use them, by emailing tofancatalin@unicraft.uk. You can also complain to the UK Information Commissioner's Office."
+ },
+ "questions": {
+  "heading": "Questions People Ask",
+  "intro": "Straight answers to the questions customers ask us most.",
+  "font": "Georgia, 'Times New Roman', serif",
+  "headingColour": "#14213d",
+  "textColour": "#1d2733",
+  "headingSize": "2.2rem",
+  "emptyMessage": "Answers to common questions will appear here soon. In the meantime, get in touch and ask us directly.",
+  "items": [
+   {
+    "question": "What do you install?",
+    "answer": "Curtain walling, rainscreen cladding, unitised systems, steel framing and specialist architectural elements."
+   },
+   {
+    "question": "Where do you work?",
+    "answer": "London and across the UK."
+   },
+   {
+    "question": "How fast can you mobilise?",
+    "answer": "We have a skilled team of 50+ installers and can mobilise quickly across London and the UK."
+   },
+   {
+    "question": "Do you take subcontracting packages?",
+    "answer": "Yes \u2014 we welcome invitations to tender and subcontracting opportunities for fa\u00e7ade and cladding packages."
+   }
+  ]
+ },
+ "areas": {
+  "heading": "Areas We Cover",
+  "intro": "London and across the UK.",
+  "font": "Georgia, 'Times New Roman', serif",
+  "headingColour": "#14213d",
+  "textColour": "#1d2733",
+  "headingSize": "2.2rem",
+  "emptyMessage": "Our coverage areas will be listed here soon. Not sure if we cover your area? Get in touch and ask.",
+  "items": [
+   {
+    "name": "London",
+    "postcode": ""
+   },
+   {
+    "name": "Across the UK",
+    "postcode": ""
+   }
+  ]
+ },
+ "seo": {
+  "siteDomain": "https://unicraft.uk"
+ },
+ "cards": {
+  "defaults": {
+   "template": 1,
+   "colours": {
+    "background": "#14213d",
+    "text": "#ffffff",
+    "accent": "#f2c14e",
+    "panel": "#ffffff",
+    "panelText": "#1d2733"
+   },
+   "fonts": {
+    "heading": "Georgia, 'Times New Roman', serif",
+    "body": "Arial, Helvetica, sans-serif"
+   },
+   "sizes": {
+    "name": 1.9,
+    "body": 1
+   }
+  },
+  "items": [
+   {
+    "slug": "daniel",
+    "name": "Daniel Varga",
+    "role": "Managing Director",
+    "businessName": "Unicraft Solutions Ltd",
+    "template": 2
+   },
+   {
+    "slug": "catalin",
+    "name": "Catalin Tofan",
+    "role": "Managing Director",
+    "businessName": "Unicraft Solutions Ltd",
+    "template": 2
+   },
+   {
+    "slug": "luciana",
+    "name": "Luciana Boldor",
+    "role": "Executive Assistant",
+    "businessName": "Unicraft Solutions Ltd",
+    "template": 2
+   }
+  ]
+ }
 }
